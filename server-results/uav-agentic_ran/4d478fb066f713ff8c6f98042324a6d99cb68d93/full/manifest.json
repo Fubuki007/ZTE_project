@@ -1,0 +1,35 @@
+{
+  "id": "agentic_ran_full_20261130_151314",
+  "profile": "full",
+  "workers": 14,
+  "config": {
+    "cal_trials": 2000,
+    "isolated_b0_b1_scenes": 100,
+    "track_a_scenes": 300,
+    "track_b_scenes": 50,
+    "seed_track_a": 20261129,
+    "seed_track_b": 20261201,
+    "seed_isolated": 20261129,
+    "enable_nc_merge": true
+  },
+  "total_isolated_scenes": 100,
+  "total_track_a_cases": 900,
+  "total_track_b_tasks": 200,
+  "track_a_policies": [
+    "B1_Obs_1Shot",
+    "B2a_BlindWide",
+    "B2b_BlindRetest",
+    "B3_RuleFSM",
+    "B5_AgenticRAN",
+    "B6_FiniteOracle"
+  ],
+  "track_b_policies": [
+    "B3a_KeywordRule",
+    "B3b_SingleShotLLM_RulePlan",
+    "B5_AgenticRAN",
+    "B4_PromptOnly"
+  ],
+  "track_b_version": "v2_fuzzy_om_clarify_pareto",
+  "t6_dropped_at_gate2": true,
+  "started_at": "2026-11-30T15:13:14.153823"
+}
