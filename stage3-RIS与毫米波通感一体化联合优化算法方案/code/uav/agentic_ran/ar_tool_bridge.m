@@ -65,18 +65,62 @@ while true
                 if isfield(req, 'n_trials'), n_tr = double(req.n_trials); end
                 cal = ar_rx_observable('calibrate_noise_thresholds', acfg, n_tr);
                 resp = struct('ok', true, 'noise_calibration', cal);
-            case 'run_b0_frozen'
+            case 'run_isolated_b0_b1'
                 cfg_b0 = acfg.base_cfg;
                 if isfield(req, 'base_seed'), cfg_b0.seed = double(req.base_seed); end
-                res_b0 = nc_case(double(req.trial), double(req.rcs_m2), cfg_b0);
-                idx_p = find(strcmp(cfg_b0.methods, 'Proposed_Joint_CRB'), 1);
-                r_p = res_b0.rows(idx_p);
-                resp = struct('ok', true, 'b0_result', struct( ...
-                    'trial', double(req.trial), 'rcs_m2', double(req.rcs_m2), ...
-                    'feasible', logical(r_p.feasible), 'captured_both', logical(r_p.captured_both), ...
-                    'err_t1_m', r_p.err_t1_m, 'err_t2_m', r_p.err_t2_m, ...
-                    'scene_rmse_m', sqrt(0.5 * (r_p.err_t1_m^2 + r_p.err_t2_m^2)), ...
-                    'success_1m', logical(r_p.success_1m), 't2_via_ris', logical(r_p.t2_via_ris)));
+                tr_i = double(req.trial);
+                rcs_i = double(req.rcs_m2);
+                sc = nc_geometry('scene', cfg_b0, tr_i);
+                op = solve_method_cached('Proposed_Joint_CRB', sc, rcs_i, acfg.uav_init_pos, cfg_b0);
+                if ~op.eval.feasible
+                    e_p = vecnorm(sc.prior - sc.targets, 2, 2);
+                    rmse_p = sqrt(mean(e_p.^2));
+                    iso_res = struct('trial', tr_i, 'feasible', false, ...
+                        'b0_success_1m', false, 'b0_rmse_m', rmse_p, 'b0_err_t1_m', e_p(1), 'b0_err_t2_m', e_p(2), ...
+                        'b1_same_thresh_success_1m', false, 'b1_same_thresh_rmse_m', rmse_p, ...
+                        'b1_cal_thresh_success_1m', false, 'b1_cal_thresh_rmse_m', rmse_p, ...
+                        'route_diff', false, 't2_nlos_true', logical(nc_geometry('blocked', acfg.uav_init_pos, sc.targets(2,:).', cfg_b0.buildings)));
+                else
+                    % 1) Frozen legacy B0
+                    [cp0, ci0] = nc_coarse_capture(op.eval.q, sc, op.eval.d_coarse, op.eval.d_coarse_ris, rcs_i, sc.seed + 101, cfg_b0, true);
+                    evf0 = op.eval;
+                    if ci0.locked(2) && ~ci0.los_vis(2)
+                        et = nc_optimizer('eval_point', op.eval.q, cp0, sc.users, rcs_i, true, 'proposed', cfg_b0);
+                        if et.feasible
+                            evf0 = et; cfg_q = cfg_b0; cfg_q.ris_grad_iters = 4;
+                            eto = nc_optimizer('solve_method', 'FixedOpt_RIS', struct('prior', cp0, 'users', sc.users, 'seed', sc.seed), rcs_i, struct('q_ris', op.eval.q), cfg_q);
+                            if eto.eval.feasible, evf0 = eto.eval; end
+                        end
+                    end
+                    [fp0, ~] = nc_fine_stage(op.eval.q, sc, cp0, ci0, evf0, rcs_i, sc.seed + 202, cfg_b0, true);
+                    e0 = vecnorm(fp0 - sc.targets, 2, 2);
+                    s0 = all(ci0.locked) && all(e0 <= cfg_b0.abs_error_limit_m);
+
+                    % 2) Purely-observable B1 at SAME legacy threshold (isolates routing interface ONLY!)
+                    acfg_same = acfg; acfg_same.base_cfg = cfg_b0;
+                    co1 = ar_rx_observable('coarse_observable', op.eval.q, sc, op.eval, rcs_i, sc.seed + 101, acfg_same, ...
+                        struct('mode', 'full', 'codebook', '5x5', 'use_ris', true, 'enable_nc_merge', false));
+                    fo1 = ar_rx_observable('fine_observable', op.eval.q, sc, co1, op.eval, rcs_i, rcs_i, sc.seed + 202, acfg_same, struct('use_ris', true));
+                    e1 = fo1.audit_only.fine_err_m;
+                    s1 = all(co1.locked) && all(e1 <= cfg_b0.abs_error_limit_m);
+
+                    % 3) Purely-observable B1 at CALIBRATED Stage-B threshold
+                    acfg_cal = acfg_same;
+                    if isfield(req, 'thresh_5x5_linear'), acfg_cal.thresh_stage_b_5x5_linear = double(req.thresh_5x5_linear); end
+                    co2 = ar_rx_observable('coarse_observable', op.eval.q, sc, op.eval, rcs_i, sc.seed + 101, acfg_cal, ...
+                        struct('mode', 'full', 'codebook', '5x5', 'use_ris', true, 'enable_nc_merge', false));
+                    fo2 = ar_rx_observable('fine_observable', op.eval.q, sc, co2, op.eval, rcs_i, rcs_i, sc.seed + 202, acfg_cal, struct('use_ris', true));
+                    e2 = fo2.audit_only.fine_err_m;
+                    s2 = all(co2.locked) && all(e2 <= cfg_b0.abs_error_limit_m);
+
+                    iso_res = struct('trial', tr_i, 'feasible', true, ...
+                        'b0_success_1m', logical(s0), 'b0_rmse_m', sqrt(mean(e0.^2)), 'b0_err_t1_m', e0(1), 'b0_err_t2_m', e0(2), ...
+                        'b1_same_thresh_success_1m', logical(s1), 'b1_same_thresh_rmse_m', sqrt(mean(e1.^2)), ...
+                        'b1_cal_thresh_success_1m', logical(s2), 'b1_cal_thresh_rmse_m', sqrt(mean(e2.^2)), ...
+                        'route_diff', logical((ci0.locked(2) && ~ci0.los_vis(2)) ~= strcmp(co1.capture_source{2}, 'stage_b_rr')), ...
+                        't2_nlos_true', logical(nc_geometry('blocked', op.eval.q, sc.targets(2,:).', cfg_b0.buildings)));
+                end
+                resp = struct('ok', true, 'iso_result', iso_res);
             otherwise
                 resp = struct('ok', false, 'error', sprintf('Unknown cmd: %s', cmd));
         end

@@ -167,35 +167,15 @@ def _worker_isolated(args: Tuple[int, List[int], Dict[str, float], int, str]) ->
 
     with PersistentMatlabBridge(AGENTIC_DIR) as bridge:
         for idx, tr in enumerate(todo, 1):
-            r0_resp, _ = bridge.request({"cmd": "run_b0_frozen", "trial": tr, "rcs_m2": 30.0, "base_seed": base_seed})
-            assert r0_resp.get("ok"), r0_resp
-            b0 = r0_resp["b0_result"]
-
-            ep = {
+            r_iso, _ = bridge.request({
+                "cmd": "run_isolated_b0_b1",
                 "trial": tr,
-                "rcs_true": 30.0,
-                "rcs_design": 30.0,
-                "sigma_prior_true": 2.0,
-                "gamma_u_db": 10.0,
-                "max_symbols": 1024,
-                "max_reloc_energy_kj": 2.0,
+                "rcs_m2": 30.0,
                 "base_seed": base_seed,
-                "soft_envelope": {"min_sinr_db": 10.0, "max_reloc_energy_kj": 2.0, "allow_relax": False},
-                **thresh,
-            }
-            b1 = run_b1_obs_1shot(bridge, ep)
-            rec = {
-                "trial": tr,
-                "b0_success_1m": bool(b0["success_1m"]),
-                "b0_rmse_m": float(b0["scene_rmse_m"]),
-                "b0_err_t1_m": float(b0["err_t1_m"]),
-                "b0_err_t2_m": float(b0["err_t2_m"]),
-                "b1_success_1m": bool(b1["success_1m"]),
-                "b1_rmse_m": float(b1["scene_rmse_m"]),
-                "b1_err_t1_m": float(b1["err_t1_m"]),
-                "b1_err_t2_m": float(b1["err_t2_m"]),
-                "t2_nlos_true": bool(b1.get("t2_nlos_true", False)),
-            }
+                "thresh_5x5_linear": thresh["thresh_5x5_linear"],
+            })
+            assert r_iso.get("ok"), r_iso
+            rec = dict(r_iso["iso_result"])
             atomic_write_json(iso_dir / f"iso_tr{tr:03d}.json", rec)
             atomic_write_json(
                 out_dir / f"worker_{wid:02d}.json",
@@ -644,9 +624,12 @@ def main() -> None:
         iso_rows = sorted([r for sub in iso_nested for r in sub], key=lambda x: x["trial"])
         n_iso = len(iso_rows)
         b0_succ = sum(1 for r in iso_rows if r["b0_success_1m"])
-        b1_succ = sum(1 for r in iso_rows if r["b1_success_1m"])
+        b1_same_succ = sum(1 for r in iso_rows if r["b1_same_thresh_success_1m"])
+        b1_cal_succ = sum(1 for r in iso_rows if r["b1_cal_thresh_success_1m"])
+        route_diffs = sum(1 for r in iso_rows if r.get("route_diff"))
         b0_rmse = math.sqrt(sum(r["b0_rmse_m"] ** 2 for r in iso_rows) / max(n_iso, 1))
-        b1_rmse = math.sqrt(sum(r["b1_rmse_m"] ** 2 for r in iso_rows) / max(n_iso, 1))
+        b1_same_rmse = math.sqrt(sum(r["b1_same_thresh_rmse_m"] ** 2 for r in iso_rows) / max(n_iso, 1))
+        b1_cal_rmse = math.sqrt(sum(r["b1_cal_thresh_rmse_m"] ** 2 for r in iso_rows) / max(n_iso, 1))
         iso_summary = {
             "n_scenes": n_iso,
             "rcs_true": 30.0,
@@ -656,14 +639,22 @@ def main() -> None:
             "b0_success_1m_count": b0_succ,
             "b0_success_1m_rate": round(b0_succ / max(n_iso, 1), 6),
             "b0_rmse_m": round(b0_rmse, 6),
-            "b1_success_1m_count": b1_succ,
-            "b1_success_1m_rate": round(b1_succ / max(n_iso, 1), 6),
-            "b1_rmse_m": round(b1_rmse, 6),
-            "succ_diff_pp": round(100.0 * (b1_succ - b0_succ) / max(n_iso, 1), 4),
+            "b1_same_thresh_success_1m_count": b1_same_succ,
+            "b1_same_thresh_success_1m_rate": round(b1_same_succ / max(n_iso, 1), 6),
+            "b1_same_thresh_rmse_m": round(b1_same_rmse, 6),
+            "b1_cal_thresh_success_1m_count": b1_cal_succ,
+            "b1_cal_thresh_success_1m_rate": round(b1_cal_succ / max(n_iso, 1), 6),
+            "b1_cal_thresh_rmse_m": round(b1_cal_rmse, 6),
+            "route_diff_count": route_diffs,
             "rows": iso_rows,
         }
         atomic_write_json(iso_file, iso_summary)
-        print(f"[Stage 1] Isolated B0={b0_succ}/{n_iso} ({b0_rmse:.4f}m) vs B1={b1_succ}/{n_iso} ({b1_rmse:.4f}m)", flush=True)
+        print(
+            f"[Stage 1] Isolated B0={b0_succ}/{n_iso} ({b0_rmse:.4f}m) | "
+            f"B1_same={b1_same_succ}/{n_iso} ({b1_same_rmse:.4f}m, route_diffs={route_diffs}) | "
+            f"B1_cal={b1_cal_succ}/{n_iso} ({b1_cal_rmse:.4f}m)",
+            flush=True,
+        )
     else:
         iso_summary = json.loads(iso_file.read_text(encoding="utf-8"))
         print(f"[Stage 1] Reusing cached isolated B0/B1 control ({iso_summary['n_scenes']} scenes).", flush=True)
