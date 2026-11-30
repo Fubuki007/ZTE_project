@@ -29,21 +29,8 @@ AGENT_TOOLS_SCHEMA: List[Dict[str, Any]] = [
     {
         "type": "function",
         "function": {
-            "name": "early_stop",
-            "description": "Accept current estimate or cleanly decline service when infeasible/low-confidence, saving remaining symbol and energy budget.",
-            "parameters": {
-                "type": "object",
-                "properties": {
-                    "reason": {"type": "string", "description": "Brief physical diagnosis for stopping."}
-                },
-            },
-        },
-    },
-    {
-        "type": "function",
-        "function": {
             "name": "scan_widen_7x7",
-            "description": "Run a 7x7 widened RIS coarse scan (175 symbols: 28x4 + 21x3, outer beam centers +/-8.4 deg, nominal +/-9.8 deg; thresh 13.54 dB). Best when Target 2 is missed due to prior drift / FOV-edge misalignment, trading ~2.4 dB dwell SNR for wider FOV.",
+            "description": "Run a 7x7 widened RIS coarse scan (175 symbols: 28x4 + 21x3, outer beam centers +/-8.4 deg, nominal +/-9.8 deg; thresh 13.54 dB). Use when deployed, Target 2 is unlocked, remaining_symbols >= 175, and prior FOV drift is indicated (stage_b_peak_at_fov_edge=true or rx_coarse_snr_t2_db < 9.5 dB).",
             "parameters": {"type": "object", "properties": {}},
         },
     },
@@ -51,13 +38,13 @@ AGENT_TOOLS_SCHEMA: List[Dict[str, Any]] = [
         "type": "function",
         "function": {
             "name": "retest_5x5_indep",
-            "description": "Run an independent-noise 5x5 RIS coarse retest (175 symbols: 25x7, thresh 13.41 dB) at the same UAV position. Best when Target 2 is inside FOV (peak not at edge, marginal sub-threshold SNR ~9-13.4 dB) and missed due to weak-RCS SNR noise fluctuation.",
+            "description": "Run an independent-noise 5x5 RIS coarse retest with calibrated 2-frame non-coherent power merge (175 symbols: 25x7, Erlang-2 thresh 11.01 dB). Use when deployed, Target 2 is unlocked, remaining_symbols >= 175, peak is NOT at FOV edge, and rx_coarse_snr_t2_db >= 9.5 dB.",
             "parameters": {
                 "type": "object",
                 "properties": {
                     "enable_nc_merge": {
                         "type": "boolean",
-                        "description": "False for standard standalone independent retest (default); True for calibrated 2-frame non-coherent power merge (thresh 11.01 dB).",
+                        "description": "Set true for calibrated 2-frame non-coherent power merge (default true).",
                     }
                 },
             },
@@ -67,7 +54,7 @@ AGENT_TOOLS_SCHEMA: List[Dict[str, Any]] = [
         "type": "function",
         "function": {
             "name": "negotiate_sla_pareto",
-            "description": "Compute-only (0 symbols) Pareto scan strictly within the task's pre-authorized soft-constraint envelope to find feasible (gamma_u_db, energy) operating points when the original SLA is infeasible.",
+            "description": "Compute-only (0 symbols) Pareto scan strictly within soft_envelope when soft_envelope.allow_relax is true and initial SLA is infeasible or sensing-starved (pred_c2_snr_t2_db < 13.5 dB).",
             "parameters": {"type": "object", "properties": {}},
         },
     },
@@ -75,31 +62,42 @@ AGENT_TOOLS_SCHEMA: List[Dict[str, Any]] = [
         "type": "function",
         "function": {
             "name": "run_baseline_txrx",
-            "description": "Run baseline UAV placement and 5x5 coarse+fine Tx/Rx with an authorized gamma_u_db (e.g., after negotiate_sla_pareto finds a feasible operating point).",
+            "description": "Run baseline UAV placement and 5x5 coarse+fine Tx/Rx with an authorized gamma_u_db selected from negotiate_sla_pareto.",
             "parameters": {
                 "type": "object",
                 "properties": {
                     "gamma_u_db": {"type": "number", "description": "Authorized downlink SINR threshold in dB."},
                     "use_ris": {"type": "boolean", "description": "Whether to enable passive 32x32 RIS (default true)."},
                 },
+                "required": ["gamma_u_db"],
             },
+        },
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "early_stop",
+            "description": "Terminate episode and accept current estimate (or decline service if comm_feasible is false and allow_relax is false, or if remaining_symbols < 175).",
+            "parameters": {"type": "object", "properties": {}},
         },
     },
 ]
 
 AGENT_SYSTEM_PROMPT = """You are an event-driven 6G O-RAN Cognitive Orchestrator managing a 28 GHz UAV-BS + 32x32 passive RIS ISAC system.
-You NEVER output raw antenna weights or RIS phase shifts. You ONLY call verified physics tools within the authorized SLA and budget.
+You NEVER output raw antenna weights or RIS phase shifts. You ONLY invoke one of the declared physics tools.
 
-Key physical decision rules you must reason about from observable telemetry:
-1. Calibrated Stage-B detection thresholds: 5x5 single-frame = 13.41 dB (7 sym/beam, outer center +/-5.6 deg); 7x7 single-frame = 13.54 dB (3-4 sym/beam, outer center +/-8.4 deg, loses ~2.4 dB dwell SNR); 5x5 2-frame non-coherent power merge (retest_5x5_indep with enable_nc_merge=true) = 11.01 dB (calibrated Erlang-2 threshold, ~2.4 dB integration gain with no phase-coherence assumption).
-2. Multi-root-cause diagnosis when Target 2 is unlocked or design failed:
-   - Comm-sensing infeasibility / energy squeeze / sensing power starvation (F3): if comm_feasible is False, OR relocation was rejected, OR (capture_status_t2 == 'unlocked' AND pred_c2_snr_t2_db < 13.5 AND soft_envelope.allow_relax is True):
-     * If soft_envelope.allow_relax is True, call negotiate_sla_pareto FIRST (0 symbols), then call run_baseline_txrx with the highest feasible authorized gamma_u_db that achieves pred_c2_snr_t2_db >= 14.0 (or highest pred_c2_snr_t2_db if none >= 14.0).
-     * If soft_envelope.allow_relax is False (or no feasible point exists), call early_stop immediately (honest service rejection).
-   - Prior FOV drift (F1): if capture_status_t2 == 'unlocked', remaining_symbols >= 175, and (stage_b_peak_at_fov_edge is True OR rx_coarse_snr_t2_db < 9.5) while pred_c2_snr_t2_db >= 13.5 -> call scan_widen_7x7.
-   - Weak-RCS SNR starvation (F2): if capture_status_t2 == 'unlocked', remaining_symbols >= 175, stage_b_peak_at_fov_edge is False, and rx_coarse_snr_t2_db >= 9.5 -> call retest_5x5_indep with enable_nc_merge=true (avoid widening to 7x7 which drops dwell SNR further!).
-3. If remaining_symbols < 175 or both targets are already locked with acceptable fit, call early_stop immediately to save budget.
-Respond ONLY with a single tool call and zero prose explanation."""
+Decision procedure from observable telemetry:
+1. HARD INFEASIBILITY (initial accepted=false or comm_feasible=false):
+   - If soft_envelope.allow_relax is true: call negotiate_sla_pareto (0 symbols), then call run_baseline_txrx with the highest feasible authorized gamma_u_db (preferring pred_c2_snr_t2_db >= 14.0 dB, else highest pred_c2_snr_t2_db, with reloc_energy_kj <= remaining_reloc_energy_kj).
+   - If soft_envelope.allow_relax is false (or Pareto finds no feasible candidate): call early_stop immediately (honest service rejection).
+2. DEPLOYED (comm_feasible=true) WITH TARGET 2 UNLOCKED (capture_status_t2 == 'unlocked'):
+   - First check authorized SLA relaxation: if soft_envelope.allow_relax is true AND pred_c2_snr_t2_db < 13.5 AND remaining_symbols >= 512 AND you have not negotiated yet -> call negotiate_sla_pareto first, then run_baseline_txrx with the best feasible lower gamma_u_db.
+   - Otherwise, if remaining_symbols >= 175:
+     * Prior FOV drift (stage_b_peak_at_fov_edge is true OR rx_coarse_snr_t2_db < 9.5 dB): call scan_widen_7x7 (if not already tried).
+     * Weak-RCS SNR starvation (stage_b_peak_at_fov_edge is false AND rx_coarse_snr_t2_db >= 9.5 dB): call retest_5x5_indep with enable_nc_merge=true (if not already tried).
+     * If one recovery action already failed and remaining_symbols >= 175, try the other untried recovery action (retest_5x5_indep or scan_widen_7x7).
+3. STOP CONDITION: If both targets are locked OR remaining_symbols < 175 OR all useful actions have been tried, call early_stop immediately.
+Invoke exactly ONE tool call via the native tool calling interface."""
 
 
 def extract_json_object(text: str) -> Optional[Dict[str, Any]]:
@@ -452,7 +450,7 @@ def run_b5_agentic_ran(
         res = llm.chat(
             messages=messages,
             tools=AGENT_TOOLS_SCHEMA,
-            tool_choice="auto",
+            tool_choice="required",
             max_tokens=1024,
             temperature=0.0,
             tag=f"{tag_prefix}_t{turn}",
@@ -460,12 +458,14 @@ def run_b5_agentic_ran(
         llm_calls += 1
         llm_latency_ms += res["latency_ms"]
 
-        # Parse native tool_calls first, then fallback to JSON content
+        # Parse native tool_calls first, then standard JSON fallback
         tool_name = None
         tool_args: Dict[str, Any] = {}
         tc_id = f"call_turn_{turn}"
+        raw_tc_obj: Optional[Dict[str, Any]] = None
         if res["tool_calls"]:
             tc = res["tool_calls"][0]
+            raw_tc_obj = tc
             tc_id = tc.get("id", tc_id)
             fn = tc.get("function", {})
             tool_name = fn.get("name")
@@ -477,9 +477,14 @@ def run_b5_agentic_ran(
                 tool_args = raw_args
         else:
             obj = extract_json_object(res["content"])
-            if obj and "tool_name" in obj:
-                tool_name = obj.get("tool_name")
-                tool_args = obj.get("args", {}) if isinstance(obj.get("args"), dict) else {}
+            if obj:
+                if "tool_name" in obj:
+                    tool_name = obj.get("tool_name")
+                    tool_args = obj.get("args", {}) if isinstance(obj.get("args"), dict) else {}
+                elif "name" in obj:
+                    tool_name = obj.get("name")
+                    cand_args = obj.get("parameters", obj.get("arguments", {}))
+                    tool_args = cand_args if isinstance(cand_args, dict) else {}
 
         if tool_name == "retest_5x5_indep":
             tool_args["enable_nc_merge"] = bool(enable_nc_merge)
@@ -491,14 +496,34 @@ def run_b5_agentic_ran(
             if invalid_streak >= 2:
                 break
             messages.append({"role": "assistant", "content": res["content"]})
-            messages.append({"role": "user", "content": "Error: you must invoke one of the declared tools. Try again."})
+            messages.append({"role": "user", "content": "Error: you must invoke one of the declared tools via native tool_calls. Try again."})
             continue
 
         t_ok, t_reason, t_resp = _exec_tool(bridge, guard, tool_name, tool_args)
+        asst_tc_msg: Dict[str, Any] = {
+            "role": "assistant",
+            "content": None,
+            "tool_calls": [
+                raw_tc_obj if raw_tc_obj is not None else {
+                    "id": tc_id,
+                    "type": "function",
+                    "function": {"name": tool_name, "arguments": json.dumps(tool_args, ensure_ascii=False)},
+                }
+            ],
+        }
         if not t_ok:
             invalid_streak += 1
-            messages.append({"role": "assistant", "content": f"Attempted tool {tool_name}({json.dumps(tool_args)})"})
-            messages.append({"role": "user", "content": f"GUARDRAIL_REJECTED ({t_reason}). Remaining symbols={guard.state.remaining_symbols}. Choose a valid tool or early_stop."})
+            messages.append(asst_tc_msg)
+            messages.append({
+                "role": "tool",
+                "tool_call_id": tc_id,
+                "content": json.dumps({
+                    "accepted": False,
+                    "guardrail_rejected": t_reason,
+                    "remaining_symbols": guard.state.remaining_symbols,
+                    "remaining_reloc_energy_kj": guard.state.remaining_reloc_energy_kj,
+                }, ensure_ascii=False),
+            })
             if invalid_streak >= 2:
                 break
             continue
@@ -507,24 +532,22 @@ def run_b5_agentic_ran(
         if tool_name == "early_stop":
             break
 
-        # Check if newly locked cleanly -> allow immediate exit or let agent confirm stop
+        # Check if newly locked cleanly -> allow immediate exit
         new_tel = t_resp.get("telemetry") or {}
         if new_tel.get("capture_status_t2") == "locked" and new_tel.get("capture_status_t1") == "locked":
             break
         if guard.state.remaining_symbols < 175 and tool_name in ("scan_widen_7x7", "retest_5x5_indep"):
             break
 
-        messages.append({"role": "assistant", "content": f"Called {tool_name}({json.dumps(tool_args)})"})
+        messages.append(asst_tc_msg)
         messages.append({
-            "role": "user",
+            "role": "tool",
+            "tool_call_id": tc_id,
             "content": json.dumps({
-                "tool_result": {
-                    "tool": tool_name,
-                    "telemetry": new_tel if new_tel else None,
-                    "pareto_candidates": t_resp.get("pareto_candidates"),
-                    "budget_ledger": t_resp.get("budget_ledger"),
-                },
-                "instruction": "Inspect updated telemetry and remaining budget. Call next tool or early_stop.",
+                "tool": tool_name,
+                "telemetry": new_tel if new_tel else None,
+                "pareto_candidates": t_resp.get("pareto_candidates"),
+                "budget_ledger": t_resp.get("budget_ledger"),
             }, ensure_ascii=False),
         })
 

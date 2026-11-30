@@ -1,0 +1,33 @@
+{
+  "id": "agentic_ran_pilot_20261130_110902",
+  "profile": "pilot",
+  "workers": 8,
+  "config": {
+    "cal_trials": 500,
+    "isolated_b0_b1_scenes": 30,
+    "track_a_scenes": 10,
+    "track_b_scenes": 10,
+    "seed_track_a": 20261129,
+    "seed_track_b": 20261201,
+    "seed_isolated": 20261129,
+    "enable_nc_merge": true
+  },
+  "total_isolated_scenes": 30,
+  "total_track_a_cases": 30,
+  "total_track_b_tasks": 30,
+  "track_a_policies": [
+    "B1_Obs_1Shot",
+    "B2a_BlindWide",
+    "B2b_BlindRetest",
+    "B3_RuleFSM",
+    "B5_AgenticRAN",
+    "B6_FiniteOracle"
+  ],
+  "track_b_policies": [
+    "B3b_LLMParse_RulePlan",
+    "B5_AgenticRAN",
+    "B4_PromptOnly"
+  ],
+  "t6_dropped_at_gate2": true,
+  "started_at": "2026-11-30T11:09:02.428271"
+}
