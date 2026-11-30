@@ -1,0 +1,27 @@
+{
+  "passed": true,
+  "local_python": "3.13.0",
+  "local_matlab_bridge": {
+    "matlab_version": "24.1.0.2537033 (R2024a)",
+    "ping_count": 20,
+    "rtt_p50_ms": 31.092,
+    "rtt_p95_ms": 32.396,
+    "rtt_max_ms": 47.22,
+    "passed_under_50ms": true
+  },
+  "server_audit_20261130": {
+    "host": "jzm123@100.120.122.2",
+    "cpu_cores": 64,
+    "cpu_model": "Intel(R) Xeon(R) Gold 6130 @ 2.10GHz",
+    "ram_gib": 62,
+    "gpus": [
+      "NVIDIA GeForce RTX 3090 (24576 MiB)",
+      "NVIDIA GeForce RTX 3090 (24576 MiB)"
+    ],
+    "python": "3.11.2",
+    "deepseek_https_reachable": true,
+    "deepseek_unauth_probe_ms": 266.0,
+    "matlab_path": "/home/jzm123/MATLAB/R2022b/bin/matlab"
+  },
+  "note": "LLM inference latency (p50/p95/p99) will be measured in Gate 0b/Gate 2 once API key or local GPU model is activated."
+}
