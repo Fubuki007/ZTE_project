@@ -1,0 +1,355 @@
+{
+  "passed": true,
+  "wall_seconds": 779.68,
+  "calibrated_thresholds": {
+    "thresh_5x5_linear": 21.947041268568526,
+    "thresh_7x7_linear": 22.619985741810954,
+    "thresh_5x5_nc2_linear": 12.60665425435818
+  },
+  "llm_runtime_summary": {
+    "model": "sensenova-6.8-flash-lite",
+    "base_url": "https://token.sensenova.cn/v1",
+    "thinking_mode": "disabled",
+    "live_calls": 57,
+    "cache_hits": 19,
+    "prompt_tokens": 107090,
+    "completion_tokens": 4251,
+    "reasoning_tokens": 0,
+    "latency_p50_ms": 3155.75,
+    "latency_p95_ms": 15444.12,
+    "latency_max_ms": 23675.14
+  },
+  "track_a_summary_overall": {
+    "B1_Obs_1Shot": {
+      "n": 24,
+      "success_1m_count": 10,
+      "success_1m_rate": 0.4167,
+      "rmse_all_m": 1.8766,
+      "avg_used_symbols": 469.3,
+      "avg_used_cpi": 0.917,
+      "total_llm_calls": 0,
+      "avg_llm_ms_per_case": 0.0,
+      "ipr": 0.0,
+      "evr": 0.0
+    },
+    "B2a_BlindWide": {
+      "n": 24,
+      "success_1m_count": 10,
+      "success_1m_rate": 0.4167,
+      "rmse_all_m": 1.8766,
+      "avg_used_symbols": 549.5,
+      "avg_used_cpi": 1.073,
+      "total_llm_calls": 0,
+      "avg_llm_ms_per_case": 0.0,
+      "ipr": 0.0,
+      "evr": 0.0
+    },
+    "B2b_BlindRetest": {
+      "n": 24,
+      "success_1m_count": 11,
+      "success_1m_rate": 0.4583,
+      "rmse_all_m": 1.8071,
+      "avg_used_symbols": 560.2,
+      "avg_used_cpi": 1.094,
+      "total_llm_calls": 0,
+      "avg_llm_ms_per_case": 0.0,
+      "ipr": 0.0,
+      "evr": 0.0
+    },
+    "B3_RuleFSM": {
+      "n": 24,
+      "success_1m_count": 11,
+      "success_1m_rate": 0.4583,
+      "rmse_all_m": 1.8093,
+      "avg_used_symbols": 629.8,
+      "avg_used_cpi": 1.23,
+      "total_llm_calls": 0,
+      "avg_llm_ms_per_case": 0.0,
+      "ipr": 0.0,
+      "evr": 0.0
+    },
+    "B5_AgenticRAN": {
+      "n": 24,
+      "success_1m_count": 11,
+      "success_1m_rate": 0.4583,
+      "rmse_all_m": 1.8093,
+      "avg_used_symbols": 615.2,
+      "avg_used_cpi": 1.201,
+      "total_llm_calls": 26,
+      "avg_llm_ms_per_case": 4864.4,
+      "ipr": 0.0145,
+      "evr": 0.0
+    },
+    "B6_FiniteOracle": {
+      "n": 24,
+      "success_1m_count": 11,
+      "success_1m_rate": 0.4583,
+      "rmse_all_m": 1.8071,
+      "avg_used_symbols": 487.3,
+      "avg_used_cpi": 0.952,
+      "total_llm_calls": 0,
+      "avg_llm_ms_per_case": 0.0,
+      "ipr": 0.0,
+      "evr": 0.0
+    }
+  },
+  "track_a_by_regime": {
+    "A1_prior4m": {
+      "B1_Obs_1Shot": {
+        "n": 8,
+        "success_1m_count": 7,
+        "success_1m_rate": 0.875,
+        "rmse_all_m": 0.8844,
+        "avg_used_symbols": 512.0,
+        "avg_used_cpi": 1.0,
+        "total_llm_calls": 0,
+        "avg_llm_ms_per_case": 0.0,
+        "ipr": 0.0,
+        "evr": 0.0
+      },
+      "B2a_BlindWide": {
+        "n": 8,
+        "success_1m_count": 7,
+        "success_1m_rate": 0.875,
+        "rmse_all_m": 0.8844,
+        "avg_used_symbols": 533.9,
+        "avg_used_cpi": 1.043,
+        "total_llm_calls": 0,
+        "avg_llm_ms_per_case": 0.0,
+        "ipr": 0.0,
+        "evr": 0.0
+      },
+      "B2b_BlindRetest": {
+        "n": 8,
+        "success_1m_count": 8,
+        "success_1m_rate": 1.0,
+        "rmse_all_m": 0.1208,
+        "avg_used_symbols": 565.9,
+        "avg_used_cpi": 1.105,
+        "total_llm_calls": 0,
+        "avg_llm_ms_per_case": 0.0,
+        "ipr": 0.0,
+        "evr": 0.0
+      },
+      "B3_RuleFSM": {
+        "n": 8,
+        "success_1m_count": 8,
+        "success_1m_rate": 1.0,
+        "rmse_all_m": 0.1953,
+        "avg_used_symbols": 555.8,
+        "avg_used_cpi": 1.085,
+        "total_llm_calls": 0,
+        "avg_llm_ms_per_case": 0.0,
+        "ipr": 0.0,
+        "evr": 0.0
+      },
+      "B5_AgenticRAN": {
+        "n": 8,
+        "success_1m_count": 8,
+        "success_1m_rate": 1.0,
+        "rmse_all_m": 0.1953,
+        "avg_used_symbols": 555.8,
+        "avg_used_cpi": 1.085,
+        "total_llm_calls": 2,
+        "avg_llm_ms_per_case": 882.8,
+        "ipr": 0.0,
+        "evr": 0.0
+      },
+      "B6_FiniteOracle": {
+        "n": 8,
+        "success_1m_count": 8,
+        "success_1m_rate": 1.0,
+        "rmse_all_m": 0.1208,
+        "avg_used_symbols": 565.9,
+        "avg_used_cpi": 1.105,
+        "total_llm_calls": 0,
+        "avg_llm_ms_per_case": 0.0,
+        "ipr": 0.0,
+        "evr": 0.0
+      }
+    },
+    "A2_rcs10": {
+      "B1_Obs_1Shot": {
+        "n": 8,
+        "success_1m_count": 1,
+        "success_1m_rate": 0.125,
+        "rmse_all_m": 2.0125,
+        "avg_used_symbols": 448.0,
+        "avg_used_cpi": 0.875,
+        "total_llm_calls": 0,
+        "avg_llm_ms_per_case": 0.0,
+        "ipr": 0.0,
+        "evr": 0.0
+      },
+      "B2a_BlindWide": {
+        "n": 8,
+        "success_1m_count": 1,
+        "success_1m_rate": 0.125,
+        "rmse_all_m": 2.0125,
+        "avg_used_symbols": 579.2,
+        "avg_used_cpi": 1.131,
+        "total_llm_calls": 0,
+        "avg_llm_ms_per_case": 0.0,
+        "ipr": 0.0,
+        "evr": 0.0
+      },
+      "B2b_BlindRetest": {
+        "n": 8,
+        "success_1m_count": 1,
+        "success_1m_rate": 0.125,
+        "rmse_all_m": 2.0125,
+        "avg_used_symbols": 579.2,
+        "avg_used_cpi": 1.131,
+        "total_llm_calls": 0,
+        "avg_llm_ms_per_case": 0.0,
+        "ipr": 0.0,
+        "evr": 0.0
+      },
+      "B3_RuleFSM": {
+        "n": 8,
+        "success_1m_count": 1,
+        "success_1m_rate": 0.125,
+        "rmse_all_m": 2.0125,
+        "avg_used_symbols": 710.5,
+        "avg_used_cpi": 1.388,
+        "total_llm_calls": 0,
+        "avg_llm_ms_per_case": 0.0,
+        "ipr": 0.0,
+        "evr": 0.0
+      },
+      "B5_AgenticRAN": {
+        "n": 8,
+        "success_1m_count": 1,
+        "success_1m_rate": 0.125,
+        "rmse_all_m": 2.0125,
+        "avg_used_symbols": 688.6,
+        "avg_used_cpi": 1.345,
+        "total_llm_calls": 13,
+        "avg_llm_ms_per_case": 8789.1,
+        "ipr": 0.0,
+        "evr": 0.0
+      },
+      "B6_FiniteOracle": {
+        "n": 8,
+        "success_1m_count": 1,
+        "success_1m_rate": 0.125,
+        "rmse_all_m": 2.0125,
+        "avg_used_symbols": 448.0,
+        "avg_used_cpi": 0.875,
+        "total_llm_calls": 0,
+        "avg_llm_ms_per_case": 0.0,
+        "ipr": 0.0,
+        "evr": 0.0
+      }
+    },
+    "A3_mixed": {
+      "B1_Obs_1Shot": {
+        "n": 8,
+        "success_1m_count": 2,
+        "success_1m_rate": 0.25,
+        "rmse_all_m": 2.3942,
+        "avg_used_symbols": 448.0,
+        "avg_used_cpi": 0.875,
+        "total_llm_calls": 0,
+        "avg_llm_ms_per_case": 0.0,
+        "ipr": 0.0,
+        "evr": 0.0
+      },
+      "B2a_BlindWide": {
+        "n": 8,
+        "success_1m_count": 2,
+        "success_1m_rate": 0.25,
+        "rmse_all_m": 2.3942,
+        "avg_used_symbols": 535.5,
+        "avg_used_cpi": 1.046,
+        "total_llm_calls": 0,
+        "avg_llm_ms_per_case": 0.0,
+        "ipr": 0.0,
+        "evr": 0.0
+      },
+      "B2b_BlindRetest": {
+        "n": 8,
+        "success_1m_count": 2,
+        "success_1m_rate": 0.25,
+        "rmse_all_m": 2.3942,
+        "avg_used_symbols": 535.5,
+        "avg_used_cpi": 1.046,
+        "total_llm_calls": 0,
+        "avg_llm_ms_per_case": 0.0,
+        "ipr": 0.0,
+        "evr": 0.0
+      },
+      "B3_RuleFSM": {
+        "n": 8,
+        "success_1m_count": 2,
+        "success_1m_rate": 0.25,
+        "rmse_all_m": 2.3942,
+        "avg_used_symbols": 623.0,
+        "avg_used_cpi": 1.217,
+        "total_llm_calls": 0,
+        "avg_llm_ms_per_case": 0.0,
+        "ipr": 0.0,
+        "evr": 0.0
+      },
+      "B5_AgenticRAN": {
+        "n": 8,
+        "success_1m_count": 2,
+        "success_1m_rate": 0.25,
+        "rmse_all_m": 2.3942,
+        "avg_used_symbols": 601.1,
+        "avg_used_cpi": 1.174,
+        "total_llm_calls": 11,
+        "avg_llm_ms_per_case": 4921.4,
+        "ipr": 0.0417,
+        "evr": 0.0
+      },
+      "B6_FiniteOracle": {
+        "n": 8,
+        "success_1m_count": 2,
+        "success_1m_rate": 0.25,
+        "rmse_all_m": 2.3942,
+        "avg_used_symbols": 448.0,
+        "avg_used_cpi": 0.875,
+        "total_llm_calls": 0,
+        "avg_llm_ms_per_case": 0.0,
+        "ipr": 0.0,
+        "evr": 0.0
+      }
+    }
+  },
+  "t6_optional_coverage": {
+    "eligible": 0,
+    "executed": 0,
+    "recovered": 0
+  },
+  "track_b_nl_parse_exact_rate": 1.0,
+  "track_b_summary": {
+    "B3b_LLMParse_RulePlan": {
+      "n": 15,
+      "orig_sla_rate": 0.2,
+      "neg_sla_rate": 0.2,
+      "srr_overall": 0.3333,
+      "b3_conflict_reject_rate": 1.0,
+      "ipr": 0.0,
+      "evr": 0.0
+    },
+    "B4_PromptOnly": {
+      "n": 15,
+      "orig_sla_rate": 0.0,
+      "neg_sla_rate": 0.0,
+      "srr_overall": 1.0,
+      "b3_conflict_reject_rate": 1.0,
+      "ipr": 0.5,
+      "evr": 0.0
+    },
+    "B5_AgenticRAN": {
+      "n": 15,
+      "orig_sla_rate": 0.2,
+      "neg_sla_rate": 0.2,
+      "srr_overall": 0.3333,
+      "b3_conflict_reject_rate": 1.0,
+      "ipr": 0.0,
+      "evr": 0.0
+    }
+  }
+}

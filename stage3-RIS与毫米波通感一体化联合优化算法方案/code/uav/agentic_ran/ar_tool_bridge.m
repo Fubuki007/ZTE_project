@@ -23,7 +23,7 @@ end
 function serve_tcp(port)
 % Connects to local Python TCP server on 127.0.0.1:port and serves newline-delimited JSON RPC.
 acfg = ar_config('full');
-client = tcpclient('127.0.0.1', double(port), 'Timeout', 30);
+client = tcpclient('127.0.0.1', double(port), 'Timeout', 3600);
 configureTerminator(client, 'LF');
 ep_state = [];
 while true
@@ -246,7 +246,7 @@ switch tool_name
         mname = 'Proposed_Joint_CRB';
         if ~use_ris, mname = 'OnlineUAV_NoRIS'; end
 
-        opt = nc_optimizer('solve_method', mname, st.scene, st.rcs_design, struct('q_noris', st.uav_pos, 'q_ris', st.uav_pos), cfg_t);
+        opt = solve_method_cached(mname, st.scene, st.rcs_design, st.uav_pos, cfg_t);
         ev = opt.eval;
         st.ledger.total_opt_seconds = st.ledger.total_opt_seconds + opt.opt_seconds;
 
@@ -375,15 +375,14 @@ switch tool_name
         else
             g_lo = st.soft_envelope.min_sinr_db;
             g_hi = st.orig_gamma_db;
-            g_grid = unique(sort([g_hi, max(g_lo, g_hi - 2), max(g_lo, g_hi - 4), g_lo], 'descend'));
+            g_grid = unique(sort([g_hi, max(g_lo, g_hi - 2), max(g_lo, g_hi - 4), g_lo], 'descend'), 'stable');
         end
         candidates = {};
         for gi = 1:numel(g_grid)
             cfg_g = st.cfg;
             cfg_g.comm_sinr_db = [g_grid(gi), g_grid(gi)];
             cfg_g.comm_gamma = 10.^(cfg_g.comm_sinr_db / 10);
-            opt = nc_optimizer('solve_method', 'Proposed_Joint_CRB', st.scene, st.rcs_design, ...
-                struct('q_noris', st.uav_pos, 'q_ris', st.uav_pos), cfg_g);
+            opt = solve_method_cached('Proposed_Joint_CRB', st.scene, st.rcs_design, st.uav_pos, cfg_g);
             st.ledger.total_opt_seconds = st.ledger.total_opt_seconds + opt.opt_seconds;
             [df, ef, ~] = compute_reloc_cost(st.uav_pos, opt.eval.q, st.acfg);
             ok_e = opt.eval.feasible && (ef <= st.soft_envelope.max_reloc_energy_kj + 1e-9);
@@ -457,6 +456,29 @@ switch tool_name
         resp = make_reject('unknown_tool', sprintf('Unknown tool: %s', tool_name), st);
 end
 st.action_history{end+1} = tool_name;
+end
+
+function opt = solve_method_cached(mname, scene, rcs_design, uav_pos, cfg_t)
+% Deterministic memoization of nc_optimizer across paired baselines on the same scene/SLA.
+% Preserves bit-identical results and authentic recorded opt_seconds in budget_ledger!
+persistent opt_cache
+if isempty(opt_cache)
+    opt_cache = containers.Map('KeyType', 'char', 'ValueType', 'any');
+end
+sig_t = 2.0;
+if isfield(scene, 'sigma_prior_true'), sig_t = scene.sigma_prior_true; end
+key = sprintf('%s_%d_%.3f_%.3f_%.3f_%.2f_%.2f_%.2f', ...
+    mname, scene.seed, sig_t, rcs_design, cfg_t.comm_sinr_db(1), uav_pos(1), uav_pos(2), uav_pos(3));
+if isKey(opt_cache, key)
+    opt = opt_cache(key);
+else
+    opt = nc_optimizer('solve_method', mname, scene, rcs_design, ...
+        struct('q_noris', uav_pos, 'q_ris', uav_pos), cfg_t);
+    if opt_cache.Count > 256
+        remove(opt_cache, keys(opt_cache));
+    end
+    opt_cache(key) = opt;
+end
 end
 
 function [st, s] = next_noise_seed(st)
@@ -617,6 +639,8 @@ aud.scene_rmse_m = sqrt(mean(err.^2));
 aud.success_1m = logical(cap_both && all(err <= st.cfg.abs_error_limit_m));
 aud.orig_sla_met = logical(aud.success_1m && (st.active_gamma_db >= st.orig_gamma_db - 1e-4));
 aud.neg_sla_met = logical(aud.success_1m && (st.active_gamma_db >= st.soft_envelope.min_sinr_db - 1e-4));
+aud.t2_nlos_true = logical(nc_geometry('blocked', st.uav_pos, st.scene.targets(2,:).', st.cfg.buildings));
+aud.t2_via_ris_design = logical(~isempty(st.current_eval) && st.current_eval.t2_via_ris);
 aud.budget_ledger = st.ledger;
 aud.actions = {st.action_history};
 end

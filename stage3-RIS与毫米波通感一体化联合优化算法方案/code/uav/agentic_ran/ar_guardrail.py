@@ -292,7 +292,7 @@ class PersistentMatlabBridge:
         self._conn, _ = self._srv.accept()
         self._conn.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)
         self._conn.settimeout(180.0)
-        self._rfile = self._conn.makefile("r", encoding="utf-8", newline="\n")
+        self._rfile = self._conn.makefile("r", encoding="utf-8", errors="replace", newline="\n")
         return time.perf_counter() - t0
 
     def request(self, payload: Dict[str, Any]) -> Tuple[Dict[str, Any], float]:

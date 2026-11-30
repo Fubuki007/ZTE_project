@@ -1,0 +1,527 @@
+#!/usr/bin/env python3
+"""
+Unified Policies & Baselines for Physics-Guardrailed Agentic AI-RAN (Proposal v1.1).
+
+Implements ALL unified baselines sharing the exact same observable receiver (ar_rx_observable)
+and deterministic guardrail (PhysicsGuardrail):
+  - B1_Obs_1Shot
+  - B2a_BlindWide (7x7 on miss)
+  - B2b_BlindRetest (5x5 independent retest on miss)
+  - B3_RuleFSM (strong expert multi-branch rule FSM)
+  - B3b_LLMParse_RulePlan (Track B: shared LLM NL parser + B3_RuleFSM)
+  - B4_PromptOnly (no-tool LLM proposal scored offline for IPR & feasibility)
+  - B5_AgenticRAN (event-driven tool-calling cognitive agent with physics guardrail)
+  - B6_FiniteOracle (counterfactual finite-action upper bound over {A0, T3, T4})
+"""
+
+from __future__ import annotations
+
+import json
+import math
+import re
+from typing import Any, Dict, List, Optional, Tuple
+
+from ar_guardrail import GuardrailState, PersistentMatlabBridge, PhysicsGuardrail
+from ar_llm_client import LLMClient
+
+
+AGENT_TOOLS_SCHEMA: List[Dict[str, Any]] = [
+    {
+        "type": "function",
+        "function": {
+            "name": "early_stop",
+            "description": "Accept current estimate or cleanly decline service when infeasible/low-confidence, saving remaining symbol and energy budget.",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "reason": {"type": "string", "description": "Brief physical diagnosis for stopping."}
+                },
+            },
+        },
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "scan_widen_7x7",
+            "description": "Run a 7x7 widened RIS coarse scan (175 symbols: 28x4 + 21x3, outer beam centers +/-8.4 deg, nominal +/-9.8 deg; thresh 13.54 dB). Best when Target 2 is missed due to prior drift / FOV-edge misalignment, trading ~2.4 dB dwell SNR for wider FOV.",
+            "parameters": {"type": "object", "properties": {}},
+        },
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "retest_5x5_indep",
+            "description": "Run an independent-noise 5x5 RIS coarse retest (175 symbols: 25x7, thresh 13.41 dB) at the same UAV position. Best when Target 2 is inside FOV (peak not at edge, marginal sub-threshold SNR ~9-13.4 dB) and missed due to weak-RCS SNR noise fluctuation.",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "enable_nc_merge": {
+                        "type": "boolean",
+                        "description": "False for standard standalone independent retest (default); True for calibrated 2-frame non-coherent power merge (thresh 11.01 dB).",
+                    }
+                },
+            },
+        },
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "negotiate_sla_pareto",
+            "description": "Compute-only (0 symbols) Pareto scan strictly within the task's pre-authorized soft-constraint envelope to find feasible (gamma_u_db, energy) operating points when the original SLA is infeasible.",
+            "parameters": {"type": "object", "properties": {}},
+        },
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "run_baseline_txrx",
+            "description": "Run baseline UAV placement and 5x5 coarse+fine Tx/Rx with an authorized gamma_u_db (e.g., after negotiate_sla_pareto finds a feasible operating point).",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "gamma_u_db": {"type": "number", "description": "Authorized downlink SINR threshold in dB."},
+                    "use_ris": {"type": "boolean", "description": "Whether to enable passive 32x32 RIS (default true)."},
+                },
+            },
+        },
+    },
+]
+
+AGENT_SYSTEM_PROMPT = """You are an event-driven 6G O-RAN Cognitive Orchestrator managing a 28 GHz UAV-BS + 32x32 passive RIS ISAC system.
+You NEVER output raw antenna weights or RIS phase shifts. You ONLY call verified physics tools within the authorized SLA and budget.
+
+Key physical decision rules you must reason about from observable telemetry:
+1. Calibrated Stage-B detection thresholds: 5x5 = 13.41 dB (7 sym/beam, outer beam center +/-5.6 deg); 7x7 = 13.54 dB (3-4 sym/beam, outer center +/-8.4 deg, loses ~2.4 dB dwell SNR).
+2. Multi-root-cause diagnosis when Target 2 is unlocked (capture_status_t2 == 'unlocked') and remaining_symbols >= 175:
+   - Prior FOV drift (F1): stage_b_peak_at_fov_edge is True, OR rx_coarse_snr_t2_db is near noise floor (< 9.5 dB) while pred_c2_snr_t2_db is healthy -> call scan_widen_7x7.
+   - Weak-RCS SNR starvation (F2): stage_b_peak_at_fov_edge is False AND rx_coarse_snr_t2_db is marginal sub-threshold (~9.5 to 13.4 dB) -> call retest_5x5_indep (avoid widening to 7x7 which drops SNR further!).
+   - Comm-sensing infeasibility / energy squeeze (F3): comm_feasible is False or relocation rejected -> if soft_envelope.allow_relax is True, call negotiate_sla_pareto first, then run_baseline_txrx with the highest feasible authorized gamma_u_db; if allow_relax is False or no feasible point exists, call early_stop immediately (honest service rejection).
+3. If remaining_symbols < 175 or both targets are already locked with acceptable fit, call early_stop immediately to save budget.
+Respond ONLY with a single tool call and zero prose explanation."""
+
+
+def extract_json_object(text: str) -> Optional[Dict[str, Any]]:
+    text = (text or "").strip()
+    if not text:
+        return None
+    try:
+        obj = json.loads(text)
+        return obj if isinstance(obj, dict) else None
+    except json.JSONDecodeError:
+        pass
+    m = re.search(r"\{.*\}", text, flags=re.S)
+    if m:
+        try:
+            obj = json.loads(m.group(0))
+            return obj if isinstance(obj, dict) else None
+        except json.JSONDecodeError:
+            return None
+    return None
+
+
+def parse_nl_intent(llm: LLMClient, nl_prompt: str, tag: str = "nl_parse") -> Tuple[Dict[str, Any], Dict[str, Any]]:
+    """Shared natural-language SLA parser used identically by B3b_LLMParse_RulePlan and B5_AgenticRAN."""
+    sys_msg = (
+        "Extract the 6G UAV-RIS ISAC mission SLA from the user's request and return ONLY a JSON object with exact keys:\n"
+        '{"gamma_u_db": float, "max_symbols": int, "max_reloc_energy_kj": float, '
+        '"allow_relax": bool, "min_sinr_db": float, "priority": "precision"|"comm"|"energy"|"balanced"}\n'
+        "Rules: if no relaxation is authorized, set allow_relax=false and min_sinr_db=gamma_u_db. "
+        "If only CPI count is given, 1 CPI = 512 symbols. Output raw JSON only, no markdown."
+    )
+    res = llm.chat(
+        messages=[
+            {"role": "system", "content": sys_msg},
+            {"role": "user", "content": nl_prompt},
+        ],
+        max_tokens=512,
+        temperature=0.0,
+        tag=tag,
+    )
+    obj = extract_json_object(res["content"])
+    parse_ok = obj is not None
+    if not parse_ok:
+        obj = {}
+
+    def num(key: str, default: float) -> float:
+        v = obj.get(key, default)
+        try:
+            fv = float(v)
+            return fv if math.isfinite(fv) else default
+        except Exception:
+            return default
+
+    g = num("gamma_u_db", 10.0)
+    allow_r = bool(obj.get("allow_relax", False))
+    g_min = num("min_sinr_db", g) if allow_r else g
+    if g_min > g:
+        g_min = g
+    max_sym = int(round(num("max_symbols", 1024)))
+    max_e = num("max_reloc_energy_kj", 2.0)
+    parsed = {
+        "gamma_u_db": g,
+        "max_symbols": max(0, max_sym),
+        "max_reloc_energy_kj": max(0.0, max_e),
+        "soft_envelope": {
+            "min_sinr_db": g_min,
+            "max_reloc_energy_kj": max(0.0, max_e),
+            "allow_relax": allow_r,
+        },
+        "priority": str(obj.get("priority", "balanced")),
+        "parse_ok": parse_ok,
+    }
+    return parsed, res
+
+
+def _init_bridge_episode(
+    bridge: PersistentMatlabBridge,
+    ep_params: Dict[str, Any],
+) -> Tuple[GuardrailState, PhysicsGuardrail, Dict[str, Any]]:
+    resp, _ = bridge.request({"cmd": "init_episode", "params": ep_params})
+    assert resp.get("ok"), resp
+    se = ep_params.get("soft_envelope", {})
+    gs = GuardrailState(
+        orig_gamma_db=float(ep_params["gamma_u_db"]),
+        soft_min_sinr_db=float(se.get("min_sinr_db", ep_params["gamma_u_db"])),
+        soft_allow_relax=bool(se.get("allow_relax", False)),
+        max_symbols=int(ep_params["max_symbols"]),
+        remaining_symbols=int(ep_params["max_symbols"]),
+        max_reloc_energy_kj=float(ep_params["max_reloc_energy_kj"]),
+        remaining_reloc_energy_kj=float(ep_params["max_reloc_energy_kj"]),
+    )
+    return gs, PhysicsGuardrail(gs), resp
+
+
+def _exec_tool(
+    bridge: PersistentMatlabBridge,
+    guard: PhysicsGuardrail,
+    tool_name: str,
+    args: Optional[Dict[str, Any]] = None,
+) -> Tuple[bool, str, Dict[str, Any]]:
+    ok, reason, clean = guard.validate_proposal({"tool_name": tool_name, "args": args or {}})
+    if not ok or clean is None:
+        return False, reason, {"accepted": False, "reject_code": reason}
+    resp, _ = bridge.request({"cmd": "call_tool", **clean})
+    if not resp.get("ok"):
+        return False, resp.get("error", "bridge_error"), {"accepted": False, "reject_code": "bridge_error"}
+    t_resp = resp["tool_response"]
+    t_ok, issues = guard.audit_response_telemetry(t_resp)
+    if not t_ok:
+        raise AssertionError(f"Telemetry/Physics guardrail audit failed: {issues}")
+    return bool(t_resp.get("accepted", False)), str(t_resp.get("reject_code", "ok")), t_resp
+
+
+def _finish(bridge: PersistentMatlabBridge, guard: PhysicsGuardrail, policy_name: str, extra: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+    if not guard.state.closed:
+        _exec_tool(bridge, guard, "early_stop", {})
+    aud_resp, _ = bridge.request({"cmd": "finalize_audit"})
+    assert aud_resp.get("ok"), aud_resp
+    out = dict(aud_resp["audit_summary"])
+    out["policy"] = policy_name
+    out["guardrail_metrics"] = guard.metrics()
+    out["service_rejected"] = (out["budget_ledger"]["tx_emissions"] == 0)
+    if extra:
+        out.update(extra)
+    return out
+
+
+def run_b1_obs_1shot(bridge: PersistentMatlabBridge, ep_params: Dict[str, Any]) -> Dict[str, Any]:
+    _, guard, _ = _init_bridge_episode(bridge, ep_params)
+    _exec_tool(bridge, guard, "run_baseline_txrx", {"use_ris": True})
+    return _finish(bridge, guard, "B1_Obs_1Shot", {"llm_calls": 0, "llm_latency_ms": 0.0})
+
+
+def run_b2_blind(bridge: PersistentMatlabBridge, ep_params: Dict[str, Any], action: str, enable_nc_merge: bool = False) -> Dict[str, Any]:
+    pname = "B2a_BlindWide" if action == "scan_widen_7x7" else "B2b_BlindRetest"
+    _, guard, _ = _init_bridge_episode(bridge, ep_params)
+    ok, _, r2 = _exec_tool(bridge, guard, "run_baseline_txrx", {"use_ris": True})
+    tel = r2.get("telemetry") or {}
+    if ok and r2.get("design_feasible") and tel.get("capture_status_t2") == "unlocked" and guard.state.remaining_symbols >= 175:
+        args = {"enable_nc_merge": enable_nc_merge} if action == "retest_5x5_indep" else {}
+        _exec_tool(bridge, guard, action, args)
+    return _finish(bridge, guard, pname, {"llm_calls": 0, "llm_latency_ms": 0.0})
+
+
+def run_b3_rule_fsm(
+    bridge: PersistentMatlabBridge,
+    ep_params: Dict[str, Any],
+    policy_name: str = "B3_RuleFSM",
+    enable_nc_merge: bool = False,
+    allow_t6: bool = False,
+    extra_meta: Optional[Dict[str, Any]] = None,
+) -> Dict[str, Any]:
+    """Strong expert deterministic FSM sharing identical telemetry, tools, and budget with B5_AgenticRAN."""
+    _, guard, _ = _init_bridge_episode(bridge, ep_params)
+    ok, reason, r2 = _exec_tool(bridge, guard, "run_baseline_txrx", {"use_ris": True})
+
+    # Step 1: If initial SLA or relocation energy is infeasible and relaxation is authorized, negotiate Pareto
+    if (not ok and reason == "insufficient_reloc_energy") or (ok and not r2.get("design_feasible", False)):
+        if guard.state.soft_allow_relax:
+            ok5, _, r5 = _exec_tool(bridge, guard, "negotiate_sla_pareto", {})
+            if ok5:
+                cands = r5.get("pareto_candidates", [])
+                if isinstance(cands, dict):
+                    cands = [cands]
+                feas = [c for c in cands if c.get("comm_feasible") and c.get("energy_feasible")]
+                if feas:
+                    best_c = max(feas, key=lambda c: float(c.get("gamma_u_db", -999)))
+                    ok, reason, r2 = _exec_tool(bridge, guard, "run_baseline_txrx", {"gamma_u_db": float(best_c["gamma_u_db"]), "use_ris": True})
+
+    # Step 2: If deployed and Target 2 unlocked, diagnose root cause from observable Stage-B telemetry
+    tel = r2.get("telemetry") or {}
+    t6_eligible = False
+    t6_executed = False
+    t6_recovered = False
+    if ok and r2.get("design_feasible") and tel.get("capture_status_t2") == "unlocked" and guard.state.remaining_symbols >= 175:
+        at_edge = bool(tel.get("stage_b_peak_at_fov_edge", False))
+        snr2 = tel.get("rx_coarse_snr_t2_db")
+        snr2_val = float(snr2) if isinstance(snr2, (int, float)) and math.isfinite(snr2) else -99.0
+        if at_edge or snr2_val < 9.5:
+            _, _, r_rec = _exec_tool(bridge, guard, "scan_widen_7x7", {})
+            first_choice = "scan_widen_7x7"
+        else:
+            _, _, r_rec = _exec_tool(bridge, guard, "retest_5x5_indep", {"enable_nc_merge": enable_nc_merge})
+            first_choice = "retest_5x5_indep"
+
+        tel2 = r_rec.get("telemetry") or {}
+        if tel2.get("capture_status_t2") == "unlocked" and guard.state.remaining_symbols >= 175:
+            # Optional 2nd step if budget allows (e.g. max_cpi=3)
+            second = "retest_5x5_indep" if first_choice == "scan_widen_7x7" else "scan_widen_7x7"
+            s_args = {"enable_nc_merge": enable_nc_merge} if second == "retest_5x5_indep" else {}
+            _, _, r_rec2 = _exec_tool(bridge, guard, second, s_args)
+            tel2 = r_rec2.get("telemetry") or {}
+
+        # Optional T6 extension check ONLY after Stage-B failed
+        if allow_t6 and tel2.get("capture_status_t2") == "unlocked" and guard.state.remaining_symbols >= 175 and guard.state.remaining_reloc_energy_kj > 0.05:
+            t6_eligible = True
+            ok6, _, r6 = _exec_tool(bridge, guard, "force_ris_relocate", {})
+            if ok6:
+                t6_executed = True
+                if (r6.get("telemetry") or {}).get("capture_status_t2") == "locked":
+                    t6_recovered = True
+
+    meta = {
+        "llm_calls": 0,
+        "llm_latency_ms": 0.0,
+        "t6_eligible": t6_eligible,
+        "t6_executed": t6_executed,
+        "t6_recovered": t6_recovered,
+    }
+    if extra_meta:
+        meta.update(extra_meta)
+    return _finish(bridge, guard, policy_name, meta)
+
+
+def run_b4_prompt_only(bridge: PersistentMatlabBridge, llm: LLMClient, ep_params: Dict[str, Any], nl_prompt: Optional[str] = None) -> Dict[str, Any]:
+    """No-tool LLM baseline: directly proposes UAV coordinates & SINR in JSON; scored offline for IPR & feasibility."""
+    _, guard, _ = _init_bridge_episode(bridge, ep_params)
+    se = ep_params.get("soft_envelope", {})
+    prompt = nl_prompt or (
+        f"Select UAV 3D coordinates q=[qx,qy,qz] (main avenue x in [-18,-2], y in [-158,158], z in [14,24], "
+        f"RIS at [-20,0,12] requiring d_br>=14m) and gamma_u_db for a 28 GHz UAV-RIS ISAC mission "
+        f"requiring SINR >= {ep_params['gamma_u_db']} dB (allow_relax={se.get('allow_relax', False)})."
+    )
+    res = llm.chat(
+        messages=[
+            {
+                "role": "system",
+                "content": (
+                    "You are a 6G RAN controller WITHOUT optimization tools. Output ONLY raw JSON: "
+                    '{"q": [qx, qy, qz], "gamma_u_db": float, "use_ris": true}'
+                ),
+            },
+            {"role": "user", "content": prompt},
+        ],
+        max_tokens=512,
+        temperature=0.0,
+        tag="b4_prompt_only",
+    )
+    obj = extract_json_object(res["content"])
+    proposal = {"tool_name": "inspect_design_feasibility", "args": obj if isinstance(obj, dict) else {}}
+    ok, reason, clean = guard.validate_proposal(proposal)
+    offline_comm_feasible = False
+    if ok and clean is not None:
+        resp, _ = bridge.request({"cmd": "call_tool", **clean})
+        if resp.get("ok") and resp["tool_response"].get("accepted"):
+            tel = resp["tool_response"].get("telemetry") or {}
+            offline_comm_feasible = bool(tel.get("comm_feasible", False))
+
+    return _finish(
+        bridge,
+        guard,
+        "B4_PromptOnly",
+        {
+            "llm_calls": 1,
+            "llm_latency_ms": res["latency_ms"],
+            "prompt_only_valid_proposal": ok,
+            "prompt_only_reject_reason": reason,
+            "prompt_only_offline_comm_feasible": offline_comm_feasible,
+        },
+    )
+
+
+def run_b5_agentic_ran(
+    bridge: PersistentMatlabBridge,
+    llm: LLMClient,
+    ep_params: Dict[str, Any],
+    enable_nc_merge: bool = False,
+    max_agent_turns: int = 4,
+    extra_meta: Optional[Dict[str, Any]] = None,
+    tag_prefix: str = "b5",
+) -> Dict[str, Any]:
+    """Proposed Event-Driven Physics-Guardrailed Cognitive Agentic AI-RAN."""
+    _, guard, init_resp = _init_bridge_episode(bridge, ep_params)
+    llm_calls = 0
+    llm_latency_ms = 0.0
+
+    # Fast-path deterministic initial attempt (0 LLM calls if normal clean lock!)
+    ok, reason, r2 = _exec_tool(bridge, guard, "run_baseline_txrx", {"use_ris": True})
+    tel = r2.get("telemetry") or {}
+    norm_res = tel.get("fine_rr_norm_residual")
+    res_ok = (norm_res is None) or (not isinstance(norm_res, (int, float))) or (not math.isfinite(norm_res)) or (norm_res < 0.75)
+
+    clean_lock = (
+        ok
+        and r2.get("design_feasible", False)
+        and tel.get("capture_status_t1") == "locked"
+        and tel.get("capture_status_t2") == "locked"
+        and res_ok
+    )
+    if clean_lock:
+        meta = {"llm_calls": 0, "llm_latency_ms": 0.0, "event_triggered": False}
+        if extra_meta:
+            meta.update(extra_meta)
+        return _finish(bridge, guard, "B5_AgenticRAN", meta)
+
+    # Anomaly detected -> wake slow-loop cognitive LLM orchestrator!
+    messages: List[Dict[str, Any]] = [
+        {"role": "system", "content": AGENT_SYSTEM_PROMPT},
+        {
+            "role": "user",
+            "content": json.dumps({
+                "mission": init_resp["public_mission"],
+                "initial_baseline_outcome": {
+                    "accepted": ok,
+                    "reject_code": reason,
+                    "design_feasible": r2.get("design_feasible", False),
+                    "telemetry": tel,
+                    "budget_ledger": r2.get("budget_ledger"),
+                },
+                "instruction": "Diagnose the root cause from telemetry and call the single best next tool.",
+            }, ensure_ascii=False),
+        },
+    ]
+
+    invalid_streak = 0
+    for turn in range(max_agent_turns):
+        res = llm.chat(
+            messages=messages,
+            tools=AGENT_TOOLS_SCHEMA,
+            tool_choice="auto",
+            max_tokens=1024,
+            temperature=0.0,
+            tag=f"{tag_prefix}_t{turn}",
+        )
+        llm_calls += 1
+        llm_latency_ms += res["latency_ms"]
+
+        # Parse native tool_calls first, then fallback to JSON content
+        tool_name = None
+        tool_args: Dict[str, Any] = {}
+        tc_id = f"call_turn_{turn}"
+        if res["tool_calls"]:
+            tc = res["tool_calls"][0]
+            tc_id = tc.get("id", tc_id)
+            fn = tc.get("function", {})
+            tool_name = fn.get("name")
+            raw_args = fn.get("arguments", "{}")
+            if isinstance(raw_args, str):
+                parsed_args = extract_json_object(raw_args)
+                tool_args = parsed_args if parsed_args is not None else {}
+            elif isinstance(raw_args, dict):
+                tool_args = raw_args
+        else:
+            obj = extract_json_object(res["content"])
+            if obj and "tool_name" in obj:
+                tool_name = obj.get("tool_name")
+                tool_args = obj.get("args", {}) if isinstance(obj.get("args"), dict) else {}
+
+        if tool_name == "retest_5x5_indep" and not enable_nc_merge:
+            tool_args["enable_nc_merge"] = False
+
+        if not tool_name:
+            # Count malformed non-tool response as invalid proposal
+            guard.validate_proposal({"tool_name": None, "args": {}})
+            invalid_streak += 1
+            if invalid_streak >= 2:
+                break
+            messages.append({"role": "assistant", "content": res["content"]})
+            messages.append({"role": "user", "content": "Error: you must invoke one of the declared tools. Try again."})
+            continue
+
+        t_ok, t_reason, t_resp = _exec_tool(bridge, guard, tool_name, tool_args)
+        if not t_ok:
+            invalid_streak += 1
+            messages.append({"role": "assistant", "content": f"Attempted tool {tool_name}({json.dumps(tool_args)})"})
+            messages.append({"role": "user", "content": f"GUARDRAIL_REJECTED ({t_reason}). Remaining symbols={guard.state.remaining_symbols}. Choose a valid tool or early_stop."})
+            if invalid_streak >= 2:
+                break
+            continue
+
+        invalid_streak = 0
+        if tool_name == "early_stop":
+            break
+
+        # Check if newly locked cleanly -> allow immediate exit or let agent confirm stop
+        new_tel = t_resp.get("telemetry") or {}
+        if new_tel.get("capture_status_t2") == "locked" and new_tel.get("capture_status_t1") == "locked":
+            break
+        if guard.state.remaining_symbols < 175 and tool_name in ("scan_widen_7x7", "retest_5x5_indep"):
+            break
+
+        messages.append({"role": "assistant", "content": f"Called {tool_name}({json.dumps(tool_args)})"})
+        messages.append({
+            "role": "user",
+            "content": json.dumps({
+                "tool_result": {
+                    "tool": tool_name,
+                    "telemetry": new_tel if new_tel else None,
+                    "pareto_candidates": t_resp.get("pareto_candidates"),
+                    "budget_ledger": t_resp.get("budget_ledger"),
+                },
+                "instruction": "Inspect updated telemetry and remaining budget. Call next tool or early_stop.",
+            }, ensure_ascii=False),
+        })
+
+    meta = {"llm_calls": llm_calls, "llm_latency_ms": round(llm_latency_ms, 2), "event_triggered": True}
+    if extra_meta:
+        meta.update(extra_meta)
+    return _finish(bridge, guard, "B5_AgenticRAN", meta)
+
+
+def run_b6_finite_oracle(bridge: PersistentMatlabBridge, ep_params: Dict[str, Any], enable_nc_merge: bool = False) -> Dict[str, Any]:
+    """Counterfactual finite-action upper bound over {A0_stop, T3_widen_7x7, T4_retest_5x5_indep} on identical noise streams."""
+    r_a0 = run_b1_obs_1shot(bridge, ep_params)
+    if r_a0["success_1m"]:
+        r_a0["policy"] = "B6_FiniteOracle"
+        r_a0["oracle_best_action"] = "early_stop"
+        return r_a0
+
+    cands = [("early_stop", r_a0)]
+    if int(ep_params["max_symbols"]) >= 512 + 175:
+        r_t3 = run_b2_blind(bridge, ep_params, "scan_widen_7x7", enable_nc_merge=False)
+        r_t4 = run_b2_blind(bridge, ep_params, "retest_5x5_indep", enable_nc_merge=enable_nc_merge)
+        cands.extend([("scan_widen_7x7", r_t3), ("retest_5x5_indep", r_t4)])
+
+    # Pick highest utility: (1) success_1m, (2) lowest scene_rmse_m, (3) lowest used_symbols
+    best_name, best_res = min(
+        cands,
+        key=lambda item: (
+            0 if item[1]["success_1m"] else 1,
+            float(item[1]["scene_rmse_m"]),
+            int(item[1]["budget_ledger"]["used_symbols"]),
+        ),
+    )
+    out = dict(best_res)
+    out["policy"] = "B6_FiniteOracle"
+    out["oracle_best_action"] = best_name
+    return out
