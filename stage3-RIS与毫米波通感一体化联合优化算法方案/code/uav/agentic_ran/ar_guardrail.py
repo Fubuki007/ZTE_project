@@ -33,6 +33,7 @@ ALLOWED_TOOLS = {
     "retest_5x5_indep",
     "negotiate_sla_pareto",
     "force_ris_relocate",
+    "ask_operator_clarification",
 }
 
 POLICY_TELEMETRY_WHITELIST = {
@@ -174,6 +175,11 @@ class PhysicsGuardrail:
         elif tool == "negotiate_sla_pareto":
             pass
 
+        elif tool == "ask_operator_clarification":
+            if self.state.deployed:
+                self.state.invalid_proposals += 1
+                return False, "clarification_must_precede_deployment", None
+
         elif tool == "inspect_design_feasibility":
             if "use_ris" in args and not isinstance(args["use_ris"], bool):
                 self.state.invalid_proposals += 1
@@ -291,7 +297,7 @@ class PersistentMatlabBridge:
         )
         self._conn, _ = self._srv.accept()
         self._conn.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)
-        self._conn.settimeout(180.0)
+        self._conn.settimeout(900.0)
         self._rfile = self._conn.makefile("r", encoding="utf-8", errors="replace", newline="\n")
         return time.perf_counter() - t0
 

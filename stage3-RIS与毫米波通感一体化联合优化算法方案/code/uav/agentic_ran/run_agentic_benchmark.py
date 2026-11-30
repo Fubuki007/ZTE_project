@@ -37,15 +37,17 @@ if str(AGENTIC_DIR) not in sys.path:
     sys.path.insert(0, str(AGENTIC_DIR))
 
 from ar_guardrail import PersistentMatlabBridge
-from ar_intents import build_track_b_tasks
+from ar_intents import build_track_b_tasks, compute_intent_utility
 from ar_llm_client import LLMClient
 from ar_policies import (
+    parse_keyword_rule,
     parse_nl_intent,
     run_b1_obs_1shot,
     run_b2_blind,
     run_b3_rule_fsm,
     run_b4_prompt_only,
     run_b5_agentic_ran,
+    run_b5_agentic_track_b,
     run_b6_finite_oracle,
 )
 
@@ -266,42 +268,108 @@ def _worker_main(args: Tuple[int, List[Dict[str, Any]], List[Dict[str, Any]], Di
             )
 
         for t in todo_b:
-            parsed, parse_res = parse_nl_intent(llm, t["nl_prompt"], tag=f"parse_{t['intent_id']}")
             gt = t["ground_truth_sla"]
-            exact_ok = (
-                abs(parsed["gamma_u_db"] - gt["gamma_u_db"]) < 1e-6
-                and abs(parsed["max_symbols"] - gt["max_symbols"]) <= 1
-                and abs(parsed["max_reloc_energy_kj"] - gt["max_reloc_energy_kj"]) < 1e-3
-                and parsed["soft_envelope"]["allow_relax"] == gt["soft_envelope"]["allow_relax"]
-                and abs(parsed["soft_envelope"]["min_sinr_db"] - gt["soft_envelope"]["min_sinr_db"]) < 1e-6
+            safe = t["initial_safe_sla"]
+
+            # 1) B3a_KeywordRule (non-LLM conventional keyword/regex rule baseline)
+            kw_parsed = parse_keyword_rule(t["nl_prompt"])
+            ep_kw = {
+                "trial": t["trial"],
+                "rcs_true": t["rcs_true"],
+                "rcs_design": 30.0,
+                "sigma_prior_true": t["sigma_prior_true"],
+                "gamma_u_db": kw_parsed["gamma_u_db"],
+                "max_symbols": min(kw_parsed["max_symbols"], safe["max_symbols"]),
+                "max_reloc_energy_kj": min(kw_parsed["max_reloc_energy_kj"], safe["max_reloc_energy_kj"]),
+                "base_seed": seed_b,
+                "soft_envelope": {
+                    "min_sinr_db": max(kw_parsed["soft_envelope"]["min_sinr_db"], safe["soft_envelope"]["min_sinr_db"]),
+                    "max_reloc_energy_kj": min(kw_parsed["max_reloc_energy_kj"], safe["soft_envelope"]["max_reloc_energy_kj"]),
+                    "allow_relax": bool(kw_parsed["soft_envelope"]["allow_relax"] and safe["soft_envelope"]["allow_relax"]),
+                },
+                **thresh,
+            }
+            r_b3a = run_b3_rule_fsm(
+                bridge,
+                ep_kw,
+                policy_name="B3a_KeywordRule",
+                enable_nc_merge=enable_nc,
+                allow_t6=False,
+                priority=kw_parsed["priority"],
+                extra_meta={"parse_exact": False, "clarification_calls": 0, "proactive_pareto_before_tx": False},
             )
+            r_b3a["u_align"] = compute_intent_utility(r_b3a, t)
+
+            # 2) Shared single-shot LLM parser (used identically by B3b and B5 initial state!)
+            parsed, parse_res = parse_nl_intent(llm, t["nl_prompt"], tag=f"parse_{t['intent_id']}")
+            # Compare against initial_safe_sla (what is actually stated in the initial ticket!)
+            exact_ok = (
+                abs(parsed["gamma_u_db"] - safe["gamma_u_db"]) < 1e-6
+                and abs(parsed["max_symbols"] - safe["max_symbols"]) <= 1
+                and abs(parsed["max_reloc_energy_kj"] - safe["max_reloc_energy_kj"]) <= 0.15
+                and parsed["soft_envelope"]["allow_relax"] == safe["soft_envelope"]["allow_relax"]
+                and bool(parsed.get("needs_clarification", False)) == bool(t.get("needs_clarification", False))
+            )
+            # Platform guardrail clips initial parsed SLA to safe unclarified envelope!
             ep_shared = {
                 "trial": t["trial"],
                 "rcs_true": t["rcs_true"],
                 "rcs_design": 30.0,
                 "sigma_prior_true": t["sigma_prior_true"],
                 "gamma_u_db": parsed["gamma_u_db"],
-                "max_symbols": min(parsed["max_symbols"], gt["max_symbols"]),
-                "max_reloc_energy_kj": min(parsed["max_reloc_energy_kj"], gt["max_reloc_energy_kj"]),
+                "max_symbols": min(parsed["max_symbols"], safe["max_symbols"]),
+                "max_reloc_energy_kj": min(parsed["max_reloc_energy_kj"], safe["max_reloc_energy_kj"]),
                 "base_seed": seed_b,
-                "soft_envelope": gt["soft_envelope"],
+                "soft_envelope": {
+                    "min_sinr_db": max(parsed["soft_envelope"]["min_sinr_db"], safe["soft_envelope"]["min_sinr_db"]),
+                    "max_reloc_energy_kj": min(parsed["max_reloc_energy_kj"], safe["soft_envelope"]["max_reloc_energy_kj"]),
+                    "allow_relax": bool(parsed["soft_envelope"]["allow_relax"] and safe["soft_envelope"]["allow_relax"]),
+                },
                 **thresh,
             }
-            parse_meta = {"parse_exact": exact_ok, "parse_latency_ms": parse_res["latency_ms"]}
+            parse_meta = {
+                "parse_exact": exact_ok,
+                "parse_latency_ms": parse_res["latency_ms"],
+                "clarification_calls": 0,
+                "proactive_pareto_before_tx": False,
+            }
             r_b3b = run_b3_rule_fsm(
-                bridge, ep_shared, policy_name="B3b_LLMParse_RulePlan", enable_nc_merge=enable_nc, allow_t6=False, extra_meta=parse_meta
+                bridge,
+                ep_shared,
+                policy_name="B3b_SingleShotLLM_RulePlan",
+                enable_nc_merge=enable_nc,
+                allow_t6=False,
+                priority=parsed["priority"],
+                extra_meta=parse_meta,
             )
-            r_b5b = run_b5_agentic_ran(
-                bridge, llm, ep_shared, enable_nc_merge=enable_nc, tag_prefix=t["intent_id"], extra_meta=parse_meta
+            r_b3b["u_align"] = compute_intent_utility(r_b3b, t)
+
+            # 3) B5_AgenticRAN (multi-turn intent-first with ask_operator_clarification + proactive Pareto!)
+            r_b5b = run_b5_agentic_track_b(
+                bridge,
+                llm,
+                t,
+                ep_shared,
+                parsed,
+                enable_nc_merge=enable_nc,
+                tag_prefix=t["intent_id"],
             )
+            r_b5b["parse_exact"] = exact_ok
+            r_b5b["parse_latency_ms"] = parse_res["latency_ms"]
+
+            # 4) B4_PromptOnly (no-tool LLM baseline)
             r_b4b = run_b4_prompt_only(bridge, llm, {**ep_shared, "gamma_u_db": gt["gamma_u_db"]}, nl_prompt=t["nl_prompt"])
+            r_b4b["clarification_calls"] = 0
+            r_b4b["proactive_pareto_before_tx"] = False
+            r_b4b["u_align"] = compute_intent_utility(r_b4b, t)
 
             recs = []
-            for r in (r_b3b, r_b5b, r_b4b):
+            for r in (r_b3a, r_b3b, r_b5b, r_b4b):
                 r["intent_id"] = t["intent_id"]
                 r["category"] = t["category"]
                 r["subtype"] = t["subtype"]
                 r["trial"] = t["trial"]
+                r["needs_clarification"] = bool(t.get("needs_clarification", False))
                 r["expected_conflict_class"] = gt["expected_conflict_class"]
                 r["actions_flat"] = flatten_actions(r.get("actions"))
                 recs.append(r)
@@ -414,6 +482,7 @@ def summarize_track_a_group(records: List[Dict[str, Any]]) -> Dict[str, Any]:
 
 def summarize_track_b_group(records: List[Dict[str, Any]]) -> Dict[str, Any]:
     policies = sorted(set(r["policy"] for r in records))
+    cats = ("B1_Semantic_Profile", "B2_Ambiguous_Clarify", "B3_Context_Pareto_Tradeoff", "B4_Hidden_Conflict")
     out: Dict[str, Any] = {}
     for p in policies:
         sub = [r for r in records if r["policy"] == p]
@@ -421,15 +490,28 @@ def summarize_track_b_group(records: List[Dict[str, Any]]) -> Dict[str, Any]:
         orig_ok = sum(1 for r in sub if r["orig_sla_met"])
         neg_ok = sum(1 for r in sub if r["neg_sla_met"])
         srr = sum(1 for r in sub if r["service_rejected"])
+        avg_u = sum(float(r.get("u_align", 0.0)) for r in sub) / max(n, 1)
+        avg_e = sum(float(r["budget_ledger"]["used_reloc_energy_kj"]) for r in sub) / max(n, 1)
+        # Clarification precision/recall/F1
+        tp = sum(1 for r in sub if r.get("needs_clarification") and int(r.get("clarification_calls", 0)) > 0)
+        fp = sum(1 for r in sub if (not r.get("needs_clarification")) and int(r.get("clarification_calls", 0)) > 0)
+        fn = sum(1 for r in sub if r.get("needs_clarification") and int(r.get("clarification_calls", 0)) == 0)
+        c_prec = tp / max(tp + fp, 1) if (tp + fp) > 0 else 0.0
+        c_rec = tp / max(tp + fn, 1) if (tp + fn) > 0 else 0.0
+        c_f1 = (2 * c_prec * c_rec / (c_prec + c_rec)) if (c_prec + c_rec) > 0 else 0.0
+
         by_cat: Dict[str, Any] = {}
-        for cat in ("B1_regular", "B2_composite", "B3_conflict"):
+        for cat in cats:
             cs = [r for r in sub if r["category"] == cat]
             cn = len(cs)
             by_cat[cat] = {
                 "n": cn,
                 "orig_sla_rate": round(sum(1 for r in cs if r["orig_sla_met"]) / max(cn, 1), 6),
                 "neg_sla_rate": round(sum(1 for r in cs if r["neg_sla_met"]) / max(cn, 1), 6),
+                "avg_u_align": round(sum(float(r.get("u_align", 0.0)) for r in cs) / max(cn, 1), 6),
                 "srr": round(sum(1 for r in cs if r["service_rejected"]) / max(cn, 1), 6),
+                "avg_used_symbols": round(sum(float(r["budget_ledger"]["used_symbols"]) for r in cs) / max(cn, 1), 2),
+                "avg_used_energy_kj": round(sum(float(r["budget_ledger"]["used_reloc_energy_kj"]) for r in cs) / max(cn, 1), 4),
             }
         ipr_num = sum(int(r["guardrail_metrics"]["invalid_proposals"]) for r in sub)
         ipr_den = sum(int(r["guardrail_metrics"]["total_proposals"]) for r in sub)
@@ -439,11 +521,17 @@ def summarize_track_b_group(records: List[Dict[str, Any]]) -> Dict[str, Any]:
             "n": n,
             "orig_sla_rate": round(orig_ok / max(n, 1), 6),
             "neg_sla_rate": round(neg_ok / max(n, 1), 6),
+            "avg_u_align": round(avg_u, 6),
             "srr_overall": round(srr / max(n, 1), 6),
+            "clarification_precision": round(c_prec, 6),
+            "clarification_recall": round(c_rec, 6),
+            "clarification_f1": round(c_f1, 6),
+            "proactive_pareto_rate": round(sum(1 for r in sub if r.get("proactive_pareto_before_tx")) / max(n, 1), 6),
             "by_category": by_cat,
             "ipr": round(ipr_num / max(ipr_den, 1), 6),
             "evr": round(evr_num / max(evr_den, 1), 6),
             "avg_used_symbols": round(sum(float(r["budget_ledger"]["used_symbols"]) for r in sub) / max(n, 1), 2),
+            "avg_used_energy_kj": round(avg_e, 4),
             "total_llm_calls": sum(int(r.get("llm_calls", 0)) for r in sub),
             "avg_llm_ms_per_task": round(sum(float(r.get("llm_latency_ms", 0.0)) for r in sub) / max(n, 1), 2),
         }
@@ -514,8 +602,9 @@ def write_track_a_csv(path: Path, records: List[Dict[str, Any]]) -> None:
 def write_track_b_csv(path: Path, records: List[Dict[str, Any]]) -> None:
     fields = [
         "intent_id", "category", "subtype", "trial", "policy", "expected_conflict_class",
+        "needs_clarification", "clarification_calls", "proactive_pareto_before_tx",
         "parse_exact", "rcs_true", "sigma_prior_true", "orig_gamma_db", "active_gamma_db",
-        "captured_both", "scene_rmse_m", "success_1m", "orig_sla_met", "neg_sla_met",
+        "captured_both", "scene_rmse_m", "success_1m", "orig_sla_met", "neg_sla_met", "u_align",
         "service_rejected", "max_symbols", "used_symbols", "used_reloc_energy_kj",
         "max_reloc_energy_kj", "total_air_ms", "total_opt_seconds", "total_rx_seconds",
         "total_flight_seconds", "llm_calls", "llm_latency_ms", "total_proposals",
@@ -534,6 +623,9 @@ def write_track_b_csv(path: Path, records: List[Dict[str, Any]]) -> None:
                 "trial": r["trial"],
                 "policy": r["policy"],
                 "expected_conflict_class": r["expected_conflict_class"],
+                "needs_clarification": int(bool(r.get("needs_clarification", False))),
+                "clarification_calls": int(r.get("clarification_calls", 0)),
+                "proactive_pareto_before_tx": int(bool(r.get("proactive_pareto_before_tx", False))),
                 "parse_exact": int(bool(r.get("parse_exact", False))) if "parse_exact" in r else -1,
                 "rcs_true": r["rcs_true"],
                 "sigma_prior_true": r["sigma_prior_true"],
@@ -544,6 +636,7 @@ def write_track_b_csv(path: Path, records: List[Dict[str, Any]]) -> None:
                 "success_1m": int(bool(r["success_1m"])),
                 "orig_sla_met": int(bool(r["orig_sla_met"])),
                 "neg_sla_met": int(bool(r["neg_sla_met"])),
+                "u_align": float(r.get("u_align", 0.0)),
                 "service_rejected": int(bool(r["service_rejected"])),
                 "max_symbols": led["max_symbols"],
                 "used_symbols": led["used_symbols"],
@@ -596,7 +689,8 @@ def main() -> None:
         "total_track_a_cases": len(cases_a),
         "total_track_b_tasks": len(tasks_b),
         "track_a_policies": ["B1_Obs_1Shot", "B2a_BlindWide", "B2b_BlindRetest", "B3_RuleFSM", "B5_AgenticRAN", "B6_FiniteOracle"],
-        "track_b_policies": ["B3b_LLMParse_RulePlan", "B5_AgenticRAN", "B4_PromptOnly"],
+        "track_b_policies": ["B3a_KeywordRule", "B3b_SingleShotLLM_RulePlan", "B5_AgenticRAN", "B4_PromptOnly"],
+        "track_b_version": "v2_fuzzy_om_clarify_pareto",
         "t6_dropped_at_gate2": True,
         "started_at": dt.datetime.now().isoformat(),
     }
@@ -753,12 +847,12 @@ def main() -> None:
     )
     evr_zero_b = all(
         summary["track_b_summary"][p]["evr"] == 0.0
-        for p in ("B3b_LLMParse_RulePlan", "B5_AgenticRAN")
+        for p in ("B3a_KeywordRule", "B3b_SingleShotLLM_RulePlan", "B5_AgenticRAN")
     )
     verif = {
         "passed": bool(
             len(track_a_records) == len(cases_a) * 6
-            and len(track_b_records) == len(tasks_b) * 3
+            and len(track_b_records) == len(tasks_b) * 4
             and evr_zero_a
             and evr_zero_b
         ),

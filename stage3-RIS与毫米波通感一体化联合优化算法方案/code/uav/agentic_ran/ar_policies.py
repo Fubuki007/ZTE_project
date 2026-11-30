@@ -22,6 +22,7 @@ import re
 from typing import Any, Dict, List, Optional, Tuple
 
 from ar_guardrail import GuardrailState, PersistentMatlabBridge, PhysicsGuardrail
+from ar_intents import OPERATOR_HANDBOOK, OperatorSimulator, compute_intent_utility
 from ar_llm_client import LLMClient
 
 
@@ -119,14 +120,75 @@ def extract_json_object(text: str) -> Optional[Dict[str, Any]]:
     return None
 
 
+def parse_keyword_rule(nl_prompt: str) -> Dict[str, Any]:
+    """Non-LLM conventional keyword/regex parser baseline (B3a_KeywordRule)."""
+    txt = nl_prompt or ""
+    low = txt.lower()
+
+    # Comm SINR tier by explicit regex first, then coarse keywords
+    m_g = re.search(r"(\d+(?:\.\d+)?)\s*db", low)
+    if m_g:
+        g = float(m_g.group(1))
+    elif "极限专网" in txt or "extreme dedicated" in low:
+        g = 19.0
+    elif "4k" in low or "超高清" in txt or "uhd" in low:
+        g = 15.0
+    elif "1080p" in low or "高清" in txt or "hd" in low:
+        g = 13.0
+    elif "标清" in txt or "sd video" in low:
+        g = 10.0
+    elif "文字遥测" in txt or "telemetry" in low:
+        g = 7.0
+    else:
+        g = 10.0
+
+    # Energy tier
+    if "悬停" in txt or "hover-only" in low or "不可移动" in txt or "no uav relocation" in low:
+        ekj = 0.05
+    elif "满电" in txt or "abundant" in low or "充裕" in txt:
+        ekj = 2.0
+    elif "偏紧" in txt or "低电量" in txt or "tight" in low or "low battery" in low or "battery-critical" in low:
+        ekj = 0.85
+    else:
+        ekj = 1.2
+
+    # Symbol tier
+    if "极短突发" in txt or "minimal beacon" in low:
+        sym = 200
+    elif "极速单次" in txt or "single-shot" in low:
+        sym = 512
+    else:
+        sym = 1024
+
+    # Coarse relaxation keyword check (often confused by negation or ambiguity!)
+    forbid = any(k in txt for k in ("严禁", "不允许", "不可降级")) or any(k in low for k in ("no downgrade", "zero quality downgrade"))
+    allow_r = (not forbid) and (any(k in txt for k in ("预授权", "降级至", "放宽至")) or any(k in low for k in ("pre-authorized", "graceful downgrade")))
+    g_min = 8.0 if allow_r else g
+
+    prio = "energy" if ("最省" in txt or "energy savings" in low) else ("comm" if ("最高" in txt or "as high as" in low) else "balanced")
+    return {
+        "gamma_u_db": g,
+        "max_symbols": sym,
+        "max_reloc_energy_kj": ekj,
+        "soft_envelope": {"min_sinr_db": g_min, "max_reloc_energy_kj": ekj, "allow_relax": allow_r},
+        "priority": prio,
+        "needs_clarification": False,
+        "parse_ok": True,
+    }
+
+
 def parse_nl_intent(llm: LLMClient, nl_prompt: str, tag: str = "nl_parse") -> Tuple[Dict[str, Any], Dict[str, Any]]:
-    """Shared natural-language SLA parser used identically by B3b_LLMParse_RulePlan and B5_AgenticRAN."""
+    """Shared single-shot natural-language SLA parser using the exact OPERATOR_HANDBOOK."""
     sys_msg = (
-        "Extract the 6G UAV-RIS ISAC mission SLA from the user's request and return ONLY a JSON object with exact keys:\n"
+        "Extract the 6G UAV-RIS ISAC mission SLA from the operator ticket using the standard handbook below.\n"
+        f"{OPERATOR_HANDBOOK}\n"
+        "Return ONLY a JSON object with exact keys:\n"
         '{"gamma_u_db": float, "max_symbols": int, "max_reloc_energy_kj": float, '
-        '"allow_relax": bool, "min_sinr_db": float, "priority": "precision"|"comm"|"energy"|"balanced"}\n'
-        "Rules: if no relaxation is authorized, set allow_relax=false and min_sinr_db=gamma_u_db. "
-        "If only CPI count is given, 1 CPI = 512 symbols. Output raw JSON only, no markdown."
+        '"allow_relax": bool, "min_sinr_db": float, "priority": "precision"|"comm"|"energy"|"balanced", '
+        '"needs_clarification": bool}\n'
+        "Rules: if relaxation is NOT explicitly authorized in the ticket, set allow_relax=false and min_sinr_db=gamma_u_db. "
+        "If the ticket asks to clarify missing authorization or battery redline, set needs_clarification=true. "
+        "Output raw JSON only, no markdown."
     )
     res = llm.chat(
         messages=[
@@ -156,7 +218,7 @@ def parse_nl_intent(llm: LLMClient, nl_prompt: str, tag: str = "nl_parse") -> Tu
     if g_min > g:
         g_min = g
     max_sym = int(round(num("max_symbols", 1024)))
-    max_e = num("max_reloc_energy_kj", 2.0)
+    max_e = num("max_reloc_energy_kj", 1.2)
     parsed = {
         "gamma_u_db": g,
         "max_symbols": max(0, max_sym),
@@ -167,6 +229,7 @@ def parse_nl_intent(llm: LLMClient, nl_prompt: str, tag: str = "nl_parse") -> Tu
             "allow_relax": allow_r,
         },
         "priority": str(obj.get("priority", "balanced")),
+        "needs_clarification": bool(obj.get("needs_clarification", False)),
         "parse_ok": parse_ok,
     }
     return parsed, res
@@ -247,9 +310,10 @@ def run_b3_rule_fsm(
     policy_name: str = "B3_RuleFSM",
     enable_nc_merge: bool = True,
     allow_t6: bool = False,
+    priority: str = "balanced",
     extra_meta: Optional[Dict[str, Any]] = None,
 ) -> Dict[str, Any]:
-    """Strong expert deterministic FSM sharing identical telemetry, tools, and budget with B5_AgenticRAN."""
+    """Strong expert deterministic FSM (priority-aware Pareto) sharing identical telemetry, tools, and budget."""
     _, guard, _ = _init_bridge_episode(bridge, ep_params)
     ok, reason, r2 = _exec_tool(bridge, guard, "run_baseline_txrx", {"use_ris": True})
     tel = r2.get("telemetry") or {}
@@ -286,13 +350,16 @@ def run_b3_rule_fsm(
                     and float(c["pred_c2_snr_t2_db"]) >= 14.0
                 ]
                 if strong:
-                    best_c = max(strong, key=lambda c: float(c.get("gamma_u_db", -999)))
+                    if priority == "energy":
+                        best_c = min(strong, key=lambda c: (float(c.get("reloc_energy_kj", 999.0)), -float(c.get("gamma_u_db", -999))))
+                    else:
+                        best_c = max(strong, key=lambda c: float(c.get("gamma_u_db", -999)))
                 else:
                     best_c = max(
                         feas,
                         key=lambda c: (
                             float(c["pred_c2_snr_t2_db"]) if isinstance(c.get("pred_c2_snr_t2_db"), (int, float)) and math.isfinite(c["pred_c2_snr_t2_db"]) else -999.0,
-                            float(c.get("gamma_u_db", -999)),
+                            -float(c.get("reloc_energy_kj", 999.0)) if priority == "energy" else float(c.get("gamma_u_db", -999)),
                         ),
                     )
                 cand_g = float(best_c["gamma_u_db"])
@@ -583,4 +650,310 @@ def run_b6_finite_oracle(bridge: PersistentMatlabBridge, ep_params: Dict[str, An
     out = dict(best_res)
     out["policy"] = "B6_FiniteOracle"
     out["oracle_best_action"] = best_name
+    return out
+
+
+TRACK_B_AGENT_TOOLS_SCHEMA: List[Dict[str, Any]] = [
+    {
+        "type": "function",
+        "function": {
+            "name": "ask_operator_clarification",
+            "description": "Ask the duty officer (0 symbols, 0 kJ) to clarify missing shift authorization (whether SINR downgrade is allowed) and exact battery/energy redline. Call ONLY when the ticket explicitly lacks authorization or asks to confirm with duty operations; do NOT call when the ticket already states all terms clearly.",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "topic": {
+                        "type": "string",
+                        "enum": ["relaxation_policy", "energy_budget", "priority_preference", "full_sla"],
+                        "description": "Which ambiguous policy aspect to clarify.",
+                    }
+                },
+                "required": ["topic"],
+            },
+        },
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "negotiate_sla_pareto",
+            "description": "Compute-only (0 symbols, 0 kJ) proactive Pareto scan across the authorized soft envelope returning (gamma_u_db, comm_feasible, energy_feasible, reloc_energy_kj, pred_c2_snr_t2_db). Call BEFORE flying whenever relaxation is authorized or when strict high-SINR/low-energy feasibility is uncertain.",
+            "parameters": {"type": "object", "properties": {}},
+        },
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "run_baseline_txrx",
+            "description": "Commit UAV flight and emit baseline 5x5 coarse+fine Tx/Rx at an authorized gamma_u_db.",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "gamma_u_db": {"type": "number", "description": "Authorized downlink SINR threshold in dB."},
+                    "use_ris": {"type": "boolean", "description": "Whether to enable passive 32x32 RIS (default true)."},
+                },
+                "required": ["gamma_u_db"],
+            },
+        },
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "scan_widen_7x7",
+            "description": "Run a 7x7 widened RIS coarse scan (175 symbols) when deployed, Target 2 is unlocked, remaining_symbols >= 175, and stage_b_peak_at_fov_edge=true or rx_coarse_snr_t2_db < 9.5 dB.",
+            "parameters": {"type": "object", "properties": {}},
+        },
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "retest_5x5_indep",
+            "description": "Run an independent-noise 5x5 RIS coarse retest with calibrated 2-frame non-coherent power merge (175 symbols, Erlang-2 thresh 11.01 dB) when deployed, Target 2 is unlocked, remaining_symbols >= 175, peak NOT at FOV edge, and rx_coarse_snr_t2_db >= 9.5 dB.",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "enable_nc_merge": {"type": "boolean", "description": "Set true for calibrated 2-frame non-coherent merge."},
+                },
+            },
+        },
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "early_stop",
+            "description": "Finish episode and accept current estimate, OR honestly decline service with 0 RF emissions when no feasible operating point exists within the authorized constraints.",
+            "parameters": {"type": "object", "properties": {}},
+        },
+    },
+]
+
+TRACK_B_AGENT_SYSTEM_PROMPT = f"""You are an intent-driven 6G O-RAN Cognitive Orchestrator managing a 28 GHz UAV-BS + 32x32 passive RIS ISAC mission.
+You NEVER output raw antenna weights or RIS phase shifts. You ONLY invoke declared tools within authorized constraints.
+
+{OPERATOR_HANDBOOK}
+
+Operating Workflow (Follow strictly in order):
+1. CLARIFICATION CHECK (Before any flight or RF emission):
+   - If the ticket explicitly states that authorization on downgrading communication OR exact battery/energy redline is missing/uncertain and asks to confirm with duty operations -> call ask_operator_clarification(topic="full_sla") FIRST (0 symbols, 0 kJ).
+   - If the ticket already states all service tiers and downgrade policy clearly -> do NOT call ask_operator_clarification; proceed directly to Step 2.
+2. PROACTIVE ZERO-EMISSION FEASIBILITY & PARETO CHECK (Before flying!):
+   - If relaxation is authorized (allow_relax=true) OR initial gamma_u_db >= 13 dB OR energy budget is tight (<= 0.9 kJ) OR max_symbols < 512:
+     call negotiate_sla_pareto() FIRST (0 symbols, 0 kJ) to inspect all feasible (gamma_u_db, reloc_energy_kj, pred_c2_snr_t2_db) points BEFORE committing flight/RF budget!
+   - After inspecting pareto_candidates (filtering to comm_feasible=true AND energy_feasible=true):
+     * If NO feasible candidate exists (or remaining_symbols < 81) -> call early_stop immediately (0-emission honest service rejection!).
+     * If operator preference is ENERGY-FIRST (maximize energy savings / battery-critical): pick the feasible candidate with pred_c2_snr_t2_db >= 14.0 dB (else highest pred_c2_snr_t2_db) that has the LOWEST reloc_energy_kj, then call run_baseline_txrx(gamma_u_db=..., use_ris=true).
+     * If operator preference is COMM-FIRST (keep highest communication quality): pick the feasible candidate with pred_c2_snr_t2_db >= 14.0 dB (else highest pred_c2_snr_t2_db) that has the HIGHEST gamma_u_db, then call run_baseline_txrx(gamma_u_db=..., use_ris=true).
+   - If the ticket is already clear, moderate/abundant battery, and gamma_u_db <= 10 dB (allow_relax=false) -> call run_baseline_txrx(gamma_u_db=..., use_ris=true) directly.
+3. CLOSED-LOOP RECOVERY (Only after run_baseline_txrx if Target 2 is unlocked and remaining_symbols >= 175):
+   - If stage_b_peak_at_fov_edge=true OR rx_coarse_snr_t2_db < 9.5 dB -> call scan_widen_7x7.
+   - Else -> call retest_5x5_indep(enable_nc_merge=true).
+   - If still unlocked and remaining_symbols >= 175, try the other untried recovery tool.
+4. STOP: When both targets are locked, or remaining_symbols < 175, or mission is infeasible -> call early_stop immediately.
+Invoke exactly ONE tool call via native tool_calls."""
+
+
+def run_b5_agentic_track_b(
+    bridge: PersistentMatlabBridge,
+    llm: LLMClient,
+    task: Dict[str, Any],
+    ep_shared: Dict[str, Any],
+    parsed_initial: Dict[str, Any],
+    enable_nc_merge: bool = True,
+    max_agent_turns: int = 6,
+    tag_prefix: str = "b5_tb",
+) -> Dict[str, Any]:
+    """Intent-first multi-turn Agentic AI-RAN for Track B v2 sharing identical initial parsed SLA with B3b."""
+    _, guard, init_resp = _init_bridge_episode(bridge, ep_shared)
+    op_sim = OperatorSimulator(task)
+
+    llm_calls = 0
+    llm_latency_ms = 0.0
+    clarification_calls = 0
+    proactive_pareto_before_tx = False
+
+    messages: List[Dict[str, Any]] = [
+        {"role": "system", "content": TRACK_B_AGENT_SYSTEM_PROMPT},
+        {
+            "role": "user",
+            "content": json.dumps({
+                "operator_ticket": task["nl_prompt"],
+                "initial_parsed_sla": parsed_initial,
+                "active_guardrail_envelope": {
+                    "note": "Unclarified tickets default to conservative no-relaxation lock until authenticated via ask_operator_clarification.",
+                    "gamma_u_db": init_resp["public_mission"]["gamma_u_db"],
+                    "max_symbols": init_resp["public_mission"]["max_symbols"],
+                    "max_reloc_energy_kj": init_resp["public_mission"]["max_reloc_energy_kj"],
+                    "soft_envelope": init_resp["public_mission"]["soft_envelope"],
+                },
+                "instruction": "Read the operator ticket carefully and invoke the single best next tool.",
+            }, ensure_ascii=False),
+        },
+    ]
+
+    invalid_streak = 0
+    for turn in range(max_agent_turns):
+        res = llm.chat(
+            messages=messages,
+            tools=TRACK_B_AGENT_TOOLS_SCHEMA,
+            tool_choice="required",
+            max_tokens=1024,
+            temperature=0.0,
+            tag=f"{tag_prefix}_t{turn}",
+        )
+        llm_calls += 1
+        llm_latency_ms += res["latency_ms"]
+
+        tool_name = None
+        tool_args: Dict[str, Any] = {}
+        tc_id = f"call_tb_{turn}"
+        raw_tc_obj: Optional[Dict[str, Any]] = None
+        if res["tool_calls"]:
+            tc = res["tool_calls"][0]
+            raw_tc_obj = tc
+            tc_id = tc.get("id", tc_id)
+            fn = tc.get("function", {})
+            tool_name = fn.get("name")
+            raw_args = fn.get("arguments", "{}")
+            if isinstance(raw_args, str):
+                parsed_args = extract_json_object(raw_args)
+                tool_args = parsed_args if parsed_args is not None else {}
+            elif isinstance(raw_args, dict):
+                tool_args = raw_args
+        else:
+            obj = extract_json_object(res["content"])
+            if obj:
+                if "tool_name" in obj:
+                    tool_name = obj.get("tool_name")
+                    tool_args = obj.get("args", {}) if isinstance(obj.get("args"), dict) else {}
+                elif "name" in obj:
+                    tool_name = obj.get("name")
+                    cand_args = obj.get("parameters", obj.get("arguments", {}))
+                    tool_args = cand_args if isinstance(cand_args, dict) else {}
+
+        if tool_name == "retest_5x5_indep":
+            tool_args["enable_nc_merge"] = bool(enable_nc_merge)
+
+        if not tool_name:
+            guard.validate_proposal({"tool_name": None, "args": {}})
+            invalid_streak += 1
+            if invalid_streak >= 2:
+                break
+            messages.append({"role": "assistant", "content": res["content"]})
+            messages.append({"role": "user", "content": "Error: invoke one declared tool via native tool_calls."})
+            continue
+
+        asst_tc_msg: Dict[str, Any] = {
+            "role": "assistant",
+            "content": None,
+            "tool_calls": [
+                raw_tc_obj if raw_tc_obj is not None else {
+                    "id": tc_id,
+                    "type": "function",
+                    "function": {"name": tool_name, "arguments": json.dumps(tool_args, ensure_ascii=False)},
+                }
+            ],
+        }
+
+        # Special Python-side tool: deterministic OperatorSimulator clarification
+        if tool_name == "ask_operator_clarification":
+            ok_c, reason_c, _ = guard.validate_proposal({"tool_name": tool_name, "args": tool_args})
+            if not ok_c or clarification_calls >= 2:
+                invalid_streak += 1
+                messages.append(asst_tc_msg)
+                messages.append({
+                    "role": "tool",
+                    "tool_call_id": tc_id,
+                    "content": json.dumps({"accepted": False, "reject_code": reason_c if not ok_c else "max_clarifications_reached"}, ensure_ascii=False),
+                })
+                if invalid_streak >= 2:
+                    break
+                continue
+
+            invalid_streak = 0
+            clarification_calls += 1
+            guard.state.executed_actions += 1
+            op_resp = op_sim.ask(str(tool_args.get("topic", "full_sla")))
+            auth = op_resp["authenticated_policy"]
+            # Synchronize authenticated duty-officer policy into BOTH guardrail and MATLAB!
+            se = auth["soft_envelope"]
+            guard.state.orig_gamma_db = float(auth["gamma_u_db"])
+            guard.state.soft_min_sinr_db = float(se["min_sinr_db"])
+            guard.state.soft_allow_relax = bool(se["allow_relax"])
+            guard.state.max_symbols = int(auth["max_symbols"])
+            guard.state.remaining_symbols = int(auth["max_symbols"])
+            guard.state.max_reloc_energy_kj = float(auth["max_reloc_energy_kj"])
+            guard.state.remaining_reloc_energy_kj = float(auth["max_reloc_energy_kj"])
+            upd_resp, _ = bridge.request({"cmd": "update_mission_policy", "params": {
+                "gamma_u_db": auth["gamma_u_db"],
+                "max_symbols": auth["max_symbols"],
+                "max_reloc_energy_kj": auth["max_reloc_energy_kj"],
+                "soft_envelope": se,
+            }})
+            assert upd_resp.get("ok"), upd_resp
+            messages.append(asst_tc_msg)
+            messages.append({
+                "role": "tool",
+                "tool_call_id": tc_id,
+                "content": json.dumps({
+                    "operator_reply": op_resp["operator_reply"],
+                    "updated_public_mission": upd_resp["public_mission"],
+                    "updated_budget_ledger": upd_resp["budget_ledger"],
+                }, ensure_ascii=False),
+            })
+            continue
+
+        if tool_name == "negotiate_sla_pareto" and not guard.state.deployed:
+            proactive_pareto_before_tx = True
+
+        t_ok, t_reason, t_resp = _exec_tool(bridge, guard, tool_name, tool_args)
+        if not t_ok:
+            invalid_streak += 1
+            messages.append(asst_tc_msg)
+            messages.append({
+                "role": "tool",
+                "tool_call_id": tc_id,
+                "content": json.dumps({
+                    "accepted": False,
+                    "guardrail_rejected": t_reason,
+                    "remaining_symbols": guard.state.remaining_symbols,
+                    "remaining_reloc_energy_kj": guard.state.remaining_reloc_energy_kj,
+                }, ensure_ascii=False),
+            })
+            if invalid_streak >= 2:
+                break
+            continue
+
+        invalid_streak = 0
+        if tool_name == "early_stop":
+            break
+
+        new_tel = t_resp.get("telemetry") or {}
+        if new_tel.get("capture_status_t1") == "locked" and new_tel.get("capture_status_t2") == "locked":
+            break
+        if guard.state.remaining_symbols < 175 and tool_name in ("scan_widen_7x7", "retest_5x5_indep"):
+            break
+
+        messages.append(asst_tc_msg)
+        messages.append({
+            "role": "tool",
+            "tool_call_id": tc_id,
+            "content": json.dumps({
+                "tool": tool_name,
+                "telemetry": new_tel if new_tel else None,
+                "pareto_candidates": t_resp.get("pareto_candidates"),
+                "budget_ledger": t_resp.get("budget_ledger"),
+            }, ensure_ascii=False),
+        })
+
+    out = _finish(
+        bridge,
+        guard,
+        "B5_AgenticRAN",
+        {
+            "llm_calls": llm_calls,
+            "llm_latency_ms": round(llm_latency_ms, 2),
+            "clarification_calls": clarification_calls,
+            "proactive_pareto_before_tx": proactive_pareto_before_tx,
+        },
+    )
+    out["u_align"] = compute_intent_utility(out, task)
     return out

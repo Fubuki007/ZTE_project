@@ -108,6 +108,9 @@ def scene_bootstrap_track_b(
     n_tr = len(trials)
     sc_orig_a, sc_orig_b = [], []
     sc_neg_a, sc_neg_b = [], []
+    sc_u_a, sc_u_b = [], []
+    sc_sym_a, sc_sym_b = [], []
+    sc_e_a, sc_e_b = [], []
     sc_srr_a, sc_srr_b = [], []
     for tr in trials:
         ra = [by_key[(tr, c, pol_a)] for c in cats]
@@ -116,19 +119,27 @@ def scene_bootstrap_track_b(
         sc_orig_b.append(sum(int(r["orig_sla_met"]) for r in rb))
         sc_neg_a.append(sum(int(r["neg_sla_met"]) for r in ra))
         sc_neg_b.append(sum(int(r["neg_sla_met"]) for r in rb))
+        sc_u_a.append(sum(float(r.get("u_align", 0.0)) for r in ra))
+        sc_u_b.append(sum(float(r.get("u_align", 0.0)) for r in rb))
+        sc_sym_a.append(sum(float(r["used_symbols"]) for r in ra))
+        sc_sym_b.append(sum(float(r["used_symbols"]) for r in rb))
+        sc_e_a.append(sum(float(r["used_reloc_energy_kj"]) for r in ra))
+        sc_e_b.append(sum(float(r["used_reloc_energy_kj"]) for r in rb))
         sc_srr_a.append(sum(int(r["service_rejected"]) for r in ra))
         sc_srr_b.append(sum(int(r["service_rejected"]) for r in rb))
 
     n_tasks = n_tr * len(cats)
-    b_orig, b_neg, b_srr = [], [], []
+    b_orig, b_neg, b_u, b_sym, b_e, b_srr = [], [], [], [], [], []
     for _ in range(n_boot):
         idxs = [rng.randrange(n_tr) for _ in range(n_tr)]
         b_orig.append(100.0 * sum(sc_orig_b[i] - sc_orig_a[i] for i in idxs) / n_tasks)
         b_neg.append(100.0 * sum(sc_neg_b[i] - sc_neg_a[i] for i in idxs) / n_tasks)
+        b_u.append(sum(sc_u_b[i] - sc_u_a[i] for i in idxs) / n_tasks)
+        b_sym.append(sum(sc_sym_b[i] - sc_sym_a[i] for i in idxs) / n_tasks)
+        b_e.append(sum(sc_e_b[i] - sc_e_a[i] for i in idxs) / n_tasks)
         b_srr.append(100.0 * sum(sc_srr_b[i] - sc_srr_a[i] for i in idxs) / n_tasks)
-    b_orig.sort()
-    b_neg.sort()
-    b_srr.sort()
+    for arr in (b_orig, b_neg, b_u, b_sym, b_e, b_srr):
+        arr.sort()
     lo = int(0.025 * n_boot)
     hi = int(0.975 * n_boot)
     return {
@@ -136,10 +147,16 @@ def scene_bootstrap_track_b(
         "categories": cats,
         "n_scenes": n_tr,
         "n_tasks": n_tasks,
+        "u_align_diff": round((sum(sc_u_b) - sum(sc_u_a)) / n_tasks, 4),
+        "u_align_ci95": [round(b_u[lo], 4), round(b_u[hi], 4)],
         "orig_sla_diff_pp": round(100.0 * (sum(sc_orig_b) - sum(sc_orig_a)) / n_tasks, 4),
         "orig_sla_ci95_pp": [round(b_orig[lo], 4), round(b_orig[hi], 4)],
         "neg_sla_diff_pp": round(100.0 * (sum(sc_neg_b) - sum(sc_neg_a)) / n_tasks, 4),
         "neg_sla_ci95_pp": [round(b_neg[lo], 4), round(b_neg[hi], 4)],
+        "avg_symbols_diff": round((sum(sc_sym_b) - sum(sc_sym_a)) / n_tasks, 2),
+        "avg_symbols_ci95": [round(b_sym[lo], 2), round(b_sym[hi], 2)],
+        "avg_energy_kj_diff": round((sum(sc_e_b) - sum(sc_e_a)) / n_tasks, 4),
+        "avg_energy_kj_ci95": [round(b_e[lo], 4), round(b_e[hi], 4)],
         "srr_diff_pp": round(100.0 * (sum(sc_srr_b) - sum(sc_srr_a)) / n_tasks, 4),
         "srr_ci95_pp": [round(b_srr[lo], 4), round(b_srr[hi], 4)],
     }
@@ -224,12 +241,21 @@ def audit(result_dir: pathlib.Path) -> None:
             boot_a.append(scene_bootstrap_track_a(by_key_a, trials_a, [reg], pa, pb, n_boot=4000))
 
     trials_b = sorted(set(int(float(r["trial"])) for r in rows_b))
-    cats = ["B1_regular", "B2_composite", "B3_conflict"]
+    cats = sorted(set(r["category"] for r in rows_b))
+    tb_pols = manifest["track_b_policies"]
+    p_b3b = "B3b_SingleShotLLM_RulePlan" if "B3b_SingleShotLLM_RulePlan" in tb_pols else "B3b_LLMParse_RulePlan"
     boot_b = [
-        scene_bootstrap_track_b(by_key_b, trials_b, cats, "B3b_LLMParse_RulePlan", "B5_AgenticRAN", n_boot=4000),
+        scene_bootstrap_track_b(by_key_b, trials_b, cats, p_b3b, "B5_AgenticRAN", n_boot=4000),
         scene_bootstrap_track_b(by_key_b, trials_b, cats, "B4_PromptOnly", "B5_AgenticRAN", n_boot=4000),
-        scene_bootstrap_track_b(by_key_b, trials_b, ["B2_composite"], "B3b_LLMParse_RulePlan", "B5_AgenticRAN", n_boot=4000),
     ]
+    if "B3a_KeywordRule" in tb_pols:
+        boot_b.append(scene_bootstrap_track_b(by_key_b, trials_b, cats, "B3a_KeywordRule", "B5_AgenticRAN", n_boot=4000))
+        boot_b.append(scene_bootstrap_track_b(by_key_b, trials_b, cats, "B3a_KeywordRule", p_b3b, n_boot=4000))
+    for sub_cat in ("B2_Ambiguous_Clarify", "B3_Context_Pareto_Tradeoff", "B2_composite"):
+        if sub_cat in cats:
+            boot_b.append(scene_bootstrap_track_b(by_key_b, trials_b, [sub_cat], p_b3b, "B5_AgenticRAN", n_boot=4000))
+            if "B3a_KeywordRule" in tb_pols:
+                boot_b.append(scene_bootstrap_track_b(by_key_b, trials_b, [sub_cat], "B3a_KeywordRule", "B5_AgenticRAN", n_boot=4000))
 
     audit_out = {
         "passed": True,

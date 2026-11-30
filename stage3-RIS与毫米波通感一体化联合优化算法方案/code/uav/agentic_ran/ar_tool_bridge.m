@@ -51,6 +51,14 @@ while true
                 resp = struct('ok', true, 'episode_id', ep_state.episode_id, ...
                               'budget_ledger', ep_state.ledger, ...
                               'public_mission', ep_state.public_mission);
+            case 'update_mission_policy'
+                if ep_state.ledger.tx_emissions > 0
+                    resp = struct('ok', false, 'error', 'Cannot update mission policy after RF emission.');
+                else
+                    ep_state = update_mission_policy(ep_state, req.params);
+                    resp = struct('ok', true, 'budget_ledger', ep_state.ledger, ...
+                                  'public_mission', ep_state.public_mission);
+                end
             case 'call_tool'
                 args = struct();
                 if isfield(req, 'args') && isstruct(req.args)
@@ -233,6 +241,36 @@ st.public_mission = struct( ...
     'prior_targets', scene.prior);
 
 st.action_history = {};
+end
+
+function st = update_mission_policy(st, p)
+% Synchronizes authenticated operator-clarified SLA & soft envelope BEFORE any RF emission.
+if isfield(p, 'gamma_u_db')
+    g = double(p.gamma_u_db);
+    st.orig_gamma_db = g;
+    st.active_gamma_db = g;
+    st.cfg.comm_sinr_db = [g, g];
+    st.cfg.comm_gamma = 10.^(st.cfg.comm_sinr_db / 10);
+    st.public_mission.gamma_u_db = g;
+end
+if isfield(p, 'max_symbols')
+    ms = double(p.max_symbols);
+    st.ledger.max_symbols = ms;
+    st.ledger.remaining_symbols = max(0, ms - st.ledger.used_symbols);
+    st.public_mission.max_symbols = ms;
+end
+if isfield(p, 'max_reloc_energy_kj')
+    me = double(p.max_reloc_energy_kj);
+    st.ledger.max_reloc_energy_kj = me;
+    st.ledger.remaining_reloc_energy_kj = max(0, me - st.ledger.used_reloc_energy_kj);
+    st.public_mission.max_reloc_energy_kj = me;
+end
+if isfield(p, 'soft_envelope') && isstruct(p.soft_envelope)
+    if isfield(p.soft_envelope, 'min_sinr_db'), st.soft_envelope.min_sinr_db = double(p.soft_envelope.min_sinr_db); end
+    if isfield(p.soft_envelope, 'max_reloc_energy_kj'), st.soft_envelope.max_reloc_energy_kj = double(p.soft_envelope.max_reloc_energy_kj); end
+    if isfield(p.soft_envelope, 'allow_relax'), st.soft_envelope.allow_relax = logical(p.soft_envelope.allow_relax); end
+    st.public_mission.soft_envelope = st.soft_envelope;
+end
 end
 
 function [resp, st] = call_tool(st, tool_name, args)
