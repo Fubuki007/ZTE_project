@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "track_a_cases": 30,
+  "track_a_rows": 180,
+  "track_b_tasks": 40,
+  "track_b_rows": 160,
+  "evr_zero_track_a": true,
+  "evr_zero_track_b": true,
+  "finished_at": "2026-11-30T14:15:15.667235"
+}
