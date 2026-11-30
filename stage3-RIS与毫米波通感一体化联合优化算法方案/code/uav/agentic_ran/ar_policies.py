@@ -91,11 +91,13 @@ AGENT_SYSTEM_PROMPT = """You are an event-driven 6G O-RAN Cognitive Orchestrator
 You NEVER output raw antenna weights or RIS phase shifts. You ONLY call verified physics tools within the authorized SLA and budget.
 
 Key physical decision rules you must reason about from observable telemetry:
-1. Calibrated Stage-B detection thresholds: 5x5 = 13.41 dB (7 sym/beam, outer beam center +/-5.6 deg); 7x7 = 13.54 dB (3-4 sym/beam, outer center +/-8.4 deg, loses ~2.4 dB dwell SNR).
-2. Multi-root-cause diagnosis when Target 2 is unlocked (capture_status_t2 == 'unlocked') and remaining_symbols >= 175:
-   - Prior FOV drift (F1): stage_b_peak_at_fov_edge is True, OR rx_coarse_snr_t2_db is near noise floor (< 9.5 dB) while pred_c2_snr_t2_db is healthy -> call scan_widen_7x7.
-   - Weak-RCS SNR starvation (F2): stage_b_peak_at_fov_edge is False AND rx_coarse_snr_t2_db is marginal sub-threshold (~9.5 to 13.4 dB) -> call retest_5x5_indep (avoid widening to 7x7 which drops SNR further!).
-   - Comm-sensing infeasibility / energy squeeze (F3): comm_feasible is False or relocation rejected -> if soft_envelope.allow_relax is True, call negotiate_sla_pareto first, then run_baseline_txrx with the highest feasible authorized gamma_u_db; if allow_relax is False or no feasible point exists, call early_stop immediately (honest service rejection).
+1. Calibrated Stage-B detection thresholds: 5x5 single-frame = 13.41 dB (7 sym/beam, outer center +/-5.6 deg); 7x7 single-frame = 13.54 dB (3-4 sym/beam, outer center +/-8.4 deg, loses ~2.4 dB dwell SNR); 5x5 2-frame non-coherent power merge (retest_5x5_indep with enable_nc_merge=true) = 11.01 dB (calibrated Erlang-2 threshold, ~2.4 dB integration gain with no phase-coherence assumption).
+2. Multi-root-cause diagnosis when Target 2 is unlocked or design failed:
+   - Comm-sensing infeasibility / energy squeeze / sensing power starvation (F3): if comm_feasible is False, OR relocation was rejected, OR (capture_status_t2 == 'unlocked' AND pred_c2_snr_t2_db < 13.5 AND soft_envelope.allow_relax is True):
+     * If soft_envelope.allow_relax is True, call negotiate_sla_pareto FIRST (0 symbols), then call run_baseline_txrx with the highest feasible authorized gamma_u_db that achieves pred_c2_snr_t2_db >= 14.0 (or highest pred_c2_snr_t2_db if none >= 14.0).
+     * If soft_envelope.allow_relax is False (or no feasible point exists), call early_stop immediately (honest service rejection).
+   - Prior FOV drift (F1): if capture_status_t2 == 'unlocked', remaining_symbols >= 175, and (stage_b_peak_at_fov_edge is True OR rx_coarse_snr_t2_db < 9.5) while pred_c2_snr_t2_db >= 13.5 -> call scan_widen_7x7.
+   - Weak-RCS SNR starvation (F2): if capture_status_t2 == 'unlocked', remaining_symbols >= 175, stage_b_peak_at_fov_edge is False, and rx_coarse_snr_t2_db >= 9.5 -> call retest_5x5_indep with enable_nc_merge=true (avoid widening to 7x7 which drops dwell SNR further!).
 3. If remaining_symbols < 175 or both targets are already locked with acceptable fit, call early_stop immediately to save budget.
 Respond ONLY with a single tool call and zero prose explanation."""
 
@@ -230,7 +232,7 @@ def run_b1_obs_1shot(bridge: PersistentMatlabBridge, ep_params: Dict[str, Any]) 
     return _finish(bridge, guard, "B1_Obs_1Shot", {"llm_calls": 0, "llm_latency_ms": 0.0})
 
 
-def run_b2_blind(bridge: PersistentMatlabBridge, ep_params: Dict[str, Any], action: str, enable_nc_merge: bool = False) -> Dict[str, Any]:
+def run_b2_blind(bridge: PersistentMatlabBridge, ep_params: Dict[str, Any], action: str, enable_nc_merge: bool = True) -> Dict[str, Any]:
     pname = "B2a_BlindWide" if action == "scan_widen_7x7" else "B2b_BlindRetest"
     _, guard, _ = _init_bridge_episode(bridge, ep_params)
     ok, _, r2 = _exec_tool(bridge, guard, "run_baseline_txrx", {"use_ris": True})
@@ -245,26 +247,60 @@ def run_b3_rule_fsm(
     bridge: PersistentMatlabBridge,
     ep_params: Dict[str, Any],
     policy_name: str = "B3_RuleFSM",
-    enable_nc_merge: bool = False,
+    enable_nc_merge: bool = True,
     allow_t6: bool = False,
     extra_meta: Optional[Dict[str, Any]] = None,
 ) -> Dict[str, Any]:
     """Strong expert deterministic FSM sharing identical telemetry, tools, and budget with B5_AgenticRAN."""
     _, guard, _ = _init_bridge_episode(bridge, ep_params)
     ok, reason, r2 = _exec_tool(bridge, guard, "run_baseline_txrx", {"use_ris": True})
+    tel = r2.get("telemetry") or {}
 
-    # Step 1: If initial SLA or relocation energy is infeasible and relaxation is authorized, negotiate Pareto
-    if (not ok and reason == "insufficient_reloc_energy") or (ok and not r2.get("design_feasible", False)):
-        if guard.state.soft_allow_relax:
-            ok5, _, r5 = _exec_tool(bridge, guard, "negotiate_sla_pareto", {})
-            if ok5:
-                cands = r5.get("pareto_candidates", [])
-                if isinstance(cands, dict):
-                    cands = [cands]
-                feas = [c for c in cands if c.get("comm_feasible") and c.get("energy_feasible")]
-                if feas:
-                    best_c = max(feas, key=lambda c: float(c.get("gamma_u_db", -999)))
-                    ok, reason, r2 = _exec_tool(bridge, guard, "run_baseline_txrx", {"gamma_u_db": float(best_c["gamma_u_db"]), "use_ris": True})
+    pred_snr2 = tel.get("pred_c2_snr_t2_db")
+    pred_snr2_val = float(pred_snr2) if isinstance(pred_snr2, (int, float)) and math.isfinite(pred_snr2) else -99.0
+    sensing_starved = (
+        ok
+        and r2.get("design_feasible", False)
+        and tel.get("capture_status_t2") == "unlocked"
+        and pred_snr2_val < 13.5
+        and guard.state.remaining_symbols >= 512
+    )
+
+    # Step 1: If initial SLA/energy infeasible OR sensing-starved under authorized soft envelope, negotiate Pareto
+    need_neg = (not ok and reason == "insufficient_reloc_energy") or (ok and not r2.get("design_feasible", False)) or sensing_starved
+    if need_neg and guard.state.soft_allow_relax:
+        ok5, _, r5 = _exec_tool(bridge, guard, "negotiate_sla_pareto", {})
+        if ok5:
+            cands = r5.get("pareto_candidates", [])
+            if isinstance(cands, dict):
+                cands = [cands]
+            feas = [
+                c for c in cands
+                if c.get("comm_feasible")
+                and c.get("energy_feasible")
+                and float(c.get("reloc_energy_kj", 999.0)) <= guard.state.remaining_reloc_energy_kj + 1e-6
+            ]
+            if feas:
+                strong = [
+                    c for c in feas
+                    if isinstance(c.get("pred_c2_snr_t2_db"), (int, float))
+                    and math.isfinite(c["pred_c2_snr_t2_db"])
+                    and float(c["pred_c2_snr_t2_db"]) >= 14.0
+                ]
+                if strong:
+                    best_c = max(strong, key=lambda c: float(c.get("gamma_u_db", -999)))
+                else:
+                    best_c = max(
+                        feas,
+                        key=lambda c: (
+                            float(c["pred_c2_snr_t2_db"]) if isinstance(c.get("pred_c2_snr_t2_db"), (int, float)) and math.isfinite(c["pred_c2_snr_t2_db"]) else -999.0,
+                            float(c.get("gamma_u_db", -999)),
+                        ),
+                    )
+                cand_g = float(best_c["gamma_u_db"])
+                if (not ok) or (not r2.get("design_feasible", False)) or (cand_g < guard.state.orig_gamma_db - 1e-6):
+                    ok, reason, r2 = _exec_tool(bridge, guard, "run_baseline_txrx", {"gamma_u_db": cand_g, "use_ris": True})
+                    tel = r2.get("telemetry") or {}
 
     # Step 2: If deployed and Target 2 unlocked, diagnose root cause from observable Stage-B telemetry
     tel = r2.get("telemetry") or {}
@@ -363,7 +399,7 @@ def run_b5_agentic_ran(
     bridge: PersistentMatlabBridge,
     llm: LLMClient,
     ep_params: Dict[str, Any],
-    enable_nc_merge: bool = False,
+    enable_nc_merge: bool = True,
     max_agent_turns: int = 4,
     extra_meta: Optional[Dict[str, Any]] = None,
     tag_prefix: str = "b5",
@@ -445,8 +481,8 @@ def run_b5_agentic_ran(
                 tool_name = obj.get("tool_name")
                 tool_args = obj.get("args", {}) if isinstance(obj.get("args"), dict) else {}
 
-        if tool_name == "retest_5x5_indep" and not enable_nc_merge:
-            tool_args["enable_nc_merge"] = False
+        if tool_name == "retest_5x5_indep":
+            tool_args["enable_nc_merge"] = bool(enable_nc_merge)
 
         if not tool_name:
             # Count malformed non-tool response as invalid proposal
@@ -498,7 +534,7 @@ def run_b5_agentic_ran(
     return _finish(bridge, guard, "B5_AgenticRAN", meta)
 
 
-def run_b6_finite_oracle(bridge: PersistentMatlabBridge, ep_params: Dict[str, Any], enable_nc_merge: bool = False) -> Dict[str, Any]:
+def run_b6_finite_oracle(bridge: PersistentMatlabBridge, ep_params: Dict[str, Any], enable_nc_merge: bool = True) -> Dict[str, Any]:
     """Counterfactual finite-action upper bound over {A0_stop, T3_widen_7x7, T4_retest_5x5_indep} on identical noise streams."""
     r_a0 = run_b1_obs_1shot(bridge, ep_params)
     if r_a0["success_1m"]:

@@ -60,6 +60,23 @@ while true
                 resp = struct('ok', true, 'tool_response', tool_resp);
             case 'finalize_audit'
                 resp = struct('ok', true, 'audit_summary', finalize_audit(ep_state));
+            case 'calibrate_noise'
+                n_tr = acfg.cal_mc_trials;
+                if isfield(req, 'n_trials'), n_tr = double(req.n_trials); end
+                cal = ar_rx_observable('calibrate_noise_thresholds', acfg, n_tr);
+                resp = struct('ok', true, 'noise_calibration', cal);
+            case 'run_b0_frozen'
+                cfg_b0 = acfg.base_cfg;
+                if isfield(req, 'base_seed'), cfg_b0.seed = double(req.base_seed); end
+                res_b0 = nc_case(double(req.trial), double(req.rcs_m2), cfg_b0);
+                idx_p = find(strcmp(cfg_b0.methods, 'Proposed_Joint_CRB'), 1);
+                r_p = res_b0.rows(idx_p);
+                resp = struct('ok', true, 'b0_result', struct( ...
+                    'trial', double(req.trial), 'rcs_m2', double(req.rcs_m2), ...
+                    'feasible', logical(r_p.feasible), 'captured_both', logical(r_p.captured_both), ...
+                    'err_t1_m', r_p.err_t1_m, 'err_t2_m', r_p.err_t2_m, ...
+                    'scene_rmse_m', sqrt(0.5 * (r_p.err_t1_m^2 + r_p.err_t2_m^2)), ...
+                    'success_1m', logical(r_p.success_1m), 't2_via_ris', logical(r_p.t2_via_ris)));
             otherwise
                 resp = struct('ok', false, 'error', sprintf('Unknown cmd: %s', cmd));
         end

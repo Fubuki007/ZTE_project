@@ -16,6 +16,11 @@ import urllib.request
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
+try:
+    import fcntl
+except ImportError:
+    fcntl = None  # Windows fallback
+
 
 def load_llm_env() -> Tuple[str, str, str]:
     """Load (base_url, model, api_key) from process env or untracked ~/.agentic_ran_llm.env."""
@@ -48,10 +53,12 @@ class LLMClient:
         timeout_s: float = 45.0,
         thinking_mode: Optional[str] = None,
         min_interval_s: float = 0.25,
+        rate_lock_path: Optional[Path] = None,
     ):
         self.base_url, self.model, self._api_key = load_llm_env()
         self.trace_path = Path(trace_path) if trace_path else None
         self.cache_path = Path(cache_path) if cache_path else None
+        self.rate_lock_path = Path(rate_lock_path) if rate_lock_path else None
         self.timeout_s = timeout_s
         if thinking_mode is None:
             self.thinking_mode = os.environ.get(
@@ -123,11 +130,30 @@ class LLMClient:
         data = json.dumps(body, ensure_ascii=False).encode("utf-8")
 
         last_err: Optional[Exception] = None
-        for attempt in range(7):
-            now = time.perf_counter()
-            wait_gap = self.min_interval_s - (now - self._last_live_call_ts)
-            if wait_gap > 0:
-                time.sleep(wait_gap)
+        for attempt in range(8):
+            if self.rate_lock_path and fcntl is not None:
+                self.rate_lock_path.parent.mkdir(parents=True, exist_ok=True)
+                with self.rate_lock_path.open("a+", encoding="utf-8") as lf:
+                    fcntl.flock(lf.fileno(), fcntl.LOCK_EX)
+                    try:
+                        lf.seek(0)
+                        prev = lf.read().strip()
+                        last_ts = float(prev) if prev else 0.0
+                        now_w = time.time()
+                        gap = self.min_interval_s - (now_w - last_ts)
+                        if gap > 0:
+                            time.sleep(gap)
+                        lf.seek(0)
+                        lf.truncate()
+                        lf.write(f"{time.time():.6f}")
+                        lf.flush()
+                    finally:
+                        fcntl.flock(lf.fileno(), fcntl.LOCK_UN)
+            else:
+                now = time.perf_counter()
+                wait_gap = self.min_interval_s - (now - self._last_live_call_ts)
+                if wait_gap > 0:
+                    time.sleep(wait_gap)
             t0 = time.perf_counter()
             self._last_live_call_ts = t0
             try:

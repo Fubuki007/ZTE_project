@@ -901,4 +901,7 @@ cal.calibrated_5x5_nc2_db = 10 * log10(t5_nc2_full);
 cal.emp_pfa_5x5_at_cal = mean(max_5x5_f1 > t5_full);
 cal.emp_pfa_7x7_at_cal = mean(max_7x7_f1 > t7_full);
 cal.emp_pfa_5x5_nc2_at_cal = mean(max_5x5_nc2 > t5_nc2_full);
+cal.emp_pfa_2stage_miss_then_nc2_at_cal = mean((max_5x5_f1 <= t5_full) & (max_5x5_nc2 > t5_nc2_full));
+cal.emp_pfa_2stage_total_nc2_at_cal = mean((max_5x5_f1 > t5_full) | (max_5x5_nc2 > t5_nc2_full));
+cal.emp_pfa_2stage_miss_then_7x7_at_cal = mean((max_5x5_f1 <= t5_full) & (max_7x7_f1 > t7_full));
 end
