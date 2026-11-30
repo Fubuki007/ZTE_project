@@ -1,0 +1,266 @@
+[
+  {
+    "file": "build_default_params.m",
+    "sha256": "a524559ed02d298cfef429290dd31e7a68f45123c8f64ed662fa974759b5561e"
+  },
+  {
+    "file": "channel_geometry.m",
+    "sha256": "c8e3d51b2e7f2de4ab5ea5b43b340a2e5bf7d431fe4ab0863dfe17ea7e968dc3"
+  },
+  {
+    "file": "coarse_array_angles.m",
+    "sha256": "a527c71646e52a8ede37ee1ae3ce5643e3d0bc5289a6e355bf5d3e1668c2f7c0"
+  },
+  {
+    "file": "evaluate_estimation.m",
+    "sha256": "a4295bbc859003db0f1835c135de0147dc52ae4a7369e1b34769dc2df7be600d"
+  },
+  {
+    "file": "joint_estimator_fast.m",
+    "sha256": "bc83bc94cc0b8e2300426e80defa32f85b1938910f5c9921ee4f21bafd0ca6db"
+  },
+  {
+    "file": "prepare_ris_observation.m",
+    "sha256": "c28cd0d8a08d9c75c0c55b91ac84e726bad24935b020640ca9a7918be6b07856"
+  },
+  {
+    "file": "refine_ris_parameters.m",
+    "sha256": "f998b2042e5ab6f96658935e626c668b997628b157c5585de4cb2cc85a483b71"
+  },
+  {
+    "file": "uav/agentic_ran/ar_config.m",
+    "sha256": "e3eac0aa4542a49ba8a6bffa9e4d7268a18bbbd575e5f68c340718e88be9b1b0"
+  },
+  {
+    "file": "uav/agentic_ran/ar_guardrail.py",
+    "sha256": "12ac94b855288fe4255ed8b79d16e96d7b1dd0a1cd27d2ab4e7242e420782c40"
+  },
+  {
+    "file": "uav/agentic_ran/ar_intents.py",
+    "sha256": "ded539dd4d19c80270af47e2559671fb2e42f02c5a2b5aa71a153d267bc64998"
+  },
+  {
+    "file": "uav/agentic_ran/ar_llm_client.py",
+    "sha256": "0ca4d29847b1bb748abe7115f1acb004a3b76969b60fb8ca1586993e876a9eef"
+  },
+  {
+    "file": "uav/agentic_ran/ar_policies.py",
+    "sha256": "1c0509257bf47ab7381ace3b3c3c7a9899d6ed8bfc19315b1575d648543ee0fe"
+  },
+  {
+    "file": "uav/agentic_ran/ar_rx_observable.m",
+    "sha256": "44e43486e8f0ee4e4f1748608de866000eec2bf56c1367365e1197e99ebaceca"
+  },
+  {
+    "file": "uav/agentic_ran/ar_tool_bridge.m",
+    "sha256": "fdf7c6bb2bd98b9d9707b265b1bdc22142d882f55b980b607d3529429c97412a"
+  },
+  {
+    "file": "uav/agentic_ran/audit_agentic_ran.py",
+    "sha256": "9862ed385f3e272d2ddf891052e36f3eac9deebf6f1e2e592ef5c93884640015"
+  },
+  {
+    "file": "uav/agentic_ran/gate0_evidence.json",
+    "sha256": "22d2cea0753c0cc475b412c6b1423705666a71a5feb1045b465e3aef2ea1d6bc"
+  },
+  {
+    "file": "uav/agentic_ran/gate1_evidence.json",
+    "sha256": "3dfa2b091ed6e96db385c83b77eff6c602c6ce273b9961b79cf63f09700f45c3"
+  },
+  {
+    "file": "uav/agentic_ran/gate1_matlab_evidence.json",
+    "sha256": "bd9c0a81f4f0d67fd9fe7e84766f3c3e1041e139f7d448bb856ac73cf35d64d5"
+  },
+  {
+    "file": "uav/agentic_ran/gate2_evidence.json",
+    "sha256": "e03a6b6134a7d0a43196238bb308cc1f6459c3220a61e6a56c255e8bd5409473"
+  },
+  {
+    "file": "uav/agentic_ran/run_agentic_benchmark.py",
+    "sha256": "959e98e1d29755aa5865775c888324b7e1056d905dac21a27f12e96d036ac0dc"
+  },
+  {
+    "file": "uav/agentic_ran/run_server.sh",
+    "sha256": "3d3fb69267276b01fae639906cd7437536847d6522c48dde7390f54f012338ed"
+  },
+  {
+    "file": "uav/agentic_ran/test_gate0_gate1.py",
+    "sha256": "1b427d5c7b8cbc316745af5746e6293f9a386d0e3cb43a5dea016d99b4f80223"
+  },
+  {
+    "file": "uav/agentic_ran/test_gate1_matlab.m",
+    "sha256": "379791f3e5b674fe67f5993ae601098d4ee307bd57a854c368c027b6fe175dff"
+  },
+  {
+    "file": "uav/agentic_ran/test_gate2_small.py",
+    "sha256": "57ea1134342182f805a4232f6e483656496e74765c3327082efe58752498e1a2"
+  },
+  {
+    "file": "uav/nlos_crb/README.md",
+    "sha256": "eb15af290cb7507f63ce070438ea7a28aaa3f066ac26c88a549d1640f8c35d60"
+  },
+  {
+    "file": "uav/nlos_crb/RESULTS_20261124_NLOS_CRB.md",
+    "sha256": "068377b96e3bac457f0d092201c0f993ac4d812157d92c1e4a942a12e99ca561"
+  },
+  {
+    "file": "uav/nlos_crb/aggregate_nlos_crb.m",
+    "sha256": "813be16c525cbde7dd87b0c6ad36007f3418849ca4af4e62c37e1ad2e690aeea"
+  },
+  {
+    "file": "uav/nlos_crb/figures/ieee/fig1_scenario_ecdf.eps",
+    "sha256": "e15412d8feb3ed14eeb46a7ad94108faff3011103e74845da7145acc25bad4bd"
+  },
+  {
+    "file": "uav/nlos_crb/figures/ieee/fig1_scenario_ecdf.pdf",
+    "sha256": "a3e22c670ae9751a0640d4c932513a3be29d9463c1de817b8d67d2720881f397"
+  },
+  {
+    "file": "uav/nlos_crb/figures/ieee/fig1_scenario_ecdf.png",
+    "sha256": "72fe0283a5b5e8d7f6c1d3f6c147699b6a8e2b2cc1cadeac578da4ed1b608283"
+  },
+  {
+    "file": "uav/nlos_crb/figures/ieee/fig2_rcs_comparison.eps",
+    "sha256": "1ca70c51f4e07561410293772194e0ec1ceca1f2eb30be563e31bb44692dda81"
+  },
+  {
+    "file": "uav/nlos_crb/figures/ieee/fig2_rcs_comparison.pdf",
+    "sha256": "d8fc1e679c5d493fce1c0c50a232f13e8d0b3efe9a25b940bb4594f882f77f46"
+  },
+  {
+    "file": "uav/nlos_crb/figures/ieee/fig2_rcs_comparison.png",
+    "sha256": "7563a9e5a5fa1975efd61aa6bda01cab67b1d2883981801ef427d6dc9bf90d42"
+  },
+  {
+    "file": "uav/nlos_crb/figures/ieee/fig3_pareto_nlos.eps",
+    "sha256": "ba35dc6f951583ba295bb8d3479a2995873e8a02dc8126144ee6fa3a39d96fb5"
+  },
+  {
+    "file": "uav/nlos_crb/figures/ieee/fig3_pareto_nlos.pdf",
+    "sha256": "8663e1a3a09df73dfb6fa3fef9a0b5bb74f94639d08bc98cbe19c145d346a0d8"
+  },
+  {
+    "file": "uav/nlos_crb/figures/ieee/fig3_pareto_nlos.png",
+    "sha256": "78303086bee24fb0195f0e0c0f84fe39415f391098caacafde6f6e8bd633ce02"
+  },
+  {
+    "file": "uav/nlos_crb/figures/ieee/fig4_bootstrap_cond.eps",
+    "sha256": "12fe2fd45e33448c48d46221ae4ef6d20d49a5e6d1254b444d481f9b6d88456c"
+  },
+  {
+    "file": "uav/nlos_crb/figures/ieee/fig4_bootstrap_cond.pdf",
+    "sha256": "1938a61f64d167f1537ccc2ba196cd06d1e6f55aa73fe31daedf6feb0f1896c7"
+  },
+  {
+    "file": "uav/nlos_crb/figures/ieee/fig4_bootstrap_cond.png",
+    "sha256": "bd51003538b9a313093676506a190ae037e9daa06fd66da6f17b9126d64c2fbd"
+  },
+  {
+    "file": "uav/nlos_crb/figures/ieee/fig5_comm_roc.eps",
+    "sha256": "95e31f54ec4f71527aa7adcac79668cac93f47b3bf1b0144d91a03e180374b08"
+  },
+  {
+    "file": "uav/nlos_crb/figures/ieee/fig5_comm_roc.pdf",
+    "sha256": "6b221089edf483841aed06502b805b640fdbd75efa8925f50a727f15ea08d155"
+  },
+  {
+    "file": "uav/nlos_crb/figures/ieee/fig5_comm_roc.png",
+    "sha256": "9afdf21461f566f1db96448fa68c887ef7804e2dc4d2f3f80a2aaddc925cdc69"
+  },
+  {
+    "file": "uav/nlos_crb/figures/ieee/fig6_ablations_robustness.eps",
+    "sha256": "6e284896b25a067ee6a78f9a3acc940ac106f8b5fd6aa0315ab1fe0a6e0177f7"
+  },
+  {
+    "file": "uav/nlos_crb/figures/ieee/fig6_ablations_robustness.pdf",
+    "sha256": "01b936ca0ac25d9d202c217b9dbb3f2faafd76d9cbaaa8b8b29a3ee7bd70651a"
+  },
+  {
+    "file": "uav/nlos_crb/figures/ieee/fig6_ablations_robustness.png",
+    "sha256": "82564a5a7a03f3ccbaeb8a8992324cdf5370177f2476a99d1a9a26d7bc7895eb"
+  },
+  {
+    "file": "uav/nlos_crb/figures/ppt/ppt_fig1_geometry.png",
+    "sha256": "fc28f98c31af43a0d3538165e819e5e04762e8cdafca741d22b9bc20fc78ec69"
+  },
+  {
+    "file": "uav/nlos_crb/figures/ppt/ppt_fig2_main_rcs.png",
+    "sha256": "a4ffcdce6c2a38935384ae98f35f5962edd2d2c4cdd514dfd9e9f752ef9cdc7a"
+  },
+  {
+    "file": "uav/nlos_crb/figures/ppt/ppt_fig3_pareto_nlos.png",
+    "sha256": "18a2a2d506a689e73fab898839d7ae60c9303b2bbc62b8d70cbf423a51da86df"
+  },
+  {
+    "file": "uav/nlos_crb/figures/ppt/ppt_fig4_bootstrap_cond.png",
+    "sha256": "1f8b659768a721e7af50efb1f29f87c928568636a128436e989635d33420222b"
+  },
+  {
+    "file": "uav/nlos_crb/figures/ppt/ppt_fig5_ablations.png",
+    "sha256": "6c5457c1ac496db896491f7a34e229b0556b8f7bef05896f37dc779158973325"
+  },
+  {
+    "file": "uav/nlos_crb/gate1_evidence.json",
+    "sha256": "57f612f606f0e4e38d30d61093202100f6862b092be708f3fe67517cb45e1d71"
+  },
+  {
+    "file": "uav/nlos_crb/gate2_evidence.json",
+    "sha256": "6e464146f921302c56c30f027681361f3d85302376a242670e42cc4ca59aae4f"
+  },
+  {
+    "file": "uav/nlos_crb/generate_nlos_crb_figures.py",
+    "sha256": "6997746a605a26ed8496fabcde9242b441e741ccd13927de8706358b5ca9f00d"
+  },
+  {
+    "file": "uav/nlos_crb/nc_case.m",
+    "sha256": "876367f117300b4ed38ab9c9bb093e7c4bc141e10e3b77c5a61a64347fc895ba"
+  },
+  {
+    "file": "uav/nlos_crb/nc_coarse_capture.m",
+    "sha256": "ef1a4afab607d6bf7c9a123007a4fb9f229c55c25839a7dacba81c5963a9b302"
+  },
+  {
+    "file": "uav/nlos_crb/nc_config.m",
+    "sha256": "b1d1b291ddc0ac2d053f8f6f4af00a52933263e3f38592c268b39829b7e34f96"
+  },
+  {
+    "file": "uav/nlos_crb/nc_fim.m",
+    "sha256": "cef7ccfb65f172417ba78d858c8c8cfb109a8703af82ae06444d49de150517e9"
+  },
+  {
+    "file": "uav/nlos_crb/nc_fine_stage.m",
+    "sha256": "39ed128228b29c33e08f3af279bd1fb134a89bce5d8c714eab59a45024415af6"
+  },
+  {
+    "file": "uav/nlos_crb/nc_geometry.m",
+    "sha256": "13e23e0b7e3d706c207340e187f2b4edc5adccae1157fe7faaf1e1fdaad4b862"
+  },
+  {
+    "file": "uav/nlos_crb/nc_optimizer.m",
+    "sha256": "1524ced07b851cd058a247dc1905a763570776bf65c333ee9f0a875371e9ce58"
+  },
+  {
+    "file": "uav/nlos_crb/nc_rr_fine_estimator.m",
+    "sha256": "6f28d8e1fb1011c6becd79f04256e23b315047a75104cb57e1a6967da942bd92"
+  },
+  {
+    "file": "uav/nlos_crb/run_nlos_ablations.m",
+    "sha256": "339de18dbbd672fedce6b6ab99f03230b8e4f7c6edc8ec8cd5cb49a366a2c184"
+  },
+  {
+    "file": "uav/nlos_crb/run_nlos_crb.m",
+    "sha256": "8e6e97a139996f2f9cc027b95451eaf8e4b86efa2632044e8525ea7a04fd0acf"
+  },
+  {
+    "file": "uav/nlos_crb/run_server.sh",
+    "sha256": "e5629640bd4e30ce8536605831e149a8b17fad1a73fc36530b730bb612fef5df"
+  },
+  {
+    "file": "uav/nlos_crb/test_gate1_math.m",
+    "sha256": "841d589f8a579367d52dd58a2d5f36b8292fe6200afe2393396e4f5d45d8116e"
+  },
+  {
+    "file": "uav/nlos_crb/test_gate2_pipeline.m",
+    "sha256": "69ecc9c34488c74cb273a64c6110918680c05283685012cf78aafc24d76f6033"
+  }
+]

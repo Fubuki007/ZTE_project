@@ -18,7 +18,7 @@ if [[ -f "$HOME/.agentic_ran_llm.env" ]]; then
     set +a
 fi
 
-MAX_ATTEMPTS=5
+MAX_ATTEMPTS=12
 for attempt in $(seq 1 "$MAX_ATTEMPTS"); do
     echo "[$(date -Is)] Starting run_agentic_benchmark.py profile=$PROFILE workers=$WORKERS attempt=$attempt/$MAX_ATTEMPTS"
     if python3 -u "$SCRIPT_DIR/run_agentic_benchmark.py" \

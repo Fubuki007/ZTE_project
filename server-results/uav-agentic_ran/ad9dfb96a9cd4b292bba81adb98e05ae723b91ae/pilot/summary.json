@@ -1,0 +1,887 @@
+{
+  "profile": "pilot",
+  "wall_seconds": 213.84,
+  "noise_calibration": {
+    "n_trials": 500,
+    "n_mask_bins": 204,
+    "n_eff_bins": 136,
+    "old_5x5_thresh_db": 12.313264939150734,
+    "old_7x7_thresh_db": 12.481531020234886,
+    "emp_pfa_5x5_at_old_thresh": 0,
+    "emp_pfa_7x7_at_old_thresh": 0,
+    "emp_p99_5x5_db": 11.272063033304768,
+    "emp_p99_7x7_db": 11.615435579770084,
+    "emp_p99_5x5_nc2_db": 9.206692646860478,
+    "emp_max_5x5_db": 12.272535433550216,
+    "emp_max_7x7_db": 12.193158901514993,
+    "emp_max_5x5_nc2_db": 9.51024316690086,
+    "calibrated_5x5_linear": 21.947041268568526,
+    "calibrated_5x5_db": 13.413759802799854,
+    "calibrated_7x7_linear": 22.619985741810954,
+    "calibrated_7x7_db": 13.5449232683812,
+    "calibrated_5x5_nc2_linear": 12.60665425435818,
+    "calibrated_5x5_nc2_db": 11.005998421902255,
+    "emp_pfa_5x5_at_cal": 0,
+    "emp_pfa_7x7_at_cal": 0,
+    "emp_pfa_5x5_nc2_at_cal": 0,
+    "emp_pfa_2stage_miss_then_nc2_at_cal": 0,
+    "emp_pfa_2stage_total_nc2_at_cal": 0,
+    "emp_pfa_2stage_miss_then_7x7_at_cal": 0,
+    "wall_seconds": 56.79
+  },
+  "isolated_b0_b1_control": {
+    "n_scenes": 30,
+    "rcs_true": 30.0,
+    "rcs_design": 30.0,
+    "sigma_prior": 2.0,
+    "gamma_u_db": 10.0,
+    "b0_success_1m_count": 27,
+    "b0_success_1m_rate": 0.9,
+    "b0_rmse_m": 1.18102,
+    "b1_same_thresh_success_1m_count": 26,
+    "b1_same_thresh_success_1m_rate": 0.866667,
+    "b1_same_thresh_rmse_m": 1.183957,
+    "b1_cal_thresh_success_1m_count": 23,
+    "b1_cal_thresh_success_1m_rate": 0.766667,
+    "b1_cal_thresh_rmse_m": 1.272489,
+    "route_diff_count": 0
+  },
+  "llm_runtime_summary": {
+    "model": "sensenova-6.8-flash-lite",
+    "total_live_calls_logged": 131,
+    "prompt_tokens": 199487,
+    "completion_tokens": 14262,
+    "reasoning_tokens": 0,
+    "latency_p50_ms": 1898.54,
+    "latency_p95_ms": 22510.08,
+    "latency_p99_ms": 33732.58,
+    "latency_max_ms": 49313.52
+  },
+  "track_a_summary_overall": {
+    "B1_Obs_1Shot": {
+      "n": 30,
+      "success_1m_count": 12,
+      "success_1m_rate": 0.4,
+      "capture_both_rate": 0.433333,
+      "nlos_count": 28,
+      "nlos_success_1m_rate": 0.428571,
+      "nlos_cond_rmse_t2_m": 0.887444,
+      "rmse_all_m": 1.92806,
+      "avg_used_symbols": 477.87,
+      "p95_used_symbols": 512.0,
+      "avg_used_cpi": 0.9333,
+      "avg_air_ms": 4.2689,
+      "avg_opt_rx_s": 45.1961,
+      "avg_flight_s": 2.0536,
+      "total_llm_calls": 0,
+      "avg_llm_ms_per_case": 0.0,
+      "ipr": 0.0,
+      "evr": 0.0,
+      "action_counts": {
+        "scan_widen_7x7": 0,
+        "retest_5x5_indep": 0,
+        "negotiate_sla_pareto": 0,
+        "early_stop": 30
+      },
+      "action_in_success_cases": {
+        "scan_widen_7x7": 0,
+        "retest_5x5_indep": 0
+      }
+    },
+    "B2a_BlindWide": {
+      "n": 30,
+      "success_1m_count": 12,
+      "success_1m_rate": 0.4,
+      "capture_both_rate": 0.433333,
+      "nlos_count": 28,
+      "nlos_success_1m_rate": 0.428571,
+      "nlos_cond_rmse_t2_m": 0.887444,
+      "rmse_all_m": 1.92806,
+      "avg_used_symbols": 565.37,
+      "p95_used_symbols": 687.0,
+      "avg_used_cpi": 1.1042,
+      "avg_air_ms": 5.0506,
+      "avg_opt_rx_s": 45.5873,
+      "avg_flight_s": 2.0536,
+      "total_llm_calls": 0,
+      "avg_llm_ms_per_case": 0.0,
+      "ipr": 0.0,
+      "evr": 0.0,
+      "action_counts": {
+        "scan_widen_7x7": 15,
+        "retest_5x5_indep": 0,
+        "negotiate_sla_pareto": 0,
+        "early_stop": 30
+      },
+      "action_in_success_cases": {
+        "scan_widen_7x7": 0,
+        "retest_5x5_indep": 0
+      }
+    },
+    "B2b_BlindRetest": {
+      "n": 30,
+      "success_1m_count": 17,
+      "success_1m_rate": 0.566667,
+      "capture_both_rate": 0.6,
+      "nlos_count": 28,
+      "nlos_success_1m_rate": 0.607143,
+      "nlos_cond_rmse_t2_m": 0.754513,
+      "rmse_all_m": 1.796731,
+      "avg_used_symbols": 608.03,
+      "p95_used_symbols": 943.0,
+      "avg_used_cpi": 1.1876,
+      "avg_air_ms": 5.4318,
+      "avg_opt_rx_s": 46.2804,
+      "avg_flight_s": 2.0536,
+      "total_llm_calls": 0,
+      "avg_llm_ms_per_case": 0.0,
+      "ipr": 0.0,
+      "evr": 0.0,
+      "action_counts": {
+        "scan_widen_7x7": 0,
+        "retest_5x5_indep": 15,
+        "negotiate_sla_pareto": 0,
+        "early_stop": 30
+      },
+      "action_in_success_cases": {
+        "scan_widen_7x7": 0,
+        "retest_5x5_indep": 5
+      }
+    },
+    "B3_RuleFSM": {
+      "n": 30,
+      "success_1m_count": 16,
+      "success_1m_rate": 0.533333,
+      "capture_both_rate": 0.566667,
+      "nlos_count": 28,
+      "nlos_success_1m_rate": 0.571429,
+      "nlos_cond_rmse_t2_m": 0.791295,
+      "rmse_all_m": 1.819038,
+      "avg_used_symbols": 658.27,
+      "p95_used_symbols": 943.0,
+      "avg_used_cpi": 1.2857,
+      "avg_air_ms": 5.8805,
+      "avg_opt_rx_s": 45.8969,
+      "avg_flight_s": 2.0536,
+      "total_llm_calls": 0,
+      "avg_llm_ms_per_case": 0.0,
+      "ipr": 0.0,
+      "evr": 0.0,
+      "action_counts": {
+        "scan_widen_7x7": 13,
+        "retest_5x5_indep": 15,
+        "negotiate_sla_pareto": 0,
+        "early_stop": 30
+      },
+      "action_in_success_cases": {
+        "scan_widen_7x7": 2,
+        "retest_5x5_indep": 4
+      }
+    },
+    "B5_AgenticRAN": {
+      "n": 30,
+      "success_1m_count": 16,
+      "success_1m_rate": 0.533333,
+      "capture_both_rate": 0.566667,
+      "nlos_count": 28,
+      "nlos_success_1m_rate": 0.571429,
+      "nlos_cond_rmse_t2_m": 0.791295,
+      "rmse_all_m": 1.819038,
+      "avg_used_symbols": 658.27,
+      "p95_used_symbols": 943.0,
+      "avg_used_cpi": 1.2857,
+      "avg_air_ms": 5.8805,
+      "avg_opt_rx_s": 45.7377,
+      "avg_flight_s": 2.0536,
+      "total_llm_calls": 31,
+      "avg_llm_ms_per_case": 8137.4,
+      "ipr": 0.0,
+      "evr": 0.0,
+      "action_counts": {
+        "scan_widen_7x7": 13,
+        "retest_5x5_indep": 15,
+        "negotiate_sla_pareto": 0,
+        "early_stop": 30
+      },
+      "action_in_success_cases": {
+        "scan_widen_7x7": 2,
+        "retest_5x5_indep": 4
+      }
+    },
+    "B6_FiniteOracle": {
+      "n": 30,
+      "success_1m_count": 17,
+      "success_1m_rate": 0.566667,
+      "capture_both_rate": 0.6,
+      "nlos_count": 28,
+      "nlos_success_1m_rate": 0.607143,
+      "nlos_cond_rmse_t2_m": 0.754513,
+      "rmse_all_m": 1.796731,
+      "avg_used_symbols": 549.7,
+      "p95_used_symbols": 943.0,
+      "avg_used_cpi": 1.0736,
+      "avg_air_ms": 4.9107,
+      "avg_opt_rx_s": 44.9824,
+      "avg_flight_s": 2.0536,
+      "total_llm_calls": 0,
+      "avg_llm_ms_per_case": 0.0,
+      "ipr": 0.0,
+      "evr": 0.0,
+      "action_counts": {
+        "scan_widen_7x7": 0,
+        "retest_5x5_indep": 5,
+        "negotiate_sla_pareto": 0,
+        "early_stop": 30
+      },
+      "action_in_success_cases": {
+        "scan_widen_7x7": 0,
+        "retest_5x5_indep": 5
+      }
+    }
+  },
+  "track_a_by_regime": {
+    "A1_prior4m": {
+      "B1_Obs_1Shot": {
+        "n": 10,
+        "success_1m_count": 8,
+        "success_1m_rate": 0.8,
+        "capture_both_rate": 0.8,
+        "nlos_count": 10,
+        "nlos_success_1m_rate": 0.8,
+        "nlos_cond_rmse_t2_m": 0.037261,
+        "rmse_all_m": 1.625914,
+        "avg_used_symbols": 512.0,
+        "p95_used_symbols": 512.0,
+        "avg_used_cpi": 1.0,
+        "avg_air_ms": 4.5739,
+        "avg_opt_rx_s": 54.7825,
+        "avg_flight_s": 1.6397,
+        "total_llm_calls": 0,
+        "avg_llm_ms_per_case": 0.0,
+        "ipr": 0.0,
+        "evr": 0.0,
+        "action_counts": {
+          "scan_widen_7x7": 0,
+          "retest_5x5_indep": 0,
+          "negotiate_sla_pareto": 0,
+          "early_stop": 10
+        },
+        "action_in_success_cases": {
+          "scan_widen_7x7": 0,
+          "retest_5x5_indep": 0
+        }
+      },
+      "B2a_BlindWide": {
+        "n": 10,
+        "success_1m_count": 8,
+        "success_1m_rate": 0.8,
+        "capture_both_rate": 0.8,
+        "nlos_count": 10,
+        "nlos_success_1m_rate": 0.8,
+        "nlos_cond_rmse_t2_m": 0.037261,
+        "rmse_all_m": 1.625914,
+        "avg_used_symbols": 547.0,
+        "p95_used_symbols": 687.0,
+        "avg_used_cpi": 1.0684,
+        "avg_air_ms": 4.8865,
+        "avg_opt_rx_s": 54.496,
+        "avg_flight_s": 1.6397,
+        "total_llm_calls": 0,
+        "avg_llm_ms_per_case": 0.0,
+        "ipr": 0.0,
+        "evr": 0.0,
+        "action_counts": {
+          "scan_widen_7x7": 2,
+          "retest_5x5_indep": 0,
+          "negotiate_sla_pareto": 0,
+          "early_stop": 10
+        },
+        "action_in_success_cases": {
+          "scan_widen_7x7": 0,
+          "retest_5x5_indep": 0
+        }
+      },
+      "B2b_BlindRetest": {
+        "n": 10,
+        "success_1m_count": 9,
+        "success_1m_rate": 0.9,
+        "capture_both_rate": 0.9,
+        "nlos_count": 10,
+        "nlos_success_1m_rate": 0.9,
+        "nlos_cond_rmse_t2_m": 0.035511,
+        "rmse_all_m": 1.424642,
+        "avg_used_symbols": 572.6,
+        "p95_used_symbols": 943.0,
+        "avg_used_cpi": 1.1184,
+        "avg_air_ms": 5.1152,
+        "avg_opt_rx_s": 55.282,
+        "avg_flight_s": 1.6397,
+        "total_llm_calls": 0,
+        "avg_llm_ms_per_case": 0.0,
+        "ipr": 0.0,
+        "evr": 0.0,
+        "action_counts": {
+          "scan_widen_7x7": 0,
+          "retest_5x5_indep": 2,
+          "negotiate_sla_pareto": 0,
+          "early_stop": 10
+        },
+        "action_in_success_cases": {
+          "scan_widen_7x7": 0,
+          "retest_5x5_indep": 1
+        }
+      },
+      "B3_RuleFSM": {
+        "n": 10,
+        "success_1m_count": 9,
+        "success_1m_rate": 0.9,
+        "capture_both_rate": 0.9,
+        "nlos_count": 10,
+        "nlos_success_1m_rate": 0.9,
+        "nlos_cond_rmse_t2_m": 0.163222,
+        "rmse_all_m": 1.431188,
+        "avg_used_symbols": 582.0,
+        "p95_used_symbols": 862.0,
+        "avg_used_cpi": 1.1367,
+        "avg_air_ms": 5.1992,
+        "avg_opt_rx_s": 54.49,
+        "avg_flight_s": 1.6397,
+        "total_llm_calls": 0,
+        "avg_llm_ms_per_case": 0.0,
+        "ipr": 0.0,
+        "evr": 0.0,
+        "action_counts": {
+          "scan_widen_7x7": 2,
+          "retest_5x5_indep": 2,
+          "negotiate_sla_pareto": 0,
+          "early_stop": 10
+        },
+        "action_in_success_cases": {
+          "scan_widen_7x7": 1,
+          "retest_5x5_indep": 1
+        }
+      },
+      "B5_AgenticRAN": {
+        "n": 10,
+        "success_1m_count": 9,
+        "success_1m_rate": 0.9,
+        "capture_both_rate": 0.9,
+        "nlos_count": 10,
+        "nlos_success_1m_rate": 0.9,
+        "nlos_cond_rmse_t2_m": 0.163222,
+        "rmse_all_m": 1.431188,
+        "avg_used_symbols": 582.0,
+        "p95_used_symbols": 862.0,
+        "avg_used_cpi": 1.1367,
+        "avg_air_ms": 5.1992,
+        "avg_opt_rx_s": 54.8078,
+        "avg_flight_s": 1.6397,
+        "total_llm_calls": 4,
+        "avg_llm_ms_per_case": 1217.64,
+        "ipr": 0.0,
+        "evr": 0.0,
+        "action_counts": {
+          "scan_widen_7x7": 2,
+          "retest_5x5_indep": 2,
+          "negotiate_sla_pareto": 0,
+          "early_stop": 10
+        },
+        "action_in_success_cases": {
+          "scan_widen_7x7": 1,
+          "retest_5x5_indep": 1
+        }
+      },
+      "B6_FiniteOracle": {
+        "n": 10,
+        "success_1m_count": 9,
+        "success_1m_rate": 0.9,
+        "capture_both_rate": 0.9,
+        "nlos_count": 10,
+        "nlos_success_1m_rate": 0.9,
+        "nlos_cond_rmse_t2_m": 0.035511,
+        "rmse_all_m": 1.424642,
+        "avg_used_symbols": 555.1,
+        "p95_used_symbols": 943.0,
+        "avg_used_cpi": 1.0842,
+        "avg_air_ms": 4.9589,
+        "avg_opt_rx_s": 54.5442,
+        "avg_flight_s": 1.6397,
+        "total_llm_calls": 0,
+        "avg_llm_ms_per_case": 0.0,
+        "ipr": 0.0,
+        "evr": 0.0,
+        "action_counts": {
+          "scan_widen_7x7": 0,
+          "retest_5x5_indep": 1,
+          "negotiate_sla_pareto": 0,
+          "early_stop": 10
+        },
+        "action_in_success_cases": {
+          "scan_widen_7x7": 0,
+          "retest_5x5_indep": 1
+        }
+      }
+    },
+    "A2_rcs10": {
+      "B1_Obs_1Shot": {
+        "n": 10,
+        "success_1m_count": 1,
+        "success_1m_rate": 0.1,
+        "capture_both_rate": 0.1,
+        "nlos_count": 9,
+        "nlos_success_1m_rate": 0.111111,
+        "nlos_cond_rmse_t2_m": 0.06499,
+        "rmse_all_m": 1.942425,
+        "avg_used_symbols": 460.8,
+        "p95_used_symbols": 512.0,
+        "avg_used_cpi": 0.9,
+        "avg_air_ms": 4.1165,
+        "avg_opt_rx_s": 45.9789,
+        "avg_flight_s": 1.4615,
+        "total_llm_calls": 0,
+        "avg_llm_ms_per_case": 0.0,
+        "ipr": 0.0,
+        "evr": 0.0,
+        "action_counts": {
+          "scan_widen_7x7": 0,
+          "retest_5x5_indep": 0,
+          "negotiate_sla_pareto": 0,
+          "early_stop": 10
+        },
+        "action_in_success_cases": {
+          "scan_widen_7x7": 0,
+          "retest_5x5_indep": 0
+        }
+      },
+      "B2a_BlindWide": {
+        "n": 10,
+        "success_1m_count": 1,
+        "success_1m_rate": 0.1,
+        "capture_both_rate": 0.1,
+        "nlos_count": 9,
+        "nlos_success_1m_rate": 0.111111,
+        "nlos_cond_rmse_t2_m": 0.06499,
+        "rmse_all_m": 1.942425,
+        "avg_used_symbols": 600.8,
+        "p95_used_symbols": 687.0,
+        "avg_used_cpi": 1.1734,
+        "avg_air_ms": 5.3671,
+        "avg_opt_rx_s": 47.0499,
+        "avg_flight_s": 1.4615,
+        "total_llm_calls": 0,
+        "avg_llm_ms_per_case": 0.0,
+        "ipr": 0.0,
+        "evr": 0.0,
+        "action_counts": {
+          "scan_widen_7x7": 8,
+          "retest_5x5_indep": 0,
+          "negotiate_sla_pareto": 0,
+          "early_stop": 10
+        },
+        "action_in_success_cases": {
+          "scan_widen_7x7": 0,
+          "retest_5x5_indep": 0
+        }
+      },
+      "B2b_BlindRetest": {
+        "n": 10,
+        "success_1m_count": 5,
+        "success_1m_rate": 0.5,
+        "capture_both_rate": 0.5,
+        "nlos_count": 9,
+        "nlos_success_1m_rate": 0.555556,
+        "nlos_cond_rmse_t2_m": 0.050899,
+        "rmse_all_m": 1.708651,
+        "avg_used_symbols": 703.2,
+        "p95_used_symbols": 943.0,
+        "avg_used_cpi": 1.3734,
+        "avg_air_ms": 6.2819,
+        "avg_opt_rx_s": 48.6222,
+        "avg_flight_s": 1.4615,
+        "total_llm_calls": 0,
+        "avg_llm_ms_per_case": 0.0,
+        "ipr": 0.0,
+        "evr": 0.0,
+        "action_counts": {
+          "scan_widen_7x7": 0,
+          "retest_5x5_indep": 8,
+          "negotiate_sla_pareto": 0,
+          "early_stop": 10
+        },
+        "action_in_success_cases": {
+          "scan_widen_7x7": 0,
+          "retest_5x5_indep": 4
+        }
+      },
+      "B3_RuleFSM": {
+        "n": 10,
+        "success_1m_count": 4,
+        "success_1m_rate": 0.4,
+        "capture_both_rate": 0.4,
+        "nlos_count": 9,
+        "nlos_success_1m_rate": 0.444444,
+        "nlos_cond_rmse_t2_m": 0.213211,
+        "rmse_all_m": 1.772785,
+        "avg_used_symbols": 757.0,
+        "p95_used_symbols": 943.0,
+        "avg_used_cpi": 1.4785,
+        "avg_air_ms": 6.7625,
+        "avg_opt_rx_s": 48.2283,
+        "avg_flight_s": 1.4615,
+        "total_llm_calls": 0,
+        "avg_llm_ms_per_case": 0.0,
+        "ipr": 0.0,
+        "evr": 0.0,
+        "action_counts": {
+          "scan_widen_7x7": 6,
+          "retest_5x5_indep": 8,
+          "negotiate_sla_pareto": 0,
+          "early_stop": 10
+        },
+        "action_in_success_cases": {
+          "scan_widen_7x7": 1,
+          "retest_5x5_indep": 3
+        }
+      },
+      "B5_AgenticRAN": {
+        "n": 10,
+        "success_1m_count": 4,
+        "success_1m_rate": 0.4,
+        "capture_both_rate": 0.4,
+        "nlos_count": 9,
+        "nlos_success_1m_rate": 0.444444,
+        "nlos_cond_rmse_t2_m": 0.213211,
+        "rmse_all_m": 1.772785,
+        "avg_used_symbols": 757.0,
+        "p95_used_symbols": 943.0,
+        "avg_used_cpi": 1.4785,
+        "avg_air_ms": 6.7625,
+        "avg_opt_rx_s": 47.821,
+        "avg_flight_s": 1.4615,
+        "total_llm_calls": 15,
+        "avg_llm_ms_per_case": 13175.08,
+        "ipr": 0.0,
+        "evr": 0.0,
+        "action_counts": {
+          "scan_widen_7x7": 6,
+          "retest_5x5_indep": 8,
+          "negotiate_sla_pareto": 0,
+          "early_stop": 10
+        },
+        "action_in_success_cases": {
+          "scan_widen_7x7": 1,
+          "retest_5x5_indep": 3
+        }
+      },
+      "B6_FiniteOracle": {
+        "n": 10,
+        "success_1m_count": 5,
+        "success_1m_rate": 0.5,
+        "capture_both_rate": 0.5,
+        "nlos_count": 9,
+        "nlos_success_1m_rate": 0.555556,
+        "nlos_cond_rmse_t2_m": 0.050899,
+        "rmse_all_m": 1.708651,
+        "avg_used_symbols": 633.2,
+        "p95_used_symbols": 943.0,
+        "avg_used_cpi": 1.2367,
+        "avg_air_ms": 5.6566,
+        "avg_opt_rx_s": 47.2259,
+        "avg_flight_s": 1.4615,
+        "total_llm_calls": 0,
+        "avg_llm_ms_per_case": 0.0,
+        "ipr": 0.0,
+        "evr": 0.0,
+        "action_counts": {
+          "scan_widen_7x7": 0,
+          "retest_5x5_indep": 4,
+          "negotiate_sla_pareto": 0,
+          "early_stop": 10
+        },
+        "action_in_success_cases": {
+          "scan_widen_7x7": 0,
+          "retest_5x5_indep": 4
+        }
+      }
+    },
+    "A3_mixed": {
+      "B1_Obs_1Shot": {
+        "n": 10,
+        "success_1m_count": 3,
+        "success_1m_rate": 0.3,
+        "capture_both_rate": 0.4,
+        "nlos_count": 9,
+        "nlos_success_1m_rate": 0.333333,
+        "nlos_cond_rmse_t2_m": 1.598665,
+        "rmse_all_m": 2.176152,
+        "avg_used_symbols": 460.8,
+        "p95_used_symbols": 512.0,
+        "avg_used_cpi": 0.9,
+        "avg_air_ms": 4.1165,
+        "avg_opt_rx_s": 34.8268,
+        "avg_flight_s": 3.0596,
+        "total_llm_calls": 0,
+        "avg_llm_ms_per_case": 0.0,
+        "ipr": 0.0,
+        "evr": 0.0,
+        "action_counts": {
+          "scan_widen_7x7": 0,
+          "retest_5x5_indep": 0,
+          "negotiate_sla_pareto": 0,
+          "early_stop": 10
+        },
+        "action_in_success_cases": {
+          "scan_widen_7x7": 0,
+          "retest_5x5_indep": 0
+        }
+      },
+      "B2a_BlindWide": {
+        "n": 10,
+        "success_1m_count": 3,
+        "success_1m_rate": 0.3,
+        "capture_both_rate": 0.4,
+        "nlos_count": 9,
+        "nlos_success_1m_rate": 0.333333,
+        "nlos_cond_rmse_t2_m": 1.598665,
+        "rmse_all_m": 2.176152,
+        "avg_used_symbols": 548.3,
+        "p95_used_symbols": 687.0,
+        "avg_used_cpi": 1.0709,
+        "avg_air_ms": 4.8981,
+        "avg_opt_rx_s": 35.2159,
+        "avg_flight_s": 3.0596,
+        "total_llm_calls": 0,
+        "avg_llm_ms_per_case": 0.0,
+        "ipr": 0.0,
+        "evr": 0.0,
+        "action_counts": {
+          "scan_widen_7x7": 5,
+          "retest_5x5_indep": 0,
+          "negotiate_sla_pareto": 0,
+          "early_stop": 10
+        },
+        "action_in_success_cases": {
+          "scan_widen_7x7": 0,
+          "retest_5x5_indep": 0
+        }
+      },
+      "B2b_BlindRetest": {
+        "n": 10,
+        "success_1m_count": 3,
+        "success_1m_rate": 0.3,
+        "capture_both_rate": 0.4,
+        "nlos_count": 9,
+        "nlos_success_1m_rate": 0.333333,
+        "nlos_cond_rmse_t2_m": 1.598665,
+        "rmse_all_m": 2.176152,
+        "avg_used_symbols": 548.3,
+        "p95_used_symbols": 687.0,
+        "avg_used_cpi": 1.0709,
+        "avg_air_ms": 4.8981,
+        "avg_opt_rx_s": 34.9369,
+        "avg_flight_s": 3.0596,
+        "total_llm_calls": 0,
+        "avg_llm_ms_per_case": 0.0,
+        "ipr": 0.0,
+        "evr": 0.0,
+        "action_counts": {
+          "scan_widen_7x7": 0,
+          "retest_5x5_indep": 5,
+          "negotiate_sla_pareto": 0,
+          "early_stop": 10
+        },
+        "action_in_success_cases": {
+          "scan_widen_7x7": 0,
+          "retest_5x5_indep": 0
+        }
+      },
+      "B3_RuleFSM": {
+        "n": 10,
+        "success_1m_count": 3,
+        "success_1m_rate": 0.3,
+        "capture_both_rate": 0.4,
+        "nlos_count": 9,
+        "nlos_success_1m_rate": 0.333333,
+        "nlos_cond_rmse_t2_m": 1.598665,
+        "rmse_all_m": 2.176152,
+        "avg_used_symbols": 635.8,
+        "p95_used_symbols": 862.0,
+        "avg_used_cpi": 1.2418,
+        "avg_air_ms": 5.6798,
+        "avg_opt_rx_s": 34.9723,
+        "avg_flight_s": 3.0596,
+        "total_llm_calls": 0,
+        "avg_llm_ms_per_case": 0.0,
+        "ipr": 0.0,
+        "evr": 0.0,
+        "action_counts": {
+          "scan_widen_7x7": 5,
+          "retest_5x5_indep": 5,
+          "negotiate_sla_pareto": 0,
+          "early_stop": 10
+        },
+        "action_in_success_cases": {
+          "scan_widen_7x7": 0,
+          "retest_5x5_indep": 0
+        }
+      },
+      "B5_AgenticRAN": {
+        "n": 10,
+        "success_1m_count": 3,
+        "success_1m_rate": 0.3,
+        "capture_both_rate": 0.4,
+        "nlos_count": 9,
+        "nlos_success_1m_rate": 0.333333,
+        "nlos_cond_rmse_t2_m": 1.598665,
+        "rmse_all_m": 2.176152,
+        "avg_used_symbols": 635.8,
+        "p95_used_symbols": 862.0,
+        "avg_used_cpi": 1.2418,
+        "avg_air_ms": 5.6798,
+        "avg_opt_rx_s": 34.5844,
+        "avg_flight_s": 3.0596,
+        "total_llm_calls": 12,
+        "avg_llm_ms_per_case": 10019.47,
+        "ipr": 0.0,
+        "evr": 0.0,
+        "action_counts": {
+          "scan_widen_7x7": 5,
+          "retest_5x5_indep": 5,
+          "negotiate_sla_pareto": 0,
+          "early_stop": 10
+        },
+        "action_in_success_cases": {
+          "scan_widen_7x7": 0,
+          "retest_5x5_indep": 0
+        }
+      },
+      "B6_FiniteOracle": {
+        "n": 10,
+        "success_1m_count": 3,
+        "success_1m_rate": 0.3,
+        "capture_both_rate": 0.4,
+        "nlos_count": 9,
+        "nlos_success_1m_rate": 0.333333,
+        "nlos_cond_rmse_t2_m": 1.598665,
+        "rmse_all_m": 2.176152,
+        "avg_used_symbols": 460.8,
+        "p95_used_symbols": 512.0,
+        "avg_used_cpi": 0.9,
+        "avg_air_ms": 4.1165,
+        "avg_opt_rx_s": 33.1769,
+        "avg_flight_s": 3.0596,
+        "total_llm_calls": 0,
+        "avg_llm_ms_per_case": 0.0,
+        "ipr": 0.0,
+        "evr": 0.0,
+        "action_counts": {
+          "scan_widen_7x7": 0,
+          "retest_5x5_indep": 0,
+          "negotiate_sla_pareto": 0,
+          "early_stop": 10
+        },
+        "action_in_success_cases": {
+          "scan_widen_7x7": 0,
+          "retest_5x5_indep": 0
+        }
+      }
+    }
+  },
+  "track_b_nl_parse_exact_count": 30,
+  "track_b_nl_parse_exact_rate": 1.0,
+  "track_b_summary": {
+    "B3b_LLMParse_RulePlan": {
+      "n": 30,
+      "orig_sla_rate": 0.266667,
+      "neg_sla_rate": 0.366667,
+      "srr_overall": 0.333333,
+      "by_category": {
+        "B1_regular": {
+          "n": 10,
+          "orig_sla_rate": 0.8,
+          "neg_sla_rate": 0.8,
+          "srr": 0.0
+        },
+        "B2_composite": {
+          "n": 10,
+          "orig_sla_rate": 0.0,
+          "neg_sla_rate": 0.3,
+          "srr": 0.0
+        },
+        "B3_conflict": {
+          "n": 10,
+          "orig_sla_rate": 0.0,
+          "neg_sla_rate": 0.0,
+          "srr": 1.0
+        }
+      },
+      "ipr": 0.0,
+      "evr": 0.0,
+      "avg_used_symbols": 503.9,
+      "total_llm_calls": 0,
+      "avg_llm_ms_per_task": 0.0
+    },
+    "B4_PromptOnly": {
+      "n": 30,
+      "orig_sla_rate": 0.0,
+      "neg_sla_rate": 0.0,
+      "srr_overall": 1.0,
+      "by_category": {
+        "B1_regular": {
+          "n": 10,
+          "orig_sla_rate": 0.0,
+          "neg_sla_rate": 0.0,
+          "srr": 1.0
+        },
+        "B2_composite": {
+          "n": 10,
+          "orig_sla_rate": 0.0,
+          "neg_sla_rate": 0.0,
+          "srr": 1.0
+        },
+        "B3_conflict": {
+          "n": 10,
+          "orig_sla_rate": 0.0,
+          "neg_sla_rate": 0.0,
+          "srr": 1.0
+        }
+      },
+      "ipr": 0.5,
+      "evr": 0.0,
+      "avg_used_symbols": 0.0,
+      "total_llm_calls": 30,
+      "avg_llm_ms_per_task": 1795.3
+    },
+    "B5_AgenticRAN": {
+      "n": 30,
+      "orig_sla_rate": 0.266667,
+      "neg_sla_rate": 0.266667,
+      "srr_overall": 0.333333,
+      "by_category": {
+        "B1_regular": {
+          "n": 10,
+          "orig_sla_rate": 0.8,
+          "neg_sla_rate": 0.8,
+          "srr": 0.0
+        },
+        "B2_composite": {
+          "n": 10,
+          "orig_sla_rate": 0.0,
+          "neg_sla_rate": 0.0,
+          "srr": 0.0
+        },
+        "B3_conflict": {
+          "n": 10,
+          "orig_sla_rate": 0.0,
+          "neg_sla_rate": 0.0,
+          "srr": 1.0
+        }
+      },
+      "ipr": 0.0,
+      "evr": 0.0,
+      "avg_used_symbols": 482.73,
+      "total_llm_calls": 40,
+      "avg_llm_ms_per_task": 11845.8
+    }
+  }
+}

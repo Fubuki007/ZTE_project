@@ -212,7 +212,7 @@ def _worker_main(args: Tuple[int, List[Dict[str, Any]], List[Dict[str, Any]], Di
         trace_path=out_dir / "llm_logs" / f"trace_w{wid:02d}.jsonl",
         cache_path=out_dir / "llm_logs" / f"cache_w{wid:02d}.jsonl",
         timeout_s=60.0,
-        min_interval_s=0.35,
+        min_interval_s=0.15,
         rate_lock_path=out_dir / "llm_logs" / "llm_rate.lock",
     )
 

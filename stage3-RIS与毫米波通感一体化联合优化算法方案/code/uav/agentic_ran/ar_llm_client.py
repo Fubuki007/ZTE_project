@@ -130,37 +130,41 @@ class LLMClient:
         data = json.dumps(body, ensure_ascii=False).encode("utf-8")
 
         last_err: Optional[Exception] = None
-        for attempt in range(8):
-            if self.rate_lock_path and fcntl is not None:
-                self.rate_lock_path.parent.mkdir(parents=True, exist_ok=True)
-                with self.rate_lock_path.open("a+", encoding="utf-8") as lf:
-                    fcntl.flock(lf.fileno(), fcntl.LOCK_EX)
-                    try:
-                        lf.seek(0)
-                        prev = lf.read().strip()
-                        last_ts = float(prev) if prev else 0.0
-                        now_w = time.time()
-                        gap = self.min_interval_s - (now_w - last_ts)
-                        if gap > 0:
-                            time.sleep(gap)
-                        lf.seek(0)
-                        lf.truncate()
-                        lf.write(f"{time.time():.6f}")
-                        lf.flush()
-                    finally:
-                        fcntl.flock(lf.fileno(), fcntl.LOCK_UN)
-            else:
-                now = time.perf_counter()
-                wait_gap = self.min_interval_s - (now - self._last_live_call_ts)
-                if wait_gap > 0:
-                    time.sleep(wait_gap)
-            t0 = time.perf_counter()
-            self._last_live_call_ts = t0
+        for attempt in range(10):
             try:
-                req = urllib.request.Request(url, data=data, headers=headers, method="POST")
-                with urllib.request.urlopen(req, timeout=self.timeout_s) as resp:
-                    raw_resp = json.loads(resp.read().decode("utf-8"))
-                dt_ms = (time.perf_counter() - t0) * 1000.0
+                if self.rate_lock_path and fcntl is not None:
+                    self.rate_lock_path.parent.mkdir(parents=True, exist_ok=True)
+                    with self.rate_lock_path.open("a+", encoding="utf-8") as lf:
+                        fcntl.flock(lf.fileno(), fcntl.LOCK_EX)
+                        try:
+                            lf.seek(0)
+                            prev = lf.read().strip()
+                            last_ts = float(prev) if prev else 0.0
+                            gap = self.min_interval_s - (time.time() - last_ts)
+                            if gap > 0:
+                                time.sleep(gap)
+                            t0 = time.perf_counter()
+                            req = urllib.request.Request(url, data=data, headers=headers, method="POST")
+                            with urllib.request.urlopen(req, timeout=self.timeout_s) as resp:
+                                raw_resp = json.loads(resp.read().decode("utf-8"))
+                            dt_ms = (time.perf_counter() - t0) * 1000.0
+                            lf.seek(0)
+                            lf.truncate()
+                            lf.write(f"{time.time():.6f}")
+                            lf.flush()
+                        finally:
+                            fcntl.flock(lf.fileno(), fcntl.LOCK_UN)
+                else:
+                    now = time.perf_counter()
+                    wait_gap = self.min_interval_s - (now - self._last_live_call_ts)
+                    if wait_gap > 0:
+                        time.sleep(wait_gap)
+                    t0 = time.perf_counter()
+                    self._last_live_call_ts = t0
+                    req = urllib.request.Request(url, data=data, headers=headers, method="POST")
+                    with urllib.request.urlopen(req, timeout=self.timeout_s) as resp:
+                        raw_resp = json.loads(resp.read().decode("utf-8"))
+                    dt_ms = (time.perf_counter() - t0) * 1000.0
                 msg = raw_resp["choices"][0]["message"]
                 usage = raw_resp.get("usage", {})
                 p_tok = int(usage.get("prompt_tokens", 0) or 0)
