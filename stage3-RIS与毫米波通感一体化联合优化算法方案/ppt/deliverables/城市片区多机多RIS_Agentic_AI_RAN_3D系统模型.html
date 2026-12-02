@@ -41,11 +41,11 @@
     <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-3">
       <div>
         <div class="flex items-center gap-2">
-          <span class="px-2 py-0.5 rounded-md text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]">O-RAN 双环 · 3D 系统模型</span>
-          <h1 class="text-base font-bold tracking-tight text-[var(--foreground)]">城市片区级「多无人机 × 多 RIS」协同通感编排（Agentic AI-RAN）</h1>
+          <span class="px-2 py-0.5 rounded-md text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]">城市应急抢险 · 3D 系统模型</span>
+          <h1 class="text-base font-bold tracking-tight text-[var(--foreground)]">城市应急抢险「多无人机 × 多 RIS」协同通感编排（Agentic AI-RAN）</h1>
         </div>
         <p class="text-xs text-[var(--muted-foreground)] mt-1">
-          300 m × 300 m 城市高楼十字街谷 · 3 架 UAV-BS + 3 面 32×32 无源 2-bit RIS + 多业务通信用户 + 盲区移动目标 · 左键拖拽旋转 · 滚轮缩放
+          地面宏站断电/遮挡应急片区 · 3 架应急无人机基站 + 3 面 32×32 无源 RIS + 应急指挥车/救援队员 + 盲区救援无人车 · 左键拖拽旋转 · 滚轮缩放
         </p>
       </div>
       <div class="flex flex-wrap items-center gap-2">
@@ -106,11 +106,11 @@
 
         <!-- Solid High-Contrast Legend Strip -->
         <div class="px-3.5 py-2 border-t border-[var(--border)] bg-[var(--background)] text-xs text-[var(--foreground)] flex flex-wrap gap-x-4 gap-y-1.5 items-center">
-          <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full inline-block" style="background:#0ea5e9"></span>UAV-BS 基站</span>
+          <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full inline-block" style="background:#0ea5e9"></span>应急无人机基站</span>
           <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm inline-block" style="background:#0d9488"></span>32×32 无源 RIS</span>
-          <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full inline-block" style="background:#d97706"></span>盲区感知目标</span>
-          <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full inline-block" style="background:#dc2626"></span>急救高清回传</span>
-          <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full inline-block" style="background:#2563eb"></span>普通通信用户</span>
+          <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full inline-block" style="background:#d97706"></span>盲区救援无人车</span>
+          <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full inline-block" style="background:#dc2626"></span>应急指挥车回传</span>
+          <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full inline-block" style="background:#2563eb"></span>救援队员手持终端</span>
           <span class="flex items-center gap-1.5"><span class="w-4 h-0.5 inline-block" style="background:#0d9488"></span>RIS 双跳反射</span>
           <span class="flex items-center gap-1.5"><span class="w-4 h-0.5 inline-block border-t-2 border-dashed border-red-500"></span>大楼遮挡 / 冲突</span>
         </div>
@@ -118,12 +118,12 @@
         <!-- 4-Stage Interactive Story Timeline -->
         <div class="px-3 py-2.5 border-t border-[var(--border)] grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
           <button data-stage="0" class="stage-btn text-left p-2 rounded-lg border transition cursor-pointer">
-            <div class="font-bold text-[var(--foreground)]">阶段 1 · 稳态巡航</div>
+            <div class="font-bold text-[var(--foreground)]">阶段 1 · 稳态布控</div>
             <div class="text-[var(--muted-foreground)] mt-0.5">快环本地运行 · 0 唤醒</div>
           </button>
           <button data-stage="1" class="stage-btn text-left p-2 rounded-lg border transition cursor-pointer">
-            <div class="font-bold text-[var(--foreground)]">阶段 2 · 多冲突爆发</div>
-            <div class="text-[var(--muted-foreground)] mt-0.5">低电+急救+盲区深入</div>
+            <div class="font-bold text-[var(--foreground)]">阶段 2 · 险情并发</div>
+            <div class="text-[var(--muted-foreground)] mt-0.5">低电+指挥回传+入深巷</div>
           </button>
           <button data-stage="2" class="stage-btn text-left p-2 rounded-lg border transition cursor-pointer">
             <div class="font-bold text-[var(--foreground)]">阶段 3 · 慢环编排</div>
@@ -141,11 +141,11 @@
         <!-- Mission Intent Card -->
         <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 space-y-2 text-xs">
           <div class="flex items-center justify-between">
-            <span class="font-bold text-[var(--foreground)]">片区高层业务意图（Non-RT RIC 入口）</span>
+            <span class="font-bold text-[var(--foreground)]">应急指挥高层意图（Non-RT RIC 入口）</span>
             <span id="slowLoopBadge" class="px-2 py-0.5 rounded font-semibold text-xs"></span>
           </div>
           <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)] leading-relaxed text-[var(--foreground)]">
-            “未来 2 分钟，优先保障<strong>东区小巷盲区目标</strong>连续跟踪与<strong>主干道急救车高清回传 (≥13 dB)</strong>；<strong>UAV-2 必须保留 ≥20% 返航电</strong>；若资源冲突，可适度降级西区普通用户速率，但严禁 RIS 冲突或盲区断档。”
+            “地面宏站断电，未来 2 分钟优先保障<strong>东巷救援无人车</strong>的连续盲区定位与<strong>应急指挥车高清回传 (≥13 dB)</strong>；<strong>UAV-2 必须保留 ≥20% 返航电</strong>；若功率冲突，可适度降级西区救援队员终端速率，但严禁 RIS 冲突或盲区失联。”
           </div>
         </div>
 
@@ -236,39 +236,39 @@
     ];
 
     const USERS = [
-      { id: 'U-EMS', label: '救护车高清视频', pos: [-11, -38, 1.0], priority: 'ems' },
-      { id: 'U1',    label: '主干道用户1',  pos: [-16,  48, 1.0], priority: 'std' },
-      { id: 'U2',    label: '西区普通用户2',pos: [-54, -35, 1.0], priority: 'std' },
-      { id: 'U3',    label: '主干道用户3',  pos: [ -5, -72, 1.0], priority: 'std' },
+      { id: 'U-CMD', label: '应急指挥车回传', pos: [-11, -38, 1.0], priority: 'ems' },
+      { id: 'U1',    label: '北区救援队员',   pos: [-16,  48, 1.0], priority: 'std' },
+      { id: 'U2',    label: '西区救援队员',   pos: [-54, -35, 1.0], priority: 'std' },
+      { id: 'U3',    label: '南口救援队员',   pos: [ -5, -72, 1.0], priority: 'std' },
     ];
 
     const STAGE_INFO = [
       {
         badge: '阶段 1 / 4',
-        title: '初始稳态巡航：各区本地快环运行',
-        agenticDesc: 'UAV-1 保障西区/主干道通信，UAV-2 借 RIS-1 锁定东区小巷盲区目标，UAV-3 在北侧高电量待命。慢环 LLM 0 唤醒，每架机快环 <1 ms 稳定执行。',
-        greedyDesc: '初始态与本文一致：UAV-2 负责东区盲区，UAV-1 负责西区主干道，此时尚未发生低电与业务冲突。',
+        title: '初始应急布控：各区本地快环稳态运行',
+        agenticDesc: '地面宏站断电后 3 架应急无人机升空：UAV-1 悬停保障西区/南口救援队员通信，UAV-2 悬停借 RIS-1 锁定东巷救援无人车，UAV-3 在北侧满电待命。慢环 LLM 0 唤醒。',
+        greedyDesc: '初始态与本文一致：UAV-2 悬停覆盖东巷盲区，UAV-1 悬停覆盖西区救援队员，此时尚未发生低电与指挥回传冲突。',
         slowLoop: '休眠（0 次唤醒）',
       },
       {
         badge: '阶段 2 / 4',
-        title: '多冲突同时爆发：低电 + 急救回传 + 盲区深入',
-        agenticDesc: '突发三连击：① 东区目标加速深入小巷拐角；② UAV-2 电量跌至 24% 触发返航红线；③ 急救车接入 13 dB 高清回传抢占功率。系统自动唤醒 Non-RT 慢环 Agent！',
-        greedyDesc: '贪心单机规则看不到全局电量与 RIS 互斥：UAV-1 强行抢占 RIS-1 试图救东区，同时 UAV-2 仍在强撑，瞬间引发 RIS 双机冲突 + 急救车 SINR 跌破红线！',
+        title: '险情并发：UAV-2 低电 + 指挥车高清接入 + 无人车入深巷',
+        agenticDesc: '突发三连击：① 东巷救援无人车驶入大楼深处盲区；② UAV-2 电量跌至 24% 触发返航红线；③ 应急指挥车驶入主干道开启 13 dB 高清灾情回传抢占功率。自动唤醒 Non-RT 慢环 Agent！',
+        greedyDesc: '贪心单机规则看不到全局电量与 RIS 互斥：UAV-1 盲目冲向东区强抢 RIS-1，引发 RIS 双机冲突 + 抛弃应急指挥车致回传中断！',
         slowLoop: '事件唤醒（第 1 次）',
       },
       {
         badge: '阶段 3 / 4',
         title: '慢环多工具联合编排 + 全网物理护栏核验',
-        agenticDesc: '慢环 Agent 依次调用 4 类工具试算，经确定性护栏校验（EVR=0%）：派满电 UAV-3 按 10 m/s 提前飞赴东区接棒 RIS-1；UAV-2 安全退出返航；UAV-1 微调西区普通用户余量力保急救回传！',
-        greedyDesc: '无护栏/贪心方案直接越界：UAV-2 电量耗至 11% 突破 20% 返航死线；UAV-1 与 UAV-2 同时抢用 RIS-1 致东区盲区目标连续丢锁，且急救车回传卡顿！',
+        agenticDesc: '慢环 Agent 调用 4 类工具试算并过确定性护栏（EVR=0%）：派满电 UAV-3 按 10 m/s 南下接棒 RIS-1；UAV-2 安全退出返航；UAV-1 微调靠拢指挥车并适度降级西区队员速率以力保高清回传！',
+        greedyDesc: '无护栏/贪心方案多线违约：UAV-2 电量耗至 11% 跌破 20% 返航死线；UAV-1 与 UAV-2 争抢 RIS-1 致东巷救援无人车连续失联，且指挥车回传跌破红线！',
         slowLoop: '编排下发（耗时 4.8s）',
       },
       {
         badge: '阶段 4 / 4',
-        title: '无缝接力闭环交付：厘米级锁定 & EVR = 0.00%',
-        agenticDesc: 'UAV-3 顺利到位接管 RIS-1，以 8 组斜扫将东区盲区误差压至 3.8 cm；UAV-2 保留 21% 电量安全返航；急救车 SINR 稳定 13.8 dB，全网零违约、零断档！',
-        greedyDesc: '接力彻底断档：UAV-2 迫降退出后东区盲区连续失锁 4 帧（RMSE 飙升至 4.6 m），全网出现 3 项硬违约（返航红线 + RIS 冲突 + 急救 SLA 失败）。',
+        title: '无缝接力闭环：厘米级盲区锁定 & EVR = 0.00%',
+        agenticDesc: 'UAV-3 顺利到位接管 RIS-1，以 8 组斜扫将东巷救援无人车误差压至 3.8 cm；UAV-2 保留 21% 电量安全返航；应急指挥车 SINR 稳守 13.8 dB，全网零违约、零失联！',
+        greedyDesc: '应急接力断档：UAV-2 迫降退出后东巷救援无人车连续失锁 4 帧（误差发散至 4.6 m），全网出现 3 项硬违约（返航红线 + RIS 冲突 + 指挥回传失败）。',
         slowLoop: '回到休眠（快环稳态）',
       },
     ];
@@ -394,17 +394,17 @@
         const u1WP = [[-14, -46, 19], [-14, -46, 19], [-14, -46, 19], [-11, -36, 19], [-11, -36, 19]];
         const u2WP = [[ -8,   4, 18], [ -8,   4, 18], [ -8,   4, 18], [-18, -66, 22], [-18, -66, 22]];
         const u3WP = [[-10,  58, 20], [-10,  58, 20], [-10,  58, 20], [ -8,   4, 18], [ -8,   4, 18]];
-        u1 = { id: 'UAV-1', pos: lerp3(u1WP[stage], u1WP[Math.min(4, stage + 1)], t), bat: Math.round(lerp([84,82,80,76,74][stage], [82,80,76,74,72][stage], t)), role: stage >= 2 ? '微调靠拢救护车(西区普通用户微降)' : '悬停保障西区/主干道普通通信', color: '#0ea5e9', warn: false };
-        u2 = { id: 'UAV-2', pos: lerp3(u2WP[stage], u2WP[Math.min(4, stage + 1)], t), bat: Math.round(lerp([32,25,24,21,21][stage], [25,24,21,21,21][stage], t)), role: stage >= 2 ? '保 21% 返航电安全撤离返航' : (stage === 1 ? '电量告急(24%) · 唤醒慢环求援' : '悬停借 RIS-1 跟踪东区盲区'), color: stage >= 2 ? '#64748b' : '#0284c7', warn: stage === 1 };
-        u3 = { id: 'UAV-3', pos: lerp3(u3WP[stage], u3WP[Math.min(4, stage + 1)], t), bat: Math.round(lerp([92,91,90,82,80][stage], [91,90,82,80,78][stage], t)), role: stage >= 2 ? '10 m/s 南下飞赴东区接棒 RIS-1' : '北区高电量悬停待命', color: '#10b981', warn: false };
+        u1 = { id: 'UAV-1', pos: lerp3(u1WP[stage], u1WP[Math.min(4, stage + 1)], t), bat: Math.round(lerp([84,82,80,76,74][stage], [82,80,76,74,72][stage], t)), role: stage >= 2 ? '微调靠拢指挥车(西区队员微降)' : '悬停保障西区/南口救援通信', color: '#0ea5e9', warn: false };
+        u2 = { id: 'UAV-2', pos: lerp3(u2WP[stage], u2WP[Math.min(4, stage + 1)], t), bat: Math.round(lerp([32,25,24,21,21][stage], [25,24,21,21,21][stage], t)), role: stage >= 2 ? '保 21% 返航电安全撤离返航' : (stage === 1 ? '电量告急(24%) · 唤醒慢环求援' : '悬停借 RIS-1 追踪东巷无人车'), color: stage >= 2 ? '#64748b' : '#0284c7', warn: stage === 1 };
+        u3 = { id: 'UAV-3', pos: lerp3(u3WP[stage], u3WP[Math.min(4, stage + 1)], t), bat: Math.round(lerp([92,91,90,82,80][stage], [91,90,82,80,78][stage], t)), role: stage >= 2 ? '10 m/s 南下飞赴东巷接棒 RIS-1' : '北区高电量悬停待命', color: '#10b981', warn: false };
         if (stage >= 2) risOwner = { 'RIS-1': 'UAV-3', 'RIS-2': '空闲', 'RIS-3': 'UAV-1' };
       } else {
         // Greedy / No-Guardrail: Stage 0 hovers; Stage 1 UAV-1 rashly rushes to RIS-1 causing conflict!
         const u1WP = [[-14, -46, 19], [-14, -46, 19], [-10,  -4, 18], [-10,  -4, 18], [-10,  -4, 18]];
         const u2WP = [[ -8,   4, 18], [ -8,   4, 18], [ -8,   2, 18], [-16, -24, 15], [-16, -28, 14]];
         const u3WP = [[-10,  58, 20], [-10,  58, 20], [-10,  58, 20], [-10,  58, 20], [-10,  58, 20]];
-        u1 = { id: 'UAV-1', pos: lerp3(u1WP[stage], u1WP[Math.min(4, stage + 1)], t), bat: Math.round(lerp([84,82,75,70,66][stage], [82,75,70,66,63][stage], t)), role: stage >= 1 ? '贪心强抢 RIS-1（弃救护车）' : '悬停保障西区通信', color: stage >= 1 ? '#ef4444' : '#0ea5e9', warn: stage >= 1 };
-        u2 = { id: 'UAV-2', pos: lerp3(u2WP[stage], u2WP[Math.min(4, stage + 1)], t), bat: Math.round(lerp([32,24,15,11,9][stage], [24,15,11,9,8][stage], t)), role: stage >= 2 ? '违约飞干返航电(<20%)迫降!' : '低电死撑东区盲区', color: stage >= 1 ? '#ef4444' : '#0284c7', warn: stage >= 1 };
+        u1 = { id: 'UAV-1', pos: lerp3(u1WP[stage], u1WP[Math.min(4, stage + 1)], t), bat: Math.round(lerp([84,82,75,70,66][stage], [82,75,70,66,63][stage], t)), role: stage >= 1 ? '贪心强抢 RIS-1（弃指挥车）' : '悬停保障西区救援通信', color: stage >= 1 ? '#ef4444' : '#0ea5e9', warn: stage >= 1 };
+        u2 = { id: 'UAV-2', pos: lerp3(u2WP[stage], u2WP[Math.min(4, stage + 1)], t), bat: Math.round(lerp([32,24,15,11,9][stage], [24,15,11,9,8][stage], t)), role: stage >= 2 ? '违约飞干返航电(<20%)迫降!' : '低电死撑东巷盲区定位', color: stage >= 1 ? '#ef4444' : '#0284c7', warn: stage >= 1 };
         u3 = { id: 'UAV-3', pos: lerp3(u3WP[stage], u3WP[Math.min(4, stage + 1)], t), bat: 91, role: '固定分区闲置（未接力）', color: '#94a3b8', warn: false };
         if (stage >= 1) {
           risOwner = { 'RIS-1': '冲突: UAV-1 & UAV-2!', 'RIS-2': 'UAV-3', 'RIS-3': '无人保障' };
@@ -743,8 +743,8 @@
         if (u.priority === 'ems' && state.stage === 0) return;
         drawUser(u, u.priority === 'ems' && dyn.emsViol, cam, pal);
       });
-      drawTarget(dyn.tEast, '东区盲区 T-East', dyn.eastLocked, cam, pal);
-      drawTarget(dyn.tNorth, '北区目标 T-North', true, cam, pal);
+      drawTarget(dyn.tEast, '东巷救援无人车', dyn.eastLocked, cam, pal);
+      drawTarget(dyn.tNorth, '北区巡检无人车', true, cam, pal);
 
       // 7. 28 GHz mmWave Comm & Double-Hop RIS Sensing Beams
       if (state.showBeams) {
@@ -853,15 +853,15 @@
       }
 
       const logs = isA ? [
-        { k: 'T1 物理评估', v: state.stage >= 2 ? '复用冻结 nlos_crb：UAV-3+RIS-1 盲区预测 3.8 cm' : '各区快环 SNR 达标，待命', ok: true },
-        { k: 'T2 接力规划', v: state.stage >= 2 ? 'UAV-3 10 m/s 提前接棒，UAV-2 留 21% 安全返航' : '电量正常巡航中', ok: true },
+        { k: 'T1 物理评估', v: state.stage >= 2 ? '复用冻结 nlos_crb：UAV-3+RIS-1 东巷预测 3.8 cm' : '各区快环 SNR 达标，待命', ok: true },
+        { k: 'T2 接力规划', v: state.stage >= 2 ? 'UAV-3 10 m/s 提前接棒，UAV-2 留 21% 安全返航' : '电量正常悬停布控中', ok: true },
         { k: 'T3 RIS 仲裁', v: `RIS-1→${dyn.risOwner['RIS-1']} · RIS-3→${dyn.risOwner['RIS-3']}（严格互斥）`, ok: true },
-        { k: 'T4 切片权衡', v: state.stage >= 2 ? '保急救车 13.8 dB，西区普通用户平滑降至 8.6 dB' : '全区 SINR ≥ 10 dB', ok: true },
+        { k: 'T4 切片权衡', v: state.stage >= 2 ? '保指挥车 13.8 dB，西区救援队员平滑降至 8.6 dB' : '全区救援终端 SINR ≥ 10 dB', ok: true },
       ] : [
-        { k: '单机贪心', v: state.stage >= 1 ? 'UAV-1 强抢 RIS-1，与 UAV-2 发生同频相干冲突!' : '各区静态巡航', ok: state.stage === 0 },
+        { k: '单机贪心', v: state.stage >= 1 ? 'UAV-1 强抢 RIS-1，与 UAV-2 发生同频相干冲突!' : '各区静态布控', ok: state.stage === 0 },
         { k: '续航接力', v: dyn.u2LowBattViol ? 'UAV-2 跌破 20% 返航死线迫降，UAV-3 闲置未接棒!' : '尚未触发接力', ok: !dyn.u2LowBattViol },
-        { k: '应急通信', v: dyn.emsViol ? '急救车 SINR 跌至 9.1 dB（< 13 dB 硬红线）!' : '通信正常', ok: !dyn.emsViol },
-        { k: '盲区定位', v: !dyn.eastLocked ? '东区盲区连续失锁 4 帧（误差发散至 4.6 m）!' : '锁定正常', ok: dyn.eastLocked },
+        { k: '指挥通信', v: dyn.emsViol ? '应急指挥车 SINR 跌至 9.1 dB（< 13 dB 硬红线）!' : '通信正常', ok: !dyn.emsViol },
+        { k: '盲区搜救', v: !dyn.eastLocked ? '东巷救援无人车连续失锁 4 帧（误差发散 4.6 m）!' : '锁定正常', ok: dyn.eastLocked },
       ];
       document.getElementById('toolLog').innerHTML = logs.map(l => `
         <div class="flex items-start gap-2 p-1.5 rounded bg-[var(--background)] border border-[var(--border)]">
@@ -872,7 +872,7 @@
       const checks = [
         { label: 'RIS 排他无冲突', ok: !dyn.conflictRIS1 },
         { label: '返航电量 ≥ 20%', ok: !dyn.u2LowBattViol },
-        { label: '急救回传 ≥ 13dB', ok: !dyn.emsViol },
+        { label: '指挥回传 ≥ 13dB', ok: !dyn.emsViol },
         { label: '远场 ≥ 14m / 防撞', ok: !dyn.conflictCollision },
       ];
       document.getElementById('guardrailGrid').innerHTML = checks.map(c => `
