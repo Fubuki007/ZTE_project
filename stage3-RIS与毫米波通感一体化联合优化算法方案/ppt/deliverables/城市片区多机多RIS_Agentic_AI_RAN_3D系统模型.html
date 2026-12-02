@@ -236,7 +236,7 @@
     ];
 
     const USERS = [
-      { id: 'U-EMS', label: '急救高清回传', pos: [-11, -38, 1.0], priority: 'ems' },
+      { id: 'U-EMS', label: '救护车高清视频', pos: [-11, -38, 1.0], priority: 'ems' },
       { id: 'U1',    label: '主干道用户1',  pos: [-16,  48, 1.0], priority: 'std' },
       { id: 'U2',    label: '西区普通用户2',pos: [-54, -35, 1.0], priority: 'std' },
       { id: 'U3',    label: '主干道用户3',  pos: [ -5, -72, 1.0], priority: 'std' },
@@ -387,19 +387,24 @@
       let conflictRIS1 = false, conflictCollision = false, u2LowBattViol = false, emsViol = false, eastLocked = true;
 
       if (isA) {
-        const u1WP = [[-13, -44, 19], [-12, -38, 19], [-11, -35, 19], [-11, -35, 19], [-11, -35, 19]];
-        const u2WP = [[ -8,   4, 18], [ -8,   6, 18], [-12, -16, 21], [-18, -56, 22], [-18, -70, 22]];
-        const u3WP = [[-10,  58, 20], [-10,  52, 20], [ -9,  22, 19], [ -8,   6, 18], [ -8,   4, 18]];
-        u1 = { id: 'UAV-1', pos: lerp3(u1WP[stage], u1WP[Math.min(4, stage + 1)], t), bat: Math.round(lerp([84,81,78,75,72][stage], [81,78,75,72,70][stage], t)), role: stage >= 2 ? '主干道急救保障(西区微降)' : '西区/主干道通信覆盖', color: '#0ea5e9', warn: false };
-        u2 = { id: 'UAV-2', pos: lerp3(u2WP[stage], u2WP[Math.min(4, stage + 1)], t), bat: Math.round(lerp([31,24,22,21,21][stage], [24,22,21,21,21][stage], t)), role: stage >= 2 ? '保 21% 返航电安全退出' : '借 RIS-1 跟踪东区盲区', color: stage >= 2 ? '#64748b' : '#0284c7', warn: stage === 1 };
-        u3 = { id: 'UAV-3', pos: lerp3(u3WP[stage], u3WP[Math.min(4, stage + 1)], t), bat: Math.round(lerp([92,91,86,82,79][stage], [91,86,82,79,77][stage], t)), role: stage >= 2 ? '10 m/s 抢跑接棒 RIS-1' : '北区高电量巡航待命', color: '#10b981', warn: false };
+        // Stage 0 (阶段1): all 3 UAVs strictly hover at initial posts (NO premature motion!)
+        // Stage 1 (阶段2): conflict erupts & slow-loop wakes up (UAVs still hovering, awaiting plan)
+        // Stage 2 (阶段3): coordinated motion starts! UAV-3 flies to East, UAV-2 retreats, UAV-1 shifts slightly toward ambulance
+        // Stage 3 (阶段4): all 3 UAVs arrived and hover steadily in closed loop
+        const u1WP = [[-14, -46, 19], [-14, -46, 19], [-14, -46, 19], [-11, -36, 19], [-11, -36, 19]];
+        const u2WP = [[ -8,   4, 18], [ -8,   4, 18], [ -8,   4, 18], [-18, -66, 22], [-18, -66, 22]];
+        const u3WP = [[-10,  58, 20], [-10,  58, 20], [-10,  58, 20], [ -8,   4, 18], [ -8,   4, 18]];
+        u1 = { id: 'UAV-1', pos: lerp3(u1WP[stage], u1WP[Math.min(4, stage + 1)], t), bat: Math.round(lerp([84,82,80,76,74][stage], [82,80,76,74,72][stage], t)), role: stage >= 2 ? '微调靠拢救护车(西区普通用户微降)' : '悬停保障西区/主干道普通通信', color: '#0ea5e9', warn: false };
+        u2 = { id: 'UAV-2', pos: lerp3(u2WP[stage], u2WP[Math.min(4, stage + 1)], t), bat: Math.round(lerp([32,25,24,21,21][stage], [25,24,21,21,21][stage], t)), role: stage >= 2 ? '保 21% 返航电安全撤离返航' : (stage === 1 ? '电量告急(24%) · 唤醒慢环求援' : '悬停借 RIS-1 跟踪东区盲区'), color: stage >= 2 ? '#64748b' : '#0284c7', warn: stage === 1 };
+        u3 = { id: 'UAV-3', pos: lerp3(u3WP[stage], u3WP[Math.min(4, stage + 1)], t), bat: Math.round(lerp([92,91,90,82,80][stage], [91,90,82,80,78][stage], t)), role: stage >= 2 ? '10 m/s 南下飞赴东区接棒 RIS-1' : '北区高电量悬停待命', color: '#10b981', warn: false };
         if (stage >= 2) risOwner = { 'RIS-1': 'UAV-3', 'RIS-2': '空闲', 'RIS-3': 'UAV-1' };
       } else {
-        const u1WP = [[-13, -44, 19], [-11, -22, 18], [-10,  -4, 18], [-10,  -4, 18], [-10,  -4, 18]];
-        const u2WP = [[ -8,   4, 18], [ -8,   5, 18], [ -8,   2, 18], [-16, -24, 15], [-16, -28, 14]];
+        // Greedy / No-Guardrail: Stage 0 hovers; Stage 1 UAV-1 rashly rushes to RIS-1 causing conflict!
+        const u1WP = [[-14, -46, 19], [-14, -46, 19], [-10,  -4, 18], [-10,  -4, 18], [-10,  -4, 18]];
+        const u2WP = [[ -8,   4, 18], [ -8,   4, 18], [ -8,   2, 18], [-16, -24, 15], [-16, -28, 14]];
         const u3WP = [[-10,  58, 20], [-10,  58, 20], [-10,  58, 20], [-10,  58, 20], [-10,  58, 20]];
-        u1 = { id: 'UAV-1', pos: lerp3(u1WP[stage], u1WP[Math.min(4, stage + 1)], t), bat: Math.round(lerp([84,79,73,69,65][stage], [79,73,69,65,62][stage], t)), role: stage >= 1 ? '贪心强抢 RIS-1（弃急救车）' : '西区通信覆盖', color: stage >= 1 ? '#ef4444' : '#0ea5e9', warn: stage >= 1 };
-        u2 = { id: 'UAV-2', pos: lerp3(u2WP[stage], u2WP[Math.min(4, stage + 1)], t), bat: Math.round(lerp([31,22,14,11,9][stage], [22,14,11,9,8][stage], t)), role: stage >= 2 ? '违约飞干返航电(<20%)迫降!' : '低电死撑东区盲区', color: stage >= 1 ? '#ef4444' : '#0284c7', warn: stage >= 1 };
+        u1 = { id: 'UAV-1', pos: lerp3(u1WP[stage], u1WP[Math.min(4, stage + 1)], t), bat: Math.round(lerp([84,82,75,70,66][stage], [82,75,70,66,63][stage], t)), role: stage >= 1 ? '贪心强抢 RIS-1（弃救护车）' : '悬停保障西区通信', color: stage >= 1 ? '#ef4444' : '#0ea5e9', warn: stage >= 1 };
+        u2 = { id: 'UAV-2', pos: lerp3(u2WP[stage], u2WP[Math.min(4, stage + 1)], t), bat: Math.round(lerp([32,24,15,11,9][stage], [24,15,11,9,8][stage], t)), role: stage >= 2 ? '违约飞干返航电(<20%)迫降!' : '低电死撑东区盲区', color: stage >= 1 ? '#ef4444' : '#0284c7', warn: stage >= 1 };
         u3 = { id: 'UAV-3', pos: lerp3(u3WP[stage], u3WP[Math.min(4, stage + 1)], t), bat: 91, role: '固定分区闲置（未接力）', color: '#94a3b8', warn: false };
         if (stage >= 1) {
           risOwner = { 'RIS-1': '冲突: UAV-1 & UAV-2!', 'RIS-2': 'UAV-3', 'RIS-3': '无人保障' };
@@ -733,8 +738,11 @@
         drawRIS(ris, owner, ris.id === 'RIS-1' && dyn.conflictRIS1, cam);
       });
 
-      // 6. Ground users & blind-zone targets
-      USERS.forEach(u => drawUser(u, u.priority === 'ems' && dyn.emsViol, cam, pal));
+      // 6. Ground users & blind-zone targets (ambulance joins from Stage 2 onwards!)
+      USERS.forEach(u => {
+        if (u.priority === 'ems' && state.stage === 0) return;
+        drawUser(u, u.priority === 'ems' && dyn.emsViol, cam, pal);
+      });
       drawTarget(dyn.tEast, '东区盲区 T-East', dyn.eastLocked, cam, pal);
       drawTarget(dyn.tNorth, '北区目标 T-North', true, cam, pal);
 
@@ -751,8 +759,11 @@
         if (state.policy === 'agentic') {
           drawBeam3D(activeEastUAV.pos, ris1, '#0d9488', 2.6, false, pulse, cam);
           drawBeam3D(ris1, dyn.tEast, '#0d9488', 2.6, false, (pulse + 0.5) % 1, cam);
-          drawBeam3D(u1.pos, USERS[0].pos, '#e11d48', 2.4, false, pulse, cam);
-          drawBeam3D(u1.pos, USERS[2].pos, 'rgba(37,99,235,0.70)', 1.5, false, null, cam);
+          if (state.stage >= 1) {
+            drawBeam3D(u1.pos, USERS[0].pos, '#e11d48', state.stage >= 2 ? 2.8 : 1.8, false, pulse, cam);
+          }
+          // West regular user beam dims slightly in Stage 3-4 when gently stepping down to 8.6 dB
+          drawBeam3D(u1.pos, USERS[2].pos, state.stage >= 2 ? 'rgba(59,130,246,0.38)' : 'rgba(37,99,235,0.75)', state.stage >= 2 ? 1.1 : 1.7, state.stage >= 2, null, cam);
           drawBeam3D(u1.pos, USERS[3].pos, 'rgba(37,99,235,0.70)', 1.5, false, null, cam);
           if (state.stage < 2) drawBeam3D(u3.pos, USERS[1].pos, 'rgba(37,99,235,0.70)', 1.5, false, null, cam);
         } else {
@@ -763,7 +774,9 @@
             drawBeam3D(u2.pos, ris1, '#0d9488', 2.4, false, pulse, cam);
             drawBeam3D(ris1, dyn.tEast, '#0d9488', 2.4, false, (pulse + 0.5) % 1, cam);
           }
-          drawBeam3D(u1.pos, USERS[0].pos, dyn.emsViol ? 'rgba(220,38,38,0.65)' : '#e11d48', 1.8, dyn.emsViol, null, cam);
+          if (state.stage >= 1) {
+            drawBeam3D(u1.pos, USERS[0].pos, dyn.emsViol ? 'rgba(220,38,38,0.65)' : '#e11d48', 1.8, dyn.emsViol, null, cam);
+          }
         }
       }
 
