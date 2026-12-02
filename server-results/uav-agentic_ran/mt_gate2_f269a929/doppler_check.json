@@ -1,0 +1,49 @@
+{
+  "fc_ghz": 28,
+  "Ts_us": 8.9333,
+  "coarse_beam_dur_us": 62.53,
+  "fine_per_cfg_dur_us": 285.87,
+  "fine_total_dur_ms": 2.287,
+  "speed_sweep": [
+    {
+      "v_radial_mps": 1,
+      "f_doppler_hz": 186.7,
+      "coarse_beam_loss_db": 0.0019,
+      "fine_per_cfg_loss_db": 0.0407,
+      "fine_full_cpi_phase_rad": 2.682,
+      "range_walk_256sym_cm": 0.229
+    },
+    {
+      "v_radial_mps": 2,
+      "f_doppler_hz": 373.3,
+      "coarse_beam_loss_db": 0.0076,
+      "fine_per_cfg_loss_db": 0.1632,
+      "fine_full_cpi_phase_rad": 5.365,
+      "range_walk_256sym_cm": 0.457
+    },
+    {
+      "v_radial_mps": 4,
+      "f_doppler_hz": 746.7,
+      "coarse_beam_loss_db": 0.0305,
+      "fine_per_cfg_loss_db": 0.6604,
+      "fine_full_cpi_phase_rad": 10.729,
+      "range_walk_256sym_cm": 0.915
+    },
+    {
+      "v_radial_mps": 6,
+      "f_doppler_hz": 1120,
+      "coarse_beam_loss_db": 0.0688,
+      "fine_per_cfg_loss_db": 1.516,
+      "fine_full_cpi_phase_rad": 16.094,
+      "range_walk_256sym_cm": 1.372
+    },
+    {
+      "v_radial_mps": 8,
+      "f_doppler_hz": 1493.3,
+      "coarse_beam_loss_db": 0.1224,
+      "fine_per_cfg_loss_db": 2.778,
+      "fine_full_cpi_phase_rad": 21.458,
+      "range_walk_256sym_cm": 1.83
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "profile": "gate2",
+  "timestamp_start": "2026-12-02 13:19:38",
+  "trials_per_scenario": 8,
+  "scenarios": [
+    "S1_maneuver",
+    "S2_rcs_drop",
+    "S3_corner_occlude",
+    "S4_compound"
+  ],
+  "policies": [
+    "B0_OpenLoop_Static",
+    "B1_NoGuardrail_RawLLM",
+    "B2_SingleFrame_Rule",
+    "B3_StrongMultiFrame_Rule",
+    "B4_Agentic_Tracking_LLM"
+  ],
+  "total_tasks": 160,
+  "workers": 6,
+  "allow_comm_relax": false,
+  "gamma_main_db": 10.0,
+  "max_symbols": 4800,
+  "max_reloc_energy_kj": 1.0,
+  "framing": "Offline Policy Comparison with real physical UAV flight advance (<=4.0 m / 0.4 s CPI)."
+}

@@ -81,17 +81,21 @@ def _worker_main(
             if ck_path.exists():
                 progress_q.put(("skip", worker_id, trial, sc, pol))
                 continue
-            ep = run_mt_episode(
-                bridge=bridge,
-                policy_name=pol,
-                trial=trial,
-                scenario_type=sc,
-                allow_comm_relax=bool(cfg_dict["allow_comm_relax"]),
-                gamma_main_db=float(cfg_dict["gamma_main_db"]),
-                max_symbols=int(cfg_dict["max_symbols"]),
-                max_reloc_energy_kj=float(cfg_dict["max_reloc_energy_kj"]),
-                llm_client=llm_client,
-            )
+            try:
+                ep = run_mt_episode(
+                    bridge=bridge,
+                    policy_name=pol,
+                    trial=trial,
+                    scenario_type=sc,
+                    allow_comm_relax=bool(cfg_dict["allow_comm_relax"]),
+                    gamma_main_db=float(cfg_dict["gamma_main_db"]),
+                    max_symbols=int(cfg_dict["max_symbols"]),
+                    max_reloc_energy_kj=float(cfg_dict["max_reloc_energy_kj"]),
+                    llm_client=llm_client,
+                )
+            except Exception as exc:
+                progress_q.put(("error", worker_id, trial, sc, pol, repr(exc)))
+                raise
             ep["max_symbols"] = int(cfg_dict["max_symbols"])
             ep["max_reloc_energy_kj"] = float(cfg_dict["max_reloc_energy_kj"])
             tmp = ck_path.with_suffix(".tmp")
@@ -176,6 +180,8 @@ def main() -> None:
     total = len(all_tasks)
     while done < total:
         msg = q.get()
+        if msg and msg[0] == "error":
+            raise RuntimeError(f"Worker failed cleanly: {msg}")
         done += 1
         elapsed = time.perf_counter() - t0
         prog = {
