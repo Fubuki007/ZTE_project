@@ -89,6 +89,9 @@ if ~isfield(opts, 'use_ris'), opts.use_ris = true; end
 if ~isfield(opts, 'enable_nc_merge'), opts.enable_nc_merge = false; end
 if ~isfield(opts, 'prior_los_est'), opts.prior_los_est = struct('valid', false); end
 if ~isfield(opts, 'prior_stage_b_spec'), opts.prior_stage_b_spec = []; end
+if ~isfield(opts, 'prior_stage_b_meta'), opts.prior_stage_b_meta = []; end
+if ~isfield(opts, 'center_offset_deg'), opts.center_offset_deg = [0.0, 0.0]; end
+if ~isfield(opts, 'strict_merge_check'), opts.strict_merge_check = false; end
 
 t_rx0 = tic;
 cfg = acfg.base_cfg;
@@ -114,6 +117,13 @@ end
 ris_vis_bs_design = ~nc_geometry('blocked', q, pR, cfg.buildings);
 rr_vis_t2_true = ris_vis_bs_design && (~nc_geometry('blocked', pR, scene.targets(2, :).', cfg.buildings));
 
+if numel(rcs_true) == 1
+    rcs_true_vec = repmat(double(rcs_true), cfg.Q, 1);
+else
+    rcs_true_vec = double(rcs_true(:));
+    assert(numel(rcs_true_vec) == cfg.Q, 'rcs_true must be scalar or length-Q vector');
+end
+
 true_dd_R = zeros(cfg.Q, 1);
 true_dd_uloc = zeros(3, cfg.Q);
 true_dd_amp = zeros(cfg.Q, 1);
@@ -122,7 +132,7 @@ for t = 1:cfg.Q
     true_dd_R(t) = norm(dvec);
     true_dd_uloc(:, t) = rot * (dvec / max(true_dd_R(t), eps));
     if los_vis_true(t)
-        true_dd_amp(t) = sqrt(cfg.power_w * rcs_true * scene.rel_rcs(t)) * cfg.lambda / ((4*pi)^1.5 * true_dd_R(t)^2) ...
+        true_dd_amp(t) = sqrt(cfg.power_w * rcs_true_vec(t) * scene.rel_rcs(t)) * cfg.lambda / ((4*pi)^1.5 * true_dd_R(t)^2) ...
                          * exp(1j * scene.scatter_phase(t));
     end
 end
@@ -249,6 +259,8 @@ stage_b_p2s_ratio_db = nan;
 rx_thresh_margin_t2_db = nan;
 stage_b_worst_comm_sinr_fc_db = nan;
 stage_b_snr_map = [];
+stage_b_merge_meta = struct();
+stage_b_2d_fingerprint = struct();
 audit_beam_misaligned = false;
 audit_peak_to_clutter_db = nan;
 
@@ -269,8 +281,10 @@ if run_stage_b
     half_idx = (Sc_side - 1) / 2;
     grid_1d = (-half_idx : 1 : half_idx) * cb.step_deg;
     [g_th, g_ph] = ndgrid(grid_1d, grid_1d);
-    beam_th = sph_p2.th_r + g_th(:);
-    beam_ph = sph_p2.ph_r + g_ph(:);
+    c_off = double(opts.center_offset_deg(:).');
+    if numel(c_off) < 2, c_off = [0.0, 0.0]; end
+    beam_th = sph_p2.th_r + c_off(1) + g_th(:);
+    beam_ph = sph_p2.ph_r + c_off(2) + g_ph(:);
     theta_cb = zeros(cfg.N_ris, S_c);
     for s = 1:S_c
         p_b = nc_geometry('from_ris_sph', sph_p2.r_r, max(1, min(179, beam_th(s))), beam_ph(s), pR);
@@ -298,7 +312,7 @@ if run_stage_b
     if rr_vis_t2_true
         wb_t2_k = nc_geometry('wideband_ris', q, scene.targets(2, :).', theta_cb, f_knots, cfg);
         C2_all = InterpMat * (wb_t2_k.c.^2).';
-        alpha_rr_true = sqrt(cfg.power_w * rcs_true * scene.rel_rcs(2)) * cfg.lambda / ((4*pi)^1.5) ...
+        alpha_rr_true = sqrt(cfg.power_w * rcs_true_vec(2) * scene.rel_rcs(2)) * cfg.lambda / ((4*pi)^1.5) ...
                         * exp(1j * scene.scatter_phase(2));
         dist_rr_true = 2 * (wb_t2_k.dbr + wb_t2_k.rr);
         del_rr_true = exp(-1j * 2 * pi * cfg.delta_f / cfg.c * dist_rr_true * n_vec);
@@ -398,8 +412,33 @@ if run_stage_b
         beam_peak_snr(s) = pk / max(nfloor, realmin);
     end
 
-    % Optional 2-frame non-coherent power averaging (ONLY if explicitly enabled & compatible shape!)
-    use_nc_merge = opts.enable_nc_merge && ~isempty(opts.prior_stage_b_spec) ...
+    % Build exact same-frame / same-station / same-codebook / same-range-grid metadata
+    stage_b_merge_meta = struct( ...
+        'q', q(:).', ...
+        'prior_t2', scene.prior(2, :), ...
+        'codebook', opts.codebook, ...
+        'center_offset_deg', c_off, ...
+        'idx_mask_first', idx_mask(1), ...
+        'idx_mask_last', idx_mask(end), ...
+        'idx_mask_len', numel(idx_mask));
+
+    % Optional 2-frame non-coherent power averaging (ONLY if same frame/station/codebook/range-grid!)
+    meta_ok = true;
+    if opts.enable_nc_merge && isstruct(opts.prior_stage_b_meta) && isfield(opts.prior_stage_b_meta, 'q')
+        pm = opts.prior_stage_b_meta;
+        meta_ok = (norm(pm.q(:).' - stage_b_merge_meta.q) < 1e-6) ...
+               && (norm(pm.prior_t2(:).' - stage_b_merge_meta.prior_t2) < 1e-6) ...
+               && strcmp(pm.codebook, stage_b_merge_meta.codebook) ...
+               && (norm(pm.center_offset_deg(:).' - stage_b_merge_meta.center_offset_deg) < 1e-6) ...
+               && (pm.idx_mask_first == stage_b_merge_meta.idx_mask_first) ...
+               && (pm.idx_mask_last == stage_b_merge_meta.idx_mask_last) ...
+               && (pm.idx_mask_len == stage_b_merge_meta.idx_mask_len);
+        if opts.strict_merge_check && ~meta_ok
+            error('ar_rx_observable:merge_meta_mismatch', ...
+                '2-frame NC merge rejected: station/prior/codebook/range-grid mismatch.');
+        end
+    end
+    use_nc_merge = opts.enable_nc_merge && meta_ok && ~isempty(opts.prior_stage_b_spec) ...
                    && isequal(size(opts.prior_stage_b_spec), size(spec_mask_all));
     if use_nc_merge
         merged_spec = 0.5 * (opts.prior_stage_b_spec + spec_mask_all);
@@ -427,7 +466,7 @@ if run_stage_b
         audit_peak_to_clutter_db = inf;
     end
 
-    % Observable FOV-edge & peak-to-second-peak (non-8-neighbor) telemetry
+    % Observable FOV-edge, peak-to-second-peak & compact 2D spectrum fingerprint (ZERO truth!)
     P_map = reshape(beam_peak_snr, Sc_side, Sc_side);
     [r_b, c_b] = ind2sub([Sc_side, Sc_side], s_best);
     stage_b_peak_at_fov_edge = (r_b == 1) || (r_b == Sc_side) || (c_b == 1) || (c_b == Sc_side);
@@ -439,6 +478,37 @@ if run_stage_b
     else
         stage_b_p2s_ratio_db = inf;
     end
+    P_db_map = round(10 * log10(max(P_map, 1e-3)), 1);
+    edge_mask = (rr_g == 1) | (rr_g == Sc_side) | (cc_g == 1) | (cc_g == Sc_side);
+    inner_mask = ~edge_mask;
+    edge_max_db = max(P_db_map(edge_mask));
+    if any(inner_mask(:))
+        center_max_db = max(P_db_map(inner_mask));
+    else
+        center_max_db = edge_max_db;
+    end
+    P_excess = max(P_map - median(P_map(:)), 0);
+    if sum(P_excess(:)) > eps
+        dr_cog = sum(sum(P_excess .* (rr_g - (half_idx + 1)))) / (sum(P_excess(:)) * max(half_idx, 1));
+        dc_cog = sum(sum(P_excess .* (cc_g - (half_idx + 1)))) / (sum(P_excess(:)) * max(half_idx, 1));
+    else
+        dr_cog = 0.0; dc_cog = 0.0;
+    end
+    stage_b_2d_fingerprint = struct( ...
+        'codebook', opts.codebook, ...
+        'grid_db', P_db_map, ...
+        'peak_rc', [r_b, c_b], ...
+        'peak_at_fov_edge', logical(stage_b_peak_at_fov_edge), ...
+        'peak_snr_db', round(rx_coarse_snr_db(2), 2), ...
+        'thresh_db', round(10 * log10(det_thresh_b), 2), ...
+        'margin_db', round(rx_thresh_margin_t2_db, 2), ...
+        'p2s_ratio_db', round(stage_b_p2s_ratio_db, 2), ...
+        'center_max_db', round(center_max_db, 1), ...
+        'edge_max_db', round(edge_max_db, 1), ...
+        'edge_minus_center_db', round(edge_max_db - center_max_db, 2), ...
+        'cog_dr_dc', [round(dr_cog, 3), round(dc_cog, 3)], ...
+        'peak_offset_deg', [round(beam_th(s_best) - sph_p2.th_r, 2), round(beam_ph(s_best) - sph_p2.ph_r, 2)], ...
+        'used_nc_merge', logical(use_nc_merge));
 
     if best_snr > det_thresh_b
         b0 = (beam_peak_bin(s_best) - 1) + beam_peak_delta(s_best);
@@ -477,6 +547,8 @@ out.stage_b_peak_at_fov_edge = stage_b_peak_at_fov_edge;
 out.stage_b_p2s_ratio_db = stage_b_p2s_ratio_db;
 out.stage_b_worst_comm_sinr_fc_db = stage_b_worst_comm_sinr_fc_db;
 out.stage_b_snr_map = stage_b_snr_map;
+out.stage_b_merge_meta = stage_b_merge_meta;
+out.stage_b_2d_fingerprint = stage_b_2d_fingerprint;
 out.los_est_params = los_est_params;
 out.emitted_coarse_symbols = emitted_coarse_symbols;
 out.rx_seconds = toc(t_rx0);
@@ -565,6 +637,13 @@ end
 % Environment ground-truth geometry (ONLY for synthesizing authentic received echoes!)
 los_vis_true = coarse_out.audit_only.los_vis_true;
 rr_vis_t2_true = coarse_out.audit_only.rr_vis_t2_true;
+if numel(rcs_true) == 1
+    rcs_true_vec = repmat(double(rcs_true), cfg.Q, 1);
+else
+    rcs_true_vec = double(rcs_true(:));
+    assert(numel(rcs_true_vec) == cfg.Q, 'rcs_true must be scalar or length-Q vector');
+end
+
 true_dd_R = zeros(cfg.Q, 1);
 true_dd_uloc = zeros(3, cfg.Q);
 true_dd_amp = zeros(cfg.Q, 1);
@@ -573,7 +652,7 @@ for t = 1:cfg.Q
     true_dd_R(t) = norm(dvec);
     true_dd_uloc(:, t) = rot * (dvec / max(true_dd_R(t), eps));
     if los_vis_true(t)
-        true_dd_amp(t) = sqrt(cfg.power_w * rcs_true * scene.rel_rcs(t)) * cfg.lambda / ((4*pi)^1.5 * true_dd_R(t)^2) ...
+        true_dd_amp(t) = sqrt(cfg.power_w * rcs_true_vec(t) * scene.rel_rcs(t)) * cfg.lambda / ((4*pi)^1.5 * true_dd_R(t)^2) ...
                          * exp(1j * scene.scatter_phase(t));
     end
 end
@@ -666,7 +745,7 @@ if opts.use_ris && strcmp(capture_source{2}, 'stage_b_rr')
     if rr_vis_t2_true
         wb_true_k = nc_geometry('wideband_ris', q, scene.targets(2, :).', theta_mat, f_knots, cfg);
         C2_all = InterpMat * (wb_true_k.c.^2).';
-        alpha_rr_true = sqrt(cfg.power_w * rcs_true * scene.rel_rcs(2)) * cfg.lambda / ((4*pi)^1.5) ...
+        alpha_rr_true = sqrt(cfg.power_w * rcs_true_vec(2) * scene.rel_rcs(2)) * cfg.lambda / ((4*pi)^1.5) ...
                         * exp(1j * scene.scatter_phase(2));
         dist_rr_true = 2 * (wb_true_k.dbr + wb_true_k.rr);
         del_rr_true = exp(-1j * 2 * pi * cfg.delta_f / cfg.c * dist_rr_true * n_vec);

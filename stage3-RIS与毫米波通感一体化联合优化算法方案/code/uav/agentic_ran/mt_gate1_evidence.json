@@ -1,0 +1,113 @@
+{
+  "timestamp": "2026-12-02 12:23:00",
+  "test1_guardrail": {
+    "passed": true,
+    "n_cases": 11
+  },
+  "test2_frame_isolation": {
+    "passed": true,
+    "f1_locked_t2": true,
+    "f1_err_t2_m": 0.0259,
+    "f2_locked_t2": false,
+    "f2_locked_t1": true,
+    "f2_est_mode_t2": "pred_only",
+    "f2_err_t2_m": 0.1124,
+    "all_frame_rmse_m": 0.0465
+  },
+  "test3_physical_flight": {
+    "passed": true,
+    "q0": [
+      -8,
+      -16,
+      17.88
+    ],
+    "q_goal": [
+      -4,
+      -12,
+      15.88
+    ],
+    "planned_dist_m": 6.0,
+    "same_frame_move_m": 0.0,
+    "frame2_step_m": 4,
+    "after_frame3_dist_m": 6.0,
+    "after_frame3_energy_kj": 0.096
+  },
+  "test4_symbol_and_nc2": {
+    "passed": true,
+    "tight_budget_used_symbols": 256,
+    "tight_budget_est_mode_t2": "coarse_only",
+    "same_frame_nc2_merged": true,
+    "same_frame_nc2_thresh_db": 11.01
+  },
+  "test5_paired_8cpi": {
+    "passed": true,
+    "policies": {
+      "B0_OpenLoop_Static": {
+        "t2_locked_frames": 2,
+        "t2_max_consec_miss": 3,
+        "t2_has_consec_miss2": true,
+        "t2_all_frame_rmse_m": 2.8323,
+        "t2_max_prior_err_m": 5.3646,
+        "used_symbols": 4096,
+        "used_reloc_energy_kj": 0.0,
+        "reloc_commands": 0,
+        "llm_wakeups": 0,
+        "llm_calls": 0,
+        "llm_latency_total_s": 0.0,
+        "evr": 0.0,
+        "ipr": 0.0,
+        "wall_seconds": 16.682
+      },
+      "B2_SingleFrame_Rule": {
+        "t2_locked_frames": 5,
+        "t2_max_consec_miss": 1,
+        "t2_has_consec_miss2": false,
+        "t2_all_frame_rmse_m": 1.7782,
+        "t2_max_prior_err_m": 3.7549,
+        "used_symbols": 4715,
+        "used_reloc_energy_kj": 0.0,
+        "reloc_commands": 0,
+        "llm_wakeups": 0,
+        "llm_calls": 0,
+        "llm_latency_total_s": 0.0,
+        "evr": 0.0,
+        "ipr": 0.0,
+        "wall_seconds": 15.272
+      },
+      "B3_StrongMultiFrame_Rule": {
+        "t2_locked_frames": 6,
+        "t2_max_consec_miss": 1,
+        "t2_has_consec_miss2": false,
+        "t2_all_frame_rmse_m": 1.693,
+        "t2_max_prior_err_m": 3.7549,
+        "used_symbols": 4096,
+        "used_reloc_energy_kj": 0.128,
+        "reloc_commands": 1,
+        "llm_wakeups": 0,
+        "llm_calls": 0,
+        "llm_latency_total_s": 0.0,
+        "evr": 0.0,
+        "ipr": 0.0,
+        "wall_seconds": 13.325
+      },
+      "B4_Agentic_Tracking_LLM": {
+        "t2_locked_frames": 6,
+        "t2_max_consec_miss": 1,
+        "t2_has_consec_miss2": false,
+        "t2_all_frame_rmse_m": 1.693,
+        "t2_max_prior_err_m": 3.7549,
+        "used_symbols": 4096,
+        "used_reloc_energy_kj": 0.128,
+        "reloc_commands": 1,
+        "llm_wakeups": 3,
+        "llm_calls": 5,
+        "llm_latency_total_s": 38.91,
+        "evr": 0.0,
+        "ipr": 0.0,
+        "wall_seconds": 51.953
+      }
+    }
+  },
+  "all_passed": true,
+  "wall_seconds": 155.89
+}

@@ -58,6 +58,28 @@ acfg.thresh_stage_b_3x3_linear = acfg.codebooks.grid3x3.analytical_thresh_linear
 % Two-frame non-coherent average Erlang-2 exact analytical reference: (1+2t)exp(-2t) = 1e-6/25 -> t = 10.175 (10.08 dB)
 acfg.thresh_stage_b_5x5_nc2_linear = 10.1753;
 
+% Archived Gate 4 2,000-trial pure-noise calibrated thresholds (noise_calibration.json, P_fa = 0)
+acfg.archived_cal_5x5_linear = 21.947041268568526;     % 13.4138 dB
+acfg.archived_cal_7x7_linear = 22.619985741810954;     % 13.5449 dB
+acfg.archived_cal_5x5_nc2_linear = 12.60665425435818;  % 11.0060 dB
+
+% Multi-frame dynamic tracking v2.1 defaults (offline policy comparison, physical flight advance)
+acfg.mt = struct();
+acfg.mt.seed_base = 20261215;
+acfg.mt.num_frames = 8;                % T = 8 CPIs (t = 0.0..2.8 s, 8 slots = 3.2 s)
+acfg.mt.dt_s = 0.4;                    % 0.4 s inter-CPI interval
+acfg.mt.max_symbols_pool = 4800;       % Shared exact-deduction symbol pool across all 8 CPIs
+acfg.mt.max_reloc_energy_kj = 1.0;     % Shared UAV flight energy (= 62.5 m at 160 W / 10 m/s)
+acfg.mt.uav_step_max_m = acfg.uav_speed_mps * acfg.mt.dt_s; % 4.0 m max physical travel per 0.4 s
+acfg.mt.gamma_main_db = 10.0;          % Main benchmark fixed 10 dB
+acfg.mt.gamma_relax_db = 8.0;          % Optional ablation only (allow_comm_relax = false by default)
+acfg.mt.allow_comm_relax_default = false;
+acfg.mt.kf_q_accel = 2.2;              % Process acceleration std (m/s^2) for CV Kalman filter
+acfg.mt.kf_r_fine_m = 0.20;            % Fine measurement std (m) when 256-sym fine runs
+acfg.mt.kf_r_coarse_m = 1.60;          % Coarse measurement std (m) when fine is skipped due to budget
+acfg.mt.kf_init_pos_std_m = 1.2;
+acfg.mt.kf_init_vel_std_mps = 1.5;
+
 % Strictly whitelisted policy-readable telemetry keys (Gate 1 zero-truth-leakage assertion)
 acfg.policy_readable_whitelist = { ...
     'comm_feasible', 'min_sinr_db', 'max_pow_frac', 'd_br_m', 'sensing_pow_frac_stage_b', ...
