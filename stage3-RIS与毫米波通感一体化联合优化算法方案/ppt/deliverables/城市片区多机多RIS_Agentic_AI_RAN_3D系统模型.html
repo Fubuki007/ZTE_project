@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>城市片区多机×多RIS协同通感编排 · Agentic AI-RAN 3D 系统模型</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    :root {
+      --background: #0b1220;
+      --card: #111c33;
+      --border: #243454;
+      --foreground: #f1f5f9;
+      --muted-foreground: #94a3b8;
+      --primary: #0ea5e9;
+      --primary-foreground: #ffffff;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --error: #ef4444;
+    }
+    html.light {
+      --background: #f1f5f9;
+      --card: #ffffff;
+      --border: #cbd5e1;
+      --foreground: #0f172a;
+      --muted-foreground: #475569;
+      --primary: #0e8f8f;
+      --primary-foreground: #ffffff;
+      --success: #059669;
+      --warning: #d97706;
+      --error: #dc2626;
+    }
+    body { font-family: 'Microsoft YaHei', system-ui, sans-serif; }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div class="max-w-[1440px] mx-auto px-4 py-3 space-y-3">
+    <!-- Top Title & Mode Switcher -->
+    <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="px-2 py-0.5 rounded-md text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]">O-RAN 双环 · 3D 系统模型</span>
+          <h1 class="text-base font-bold tracking-tight">城市片区级「多无人机 × 多 RIS」协同通感编排（Agentic AI-RAN）</h1>
+        </div>
+        <p class="text-xs text-[var(--muted-foreground)] mt-1">
+          300 m × 300 m 城市高楼十字街谷 · 3 架 UAV-BS + 3 面 32×32 无源 2-bit RIS + 多业务通信用户 + 盲区移动目标 · 左键拖拽 360° 旋转 · 滚轮缩放
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="btnPolicyAgentic" class="px-3 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer">
+          Agentic AI-RAN（物理护栏 0% 违约）
+        </button>
+        <button id="btnPolicyGreedy" class="px-3 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer">
+          对比：贪心/无护栏（暴露冲突与断档）
+        </button>
+      </div>
+    </div>
+
+    <!-- Main 3D Viewport + Right Telemetry & Dual-Loop Panel -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-3">
+      <!-- Left 8 cols: Interactive 3D Canvas -->
+      <div class="lg:col-span-8 bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden flex flex-col">
+        <!-- Toolbar -->
+        <div class="px-3 py-2 border-b border-[var(--border)] flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="text-[var(--muted-foreground)] font-medium mr-1">视角:</span>
+            <button data-cam="overview" class="cam-btn px-2 py-1 rounded border border-[var(--border)] hover:opacity-80 cursor-pointer">全景俯瞰</button>
+            <button data-cam="alley" class="cam-btn px-2 py-1 rounded border border-[var(--border)] hover:opacity-80 cursor-pointer">东区盲区特写</button>
+            <button data-cam="avenue" class="cam-btn px-2 py-1 rounded border border-[var(--border)] hover:opacity-80 cursor-pointer">应急主干道</button>
+            <button data-cam="top" class="cam-btn px-2 py-1 rounded border border-[var(--border)] hover:opacity-80 cursor-pointer">顶视拓扑</button>
+          </div>
+          <div class="flex flex-wrap items-center gap-3">
+            <label class="flex items-center gap-1 cursor-pointer select-none">
+              <input id="chkXray" type="checkbox" checked class="accent-[var(--primary)]" />
+              <span>建筑透视</span>
+            </label>
+            <label class="flex items-center gap-1 cursor-pointer select-none">
+              <input id="chkBeams" type="checkbox" checked class="accent-[var(--primary)]" />
+              <span>28GHz波束</span>
+            </label>
+            <label class="flex items-center gap-1 cursor-pointer select-none">
+              <input id="chkGuard" type="checkbox" checked class="accent-[var(--primary)]" />
+              <span>安全护栏圈</span>
+            </label>
+            <button id="btnPlay" class="px-2.5 py-1 rounded-md font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">
+              暂停演进
+            </button>
+          </div>
+        </div>
+
+        <!-- 3D Canvas Container -->
+        <div class="relative w-full" style="height: 520px;">
+          <canvas id="scene3d" class="w-full h-full block cursor-grab active:cursor-grabbing"></canvas>
+
+          <!-- Floating Stage Pill Top-Left -->
+          <div id="stageOverlay" class="absolute top-3 left-3 max-w-md bg-[var(--card)]/90 backdrop-blur border border-[var(--border)] rounded-lg px-3 py-2 text-xs pointer-events-none">
+            <div class="flex items-center gap-2">
+              <span id="stageBadge" class="px-1.5 py-0.5 rounded font-bold text-xs"></span>
+              <span id="stageTitle" class="font-bold"></span>
+            </div>
+            <p id="stageDesc" class="text-[var(--muted-foreground)] mt-1 leading-relaxed"></p>
+          </div>
+
+          <!-- Floating Legend Bottom-Left -->
+          <div class="absolute bottom-3 left-3 bg-[var(--card)]/90 backdrop-blur border border-[var(--border)] rounded-lg px-3 py-2 text-xs flex flex-wrap gap-x-3 gap-y-1 pointer-events-none">
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full inline-block" style="background:#0ea5e9"></span>UAV-BS 基站</span>
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm inline-block" style="background:#14b8a6"></span>32×32 无源 RIS</span>
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full inline-block" style="background:#f59e0b"></span>盲区感知目标</span>
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full inline-block" style="background:#ef4444"></span>急救高清回传</span>
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full inline-block" style="background:#3b82f6"></span>普通通信用户</span>
+            <span class="flex items-center gap-1.5"><span class="w-4 h-0.5 inline-block" style="background:#2dd4bf"></span>RIS双跳反射</span>
+            <span class="flex items-center gap-1.5"><span class="w-4 h-0.5 inline-block border-t border-dashed border-red-500"></span>大楼遮挡/冲突</span>
+          </div>
+        </div>
+
+        <!-- 4-Stage Interactive Story Timeline -->
+        <div class="px-3 py-2.5 border-t border-[var(--border)] grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+          <button data-stage="0" class="stage-btn text-left p-2 rounded-lg border transition cursor-pointer">
+            <div class="font-bold">阶段 1 · 稳态巡航</div>
+            <div class="text-[var(--muted-foreground)] mt-0.5">快环本地运行 · 0 唤醒</div>
+          </button>
+          <button data-stage="1" class="stage-btn text-left p-2 rounded-lg border transition cursor-pointer">
+            <div class="font-bold">阶段 2 · 多冲突爆发</div>
+            <div class="text-[var(--muted-foreground)] mt-0.5">低电+急救+盲区深入</div>
+          </button>
+          <button data-stage="2" class="stage-btn text-left p-2 rounded-lg border transition cursor-pointer">
+            <div class="font-bold">阶段 3 · 慢环编排</div>
+            <div class="text-[var(--muted-foreground)] mt-0.5">4工具试算+全网护栏</div>
+          </button>
+          <button data-stage="3" class="stage-btn text-left p-2 rounded-lg border transition cursor-pointer">
+            <div class="font-bold">阶段 4 · 接力闭环</div>
+            <div class="text-[var(--muted-foreground)] mt-0.5">厘米级锁定 · EVR=0%</div>
+          </button>
+        </div>
+      </div>
+
+      <!-- Right 4 cols: Dual-Loop Architecture, Live Fleet Telemetry & Guardrail Audit -->
+      <div class="lg:col-span-4 space-y-3 flex flex-col">
+        <!-- Mission Intent Card -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 space-y-2 text-xs">
+          <div class="flex items-center justify-between">
+            <span class="font-bold">片区高层业务意图（Non-RT RIC 入口）</span>
+            <span id="slowLoopBadge" class="px-2 py-0.5 rounded font-semibold text-xs"></span>
+          </div>
+          <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)] leading-relaxed text-[var(--foreground)]">
+            “未来 2 分钟，优先保障<strong>东区小巷盲区目标</strong>连续跟踪与<strong>主干道急救车高清回传 (≥13 dB)</strong>；<strong>UAV-2 必须保留 ≥20% 返航电</strong>；若资源冲突，可适度降级西区普通用户速率，但严禁 RIS 冲突或盲区断档。”
+          </div>
+        </div>
+
+        <!-- UAV Fleet & RIS Allocation Telemetry -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 space-y-2 text-xs">
+          <div class="flex items-center justify-between">
+            <span class="font-bold">多机状态与 RIS 排他归属（实时遥测）</span>
+            <span class="text-[var(--muted-foreground)] font-mono">28 GHz · 1.52 GHz</span>
+          </div>
+          <div id="fleetCards" class="space-y-2"></div>
+        </div>
+
+        <!-- 4-Tool Orchestration & Deterministic Guardrail Status -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 space-y-2 text-xs flex-1">
+          <div class="flex items-center justify-between">
+            <span class="font-bold">多专业工具链与全网物理护栏审计</span>
+            <span id="evrPill" class="px-2 py-0.5 rounded font-mono font-bold text-xs"></span>
+          </div>
+          <div id="toolLog" class="space-y-1.5"></div>
+          <div id="guardrailGrid" class="grid grid-cols-2 gap-1.5 pt-2 border-t border-[var(--border)]"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Plain-Chinese Micro-Glossary -->
+    <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl px-4 py-2.5 text-xs flex flex-wrap gap-x-5 gap-y-1.5 items-center">
+      <span class="font-bold text-[var(--primary)]">系统模型要点速查：</span>
+      <span><strong>O-RAN 双环解耦</strong>：慢环（10s 级）做多机/多 RIS 重编排，完美匹配 LLM 延迟；快环（ms 级）跑冻结物理底座。</span>
+      <span><strong>RIS 排他归属</strong>：同一时刻一面 32×32 无源 RIS 仅服务 1 架 UAV，护栏杜绝双机争抢。</span>
+      <span><strong>低电接力交接</strong>：UAV-3 按 10 m/s 提前飞抵东区接棒，保障 UAV-2 ≥20% 返航电且盲区零断档。</span>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. PURE HTML5 CANVAS 3D ENGINE (ZERO EXTERNAL CDN / 100% OFFLINE SAFE)
+    // =========================================================================
+    const canvas = document.getElementById('scene3d');
+    const ctx = canvas.getContext('2d');
+
+    const state = {
+      stage: 2,              // Start at Stage 3 (Agentic orchestration) for immediate wow
+      stageProgress: 0.0,
+      policy: 'agentic',     // 'agentic' | 'greedy'
+      playing: true,
+      showXray: true,
+      showBeams: true,
+      showGuard: true,
+      yaw: -0.72,
+      pitch: 0.54,
+      zoom: 1.08,
+      targetYaw: -0.72,
+      targetPitch: 0.54,
+      targetZoom: 1.08,
+      panX: 0,
+      panY: 14,
+      dragging: false,
+      lastX: 0,
+      lastY: 0,
+      time: 0,
+    };
+
+    const CAM_PRESETS = {
+      overview: { yaw: -0.72, pitch: 0.54, zoom: 1.08 },
+      alley:    { yaw: -1.18, pitch: 0.44, zoom: 1.48 },
+      avenue:   { yaw: -0.25, pitch: 0.38, zoom: 1.32 },
+      top:      { yaw: -0.02, pitch: 1.38, zoom: 1.10 },
+    };
+
+    // Urban 300m x 300m street-canyon blocks (world units in meters, centered near intersection)
+    // Main avenue: x in [-26, 4], y in [-130, 130]
+    // East blind-zone alley A: x in [4, 72], y in [-12, 12]
+    // North-East blind-zone alley B: x in [22, 42], y in [42, 115]
+    // West corridor C: x in [-95, -26], y in [-14, 14]
+    const BUILDINGS = [
+      { id: 'SE', name: '东侧南翼大楼 (30m)', x0: 8,  x1: 78,  y0: -105, y1: -14, h: 30 },
+      { id: 'NE1',name: '东侧北翼大楼 (30m)', x0: 8,  x1: 50,  y0: 14,   y1: 68,  h: 30 },
+      { id: 'NE2',name: '北区商业楼 (26m)',   x0: 56, x1: 96,  y0: 14,   y1: 98,  h: 26 },
+      { id: 'SW', name: '西侧南翼大楼 (28m)', x0: -92,x1: -28, y0: -105, y1: -16, h: 28 },
+      { id: 'NW', name: '西侧北翼大楼 (28m)', x0: -92,x1: -28, y0: 16,   y1: 98,  h: 28 },
+    ];
+
+    // 3 Wall-Mounted 32x32 Passive 2-bit RIS Panels
+    const RIS_PANELS = [
+      { id: 'RIS-1', pos: [-27.5,  0, 13], normal: [ 1, 0, 0], zone: '东区盲区 A', size: 7.5 },
+      { id: 'RIS-2', pos: [  7.5, 42, 13], normal: [-1, 0, 0], zone: '北区商业 B', size: 7.5 },
+      { id: 'RIS-3', pos: [-27.5,-44, 13], normal: [ 1, 0, 0], zone: '西区主干道 C', size: 7.5 },
+    ];
+
+    // Static Ground Communication Users
+    const USERS = [
+      { id: 'U-EMS', label: '急救高清回传', pos: [-11, -36, 0.8], priority: 'ems', sinrA: 13.8, sinrG: 9.1 },
+      { id: 'U1',    label: '主干道用户1',  pos: [-16,  52, 0.8], priority: 'std', sinrA: 10.6, sinrG: 10.4 },
+      { id: 'U2',    label: '西区普通用户2',pos: [-54,  -4, 0.8], priority: 'std', sinrA: 8.6,  sinrG: 10.5 },
+      { id: 'U3',    label: '主干道用户3',  pos: [ -6, -74, 0.8], priority: 'std', sinrA: 10.9, sinrG: 10.2 },
+    ];
+
+    // Stage definitions for both Agentic AI-RAN and Greedy/No-Guardrail comparison
+    const STAGE_INFO = [
+      {
+        badge: '阶段 1 / 4',
+        title: '初始稳态巡航：各区本地快环运行',
+        agenticDesc: 'UAV-1 保障西区/主干道通信，UAV-2 借 RIS-1 锁定东区小巷盲区目标，UAV-3 在北侧高电量待命。慢环 LLM 0 唤醒，每架机快环 <1 ms 稳定执行。',
+        greedyDesc: '初始态与本文一致：UAV-2 负责东区盲区，UAV-1 负责西区主干道，此时尚未发生低电与业务冲突。',
+        slowLoop: '休眠（0 次唤醒）',
+      },
+      {
+        badge: '阶段 2 / 4',
+        title: '多冲突同时爆发：低电 + 急救回传 + 盲区深入',
+        agenticDesc: '突发三连击：① 东区目标加速深入小巷拐角；② UAV-2 电量跌至 24% 触发返航红线；③ 急救车接入 13 dB 高清回传抢占功率。系统自动唤醒 Non-RT 慢环 Agent！',
+        greedyDesc: '贪心单机规则看不到全局电量与 RIS 互斥：UAV-1 强行抢占 RIS-1 试图救东区，同时 UAV-2 仍在强撑，瞬间引发 RIS 双机冲突 + 急救车 SINR 跌破红线！',
+        slowLoop: '事件唤醒（第 1 次）',
+      },
+      {
+        badge: '阶段 3 / 4',
+        title: '慢环多工具联合编排 + 全网物理护栏核验',
+        agenticDesc: '慢环 Agent 依次调用 4 类工具试算，并经确定性护栏校验（EVR=0%）：派满电 UAV-3 按 10 m/s 提前飞赴东区接棒 RIS-1；UAV-2 安全退出返航；UAV-1 微调西区普通用户余量力保急救回传！',
+        greedyDesc: '无护栏/贪心方案直接越界：UAV-2 电量耗至 11% 突破 20% 返航死线；UAV-1 与 UAV-2 同时抢用 RIS-1 致东区盲区目标连续丢锁，且急救车回传卡顿！',
+        slowLoop: '编排下发（耗时 4.8s）',
+      },
+      {
+        badge: '阶段 4 / 4',
+        title: '无缝接力闭环交付：厘米级锁定 & EVR = 0.00%',
+        agenticDesc: 'UAV-3 顺利到位接管 RIS-1，以 8 组斜扫将东区盲区误差压至 3.8 cm；UAV-2 保留 21% 电量安全返航；急救车 SINR 稳定 13.8 dB，全网零违约、零断档！',
+        greedyDesc: '接力彻底断档：UAV-2 迫降退出后东区盲区连续失锁 4 帧（RMSE 飙升至 4.6 m），全网出现 3 项硬违约（返航红线 + RIS 冲突 + 急救 SLA 失败）。',
+        slowLoop: '回到休眠（快环稳态）',
+      },
+    ];
+
+    function lerp(a, b, t) { return a + (b - a) * t; }
+    function lerp3(p0, p1, t) { return [lerp(p0[0], p1[0], t), lerp(p0[1], p1[1], t), lerp(p0[2], p1[2], t)]; }
+
+    // Compute dynamic scene entities at (stage, subT in [0,1], policy)
+    function getDynamicFrame(stage, subT, policy) {
+      const t = Math.max(0, Math.min(1, subT));
+      const isA = (policy === 'agentic');
+
+      // Moving blind-zone target in East Alley A (drives deeper into corner across stages)
+      const tEastWP = [[18, 2, 0.9], [28, -5, 0.9], [38, -7, 0.9], [46, -4, 0.9], [52, -2, 0.9]];
+      const tEast = lerp3(tEastWP[stage], tEastWP[Math.min(4, stage + 1)], t);
+
+      // Second moving target in North-East canyon
+      const tNorthWP = [[16, 76, 0.9], [22, 82, 0.9], [30, 86, 0.9], [36, 80, 0.9], [40, 74, 0.9]];
+      const tNorth = lerp3(tNorthWP[stage], tNorthWP[Math.min(4, stage + 1)], t);
+
+      // UAV trajectories per policy
+      let u1, u2, u3;
+      let risOwner = { 'RIS-1': 'UAV-2', 'RIS-2': 'UAV-3', 'RIS-3': 'UAV-1' };
+      let conflictRIS1 = false;
+      let conflictCollision = false;
+      let u2LowBattViol = false;
+      let emsViol = false;
+      let eastLocked = true;
+
+      if (isA) {
+        const u1WP = [[-14, -42, 19], [-12, -38, 19], [-11, -35, 19], [-11, -35, 19], [-11, -35, 19]];
+        const u2WP = [[ -8,   4, 18], [ -8,   6, 18], [-12, -16, 21], [-18, -58, 22], [-18, -72, 22]];
+        const u3WP = [[-10,  62, 20], [-10,  56, 20], [ -9,  24, 19], [ -8,   6, 18], [ -8,   4, 18]];
+        u1 = { id: 'UAV-1', pos: lerp3(u1WP[stage], u1WP[Math.min(4, stage + 1)], t), bat: Math.round(lerp([84,81,78,75,72][stage], [81,78,75,72,70][stage], t)), role: stage >= 2 ? '主干道急救保障(西区微降)' : '西区/主干道通信覆盖', color: '#0ea5e9', warn: false };
+        u2 = { id: 'UAV-2', pos: lerp3(u2WP[stage], u2WP[Math.min(4, stage + 1)], t), bat: Math.round(lerp([31,24,22,21,21][stage], [24,22,21,21,21][stage], t)), role: stage >= 2 ? '保 21% 返航电安全退出' : '借 RIS-1 跟踪东区盲区', color: stage >= 2 ? '#64748b' : '#0284c7', warn: stage === 1 };
+        u3 = { id: 'UAV-3', pos: lerp3(u3WP[stage], u3WP[Math.min(4, stage + 1)], t), bat: Math.round(lerp([92,91,86,82,79][stage], [91,86,82,79,77][stage], t)), role: stage >= 2 ? '10 m/s 抢跑接棒 RIS-1' : '北区高电量巡航待命', color: '#10b981', warn: false };
+        if (stage >= 2) {
+          risOwner = { 'RIS-1': 'UAV-3', 'RIS-2': '空闲', 'RIS-3': 'UAV-1' };
+        }
+      } else {
+        // Greedy / No-Guardrail failure trajectory
+        const u1WP = [[-14, -42, 19], [-12, -22, 18], [-10,  -4, 18], [-10,  -4, 18], [-10,  -4, 18]];
+        const u2WP = [[ -8,   4, 18], [ -8,   5, 18], [ -8,   2, 18], [-16, -24, 15], [-16, -28, 14]];
+        const u3WP = [[-10,  62, 20], [-10,  62, 20], [-10,  62, 20], [-10,  62, 20], [-10,  62, 20]];
+        u1 = { id: 'UAV-1', pos: lerp3(u1WP[stage], u1WP[Math.min(4, stage + 1)], t), bat: Math.round(lerp([84,79,73,69,65][stage], [79,73,69,65,62][stage], t)), role: stage >= 1 ? '贪心强抢 RIS-1（弃急救车）' : '西区通信覆盖', color: stage >= 1 ? '#ef4444' : '#0ea5e9', warn: stage >= 1 };
+        u2 = { id: 'UAV-2', pos: lerp3(u2WP[stage], u2WP[Math.min(4, stage + 1)], t), bat: Math.round(lerp([31,22,14,11,9][stage], [22,14,11,9,8][stage], t)), role: stage >= 2 ? '违约飞干返航电(<20%)迫降!' : '低电死撑东区盲区', color: stage >= 1 ? '#ef4444' : '#0284c7', warn: stage >= 1 };
+        u3 = { id: 'UAV-3', pos: lerp3(u3WP[stage], u3WP[Math.min(4, stage + 1)], t), bat: 91, role: '固定分区闲置（未接力）', color: '#94a3b8', warn: false };
+        if (stage >= 1) {
+          risOwner = { 'RIS-1': '冲突: UAV-1 & UAV-2!', 'RIS-2': 'UAV-3', 'RIS-3': '无人保障' };
+          conflictRIS1 = (stage === 1 || stage === 2);
+          conflictCollision = (stage === 2);
+          u2LowBattViol = (stage >= 2);
+          emsViol = (stage >= 1);
+          eastLocked = (stage === 0);
+        }
+      }
+
+      return {
+        uavs: [u1, u2, u3],
+        tEast,
+        tNorth,
+        risOwner,
+        conflictRIS1,
+        conflictCollision,
+        u2LowBattViol,
+        emsViol,
+        eastLocked,
+      };
+    }
+
+    // 3D -> 2D Perspective Projection
+    function project(pt, w, h) {
+      const [x, y, z] = pt;
+      const cy = Math.cos(state.yaw), sy = Math.sin(state.yaw);
+      const cp = Math.cos(state.pitch), sp = Math.sin(state.pitch);
+      // Rotate around Z (yaw)
+      const xr = x * cy - y * sy;
+      const yr = x * sy + y * cy;
+      // Rotate around X (pitch)
+      const yp = yr * sp - z * cp;
+      const zp = yr * cp + z * sp;
+      const camDist = 290 / state.zoom;
+      const depth = camDist + zp;
+      const fov = Math.min(w, h) * 1.05;
+      const scale = fov / Math.max(depth, 25);
+      return {
+        sx: w * 0.5 + state.panX + xr * scale,
+        sy: h * 0.54 + state.panY + yp * scale,
+        depth,
+        scale,
+      };
+    }
+
+    function isLightTheme() {
+      return document.documentElement.classList.contains('light');
+    }
+
+    function getThemePalette() {
+      const light = isLightTheme();
+      return light ? {
+        canvasBgTop: '#f8fafc',
+        canvasBgBot: '#eef2f7',
+        grid: 'rgba(100,116,139,0.18)',
+        road: 'rgba(203,213,225,0.65)',
+        roadLine: 'rgba(148,163,184,0.85)',
+        alleyBg: 'rgba(254,243,199,0.55)',
+        bTop: 'rgba(226,232,240,',
+        bSideA: 'rgba(203,213,225,',
+        bSideB: 'rgba(148,163,184,',
+        bStroke: 'rgba(71,85,105,0.55)',
+        label: '#0f172a',
+        labelMuted: '#475569',
+      } : {
+        canvasBgTop: '#081224',
+        canvasBgBot: '#0d1b33',
+        grid: 'rgba(148,163,184,0.12)',
+        road: 'rgba(30,41,59,0.72)',
+        roadLine: 'rgba(148,163,184,0.32)',
+        alleyBg: 'rgba(217,119,6,0.16)',
+        bTop: 'rgba(51,65,85,',
+        bSideA: 'rgba(30,41,59,',
+        bSideB: 'rgba(15,23,42,',
+        bStroke: 'rgba(148,163,184,0.38)',
+        label: '#f1f5f9',
+        labelMuted: '#94a3b8',
+      };
+    }
+
+    function drawPoly(pts3d, fillStyle, strokeStyle, lineWidth, w, h) {
+      const p2 = pts3d.map(p => project(p, w, h));
+      ctx.beginPath();
+      ctx.moveTo(p2[0].sx, p2[0].sy);
+      for (let i = 1; i < p2.length; i++) ctx.lineTo(p2[i].sx, p2[i].sy);
+      ctx.closePath();
+      if (fillStyle) { ctx.fillStyle = fillStyle; ctx.fill(); }
+      if (strokeStyle) { ctx.strokeStyle = strokeStyle; ctx.lineWidth = lineWidth || 1; ctx.stroke(); }
+      return p2;
+    }
+
+    function drawCircle3D(center, radius, zVal, strokeStyle, fillStyle, dashed, w, h) {
+      const segs = 32;
+      ctx.save();
+      ctx.beginPath();
+      for (let i = 0; i <= segs; i++) {
+        const a = (i / segs) * Math.PI * 2;
+        const p = project([center[0] + Math.cos(a) * radius, center[1] + Math.sin(a) * radius, zVal], w, h);
+        if (i === 0) ctx.moveTo(p.sx, p.sy);
+        else ctx.lineTo(p.sx, p.sy);
+      }
+      ctx.closePath();
+      if (dashed) ctx.setLineDash([5, 4]);
+      if (fillStyle) { ctx.fillStyle = fillStyle; ctx.fill(); }
+      if (strokeStyle) { ctx.strokeStyle = strokeStyle; ctx.lineWidth = 1.4; ctx.stroke(); }
+      ctx.restore();
+    }
+
+    function drawBeam3D(pA, pB, color, width, dashed, pulsePhase, w, h) {
+      const a = project(pA, w, h);
+      const b = project(pB, w, h);
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(a.sx, a.sy);
+      ctx.lineTo(b.sx, b.sy);
+      ctx.strokeStyle = color;
+      ctx.lineWidth = width;
+      if (dashed) ctx.setLineDash([6, 5]);
+      ctx.stroke();
+
+      // Animated traveling RF wave pulse along beam
+      if (pulsePhase !== null) {
+        const pt = lerp3(pA, pB, pulsePhase);
+        const pp = project(pt, w, h);
+        ctx.setLineDash([]);
+        ctx.beginPath();
+        ctx.arc(pp.sx, pp.sy, Math.max(2.5, width * 1.4), 0, Math.PI * 2);
+        ctx.fillStyle = color;
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    function drawUAV(u, w, h, pal) {
+      const p = project(u.pos, w, h);
+      const g = project([u.pos[0], u.pos[1], 0], w, h);
+      // Altitude drop line
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(g.sx, g.sy);
+      ctx.lineTo(p.sx, p.sy);
+      ctx.strokeStyle = u.warn ? 'rgba(239,68,68,0.65)' : 'rgba(56,189,248,0.45)';
+      ctx.setLineDash([3, 3]);
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Ground shadow dot
+      ctx.beginPath();
+      ctx.arc(g.sx, g.sy, 3.2, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(100,116,139,0.45)';
+      ctx.fill();
+
+      // Quadrotor arms in 3D
+      const r = 3.6;
+      const arms = [
+        [u.pos[0] - r, u.pos[1] - r, u.pos[2]],
+        [u.pos[0] + r, u.pos[1] + r, u.pos[2]],
+        [u.pos[0] - r, u.pos[1] + r, u.pos[2]],
+        [u.pos[0] + r, u.pos[1] - r, u.pos[2]],
+      ].map(pt => project(pt, w, h));
+
+      ctx.strokeStyle = u.color;
+      ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      ctx.moveTo(arms[0].sx, arms[0].sy); ctx.lineTo(arms[1].sx, arms[1].sy);
+      ctx.moveTo(arms[2].sx, arms[2].sy); ctx.lineTo(arms[3].sx, arms[3].sy);
+      ctx.stroke();
+
+      // Spinning rotors
+      arms.forEach(a => {
+        ctx.beginPath();
+        ctx.arc(a.sx, a.sy, 3.2, 0, Math.PI * 2);
+        ctx.fillStyle = u.color;
+        ctx.fill();
+      });
+
+      // Center body
+      ctx.beginPath();
+      ctx.arc(p.sx, p.sy, 5.0, 0, Math.PI * 2);
+      ctx.fillStyle = u.warn ? '#ef4444' : '#ffffff';
+      ctx.fill();
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = u.color;
+      ctx.stroke();
+
+      // Label tag
+      const tag = `${u.id} (${u.bat}%)`;
+      ctx.font = 'bold 12px "Microsoft YaHei", sans-serif';
+      const tw = ctx.measureText(tag).width + 10;
+      ctx.fillStyle = u.warn ? 'rgba(220,38,38,0.92)' : (isLightTheme() ? 'rgba(15,23,42,0.86)' : 'rgba(15,23,42,0.9)');
+      ctx.beginPath();
+      ctx.roundRect(p.sx - tw / 2, p.sy - 26, tw, 18, 4);
+      ctx.fill();
+      ctx.fillStyle = '#ffffff';
+      ctx.textAlign = 'center';
+      ctx.fillText(tag, p.sx, p.sy - 13);
+      ctx.restore();
+    }
+
+    function drawRIS(ris, ownerStr, isConflict, w, h) {
+      const [cx, cy, cz] = ris.pos;
+      const hs = ris.size * 0.5;
+      // Vertical panel on x-facing wall
+      const corners = [
+        [cx, cy - hs, cz - hs],
+        [cx, cy + hs, cz - hs],
+        [cx, cy + hs, cz + hs],
+        [cx, cy - hs, cz + hs],
+      ];
+      const fill = isConflict ? 'rgba(239,68,68,0.85)' : 'rgba(20,184,166,0.88)';
+      const stroke = isConflict ? '#fca5a5' : '#99f6e4';
+      drawPoly(corners, fill, stroke, 1.8, w, h);
+
+      // 2-bit grid lines across RIS panel
+      for (let k = 1; k <= 3; k++) {
+        const f = k / 4;
+        const p1 = project([cx, cy - hs + f * ris.size, cz - hs], w, h);
+        const p2 = project([cx, cy - hs + f * ris.size, cz + hs], w, h);
+        const p3 = project([cx, cy - hs, cz - hs + f * ris.size], w, h);
+        const p4 = project([cx, cy + hs, cz - hs + f * ris.size], w, h);
+        ctx.strokeStyle = 'rgba(255,255,255,0.45)';
+        ctx.lineWidth = 0.8;
+        ctx.beginPath();
+        ctx.moveTo(p1.sx, p1.sy); ctx.lineTo(p2.sx, p2.sy);
+        ctx.moveTo(p3.sx, p3.sy); ctx.lineTo(p4.sx, p4.sy);
+        ctx.stroke();
+      }
+
+      // Label
+      const lp = project([cx, cy, cz + hs + 3.5], w, h);
+      ctx.save();
+      ctx.font = 'bold 11px "Microsoft YaHei", sans-serif';
+      const txt = `${ris.id} [${ownerStr}]`;
+      const tw = ctx.measureText(txt).width + 8;
+      ctx.fillStyle = isConflict ? 'rgba(220,38,38,0.92)' : 'rgba(13,148,136,0.92)';
+      ctx.beginPath();
+      ctx.roundRect(lp.sx - tw / 2, lp.sy - 14, tw, 16, 4);
+      ctx.fill();
+      ctx.fillStyle = '#ffffff';
+      ctx.textAlign = 'center';
+      ctx.fillText(txt, lp.sx, lp.sy - 2);
+      ctx.restore();
+    }
+
+    function drawTarget(pos, label, color, locked, w, h) {
+      const p = project(pos, w, h);
+      const pulse = 5 + 4 * Math.sin(state.time * 5);
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(p.sx, p.sy, pulse, 0, Math.PI * 2);
+      ctx.strokeStyle = locked ? color : '#ef4444';
+      ctx.lineWidth = 1.6;
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.arc(p.sx, p.sy, 4.5, 0, Math.PI * 2);
+      ctx.fillStyle = locked ? color : '#ef4444';
+      ctx.fill();
+
+      ctx.font = 'bold 11px "Microsoft YaHei", sans-serif';
+      const txt = locked ? `${label} (锁定)` : `${label} (失锁!)`;
+      ctx.fillStyle = locked ? (isLightTheme() ? '#92400e' : '#fcd34d') : '#ef4444';
+      ctx.textAlign = 'center';
+      ctx.fillText(txt, p.sx, p.sy + 18);
+      ctx.restore();
+    }
+
+    function drawUser(u, viol, w, h) {
+      const p = project(u.pos, w, h);
+      ctx.save();
+      const clr = u.priority === 'ems' ? '#ef4444' : '#3b82f6';
+      ctx.beginPath();
+      ctx.arc(p.sx, p.sy, u.priority === 'ems' ? 5.2 : 4.0, 0, Math.PI * 2);
+      ctx.fillStyle = clr;
+      ctx.fill();
+      if (u.priority === 'ems') {
+        ctx.beginPath();
+        ctx.arc(p.sx, p.sy, 8 + 3 * Math.sin(state.time * 6), 0, Math.PI * 2);
+        ctx.strokeStyle = viol ? '#ef4444' : 'rgba(239,68,68,0.55)';
+        ctx.lineWidth = viol ? 2.2 : 1.2;
+        ctx.stroke();
+      }
+      ctx.font = '11px "Microsoft YaHei", sans-serif';
+      ctx.fillStyle = u.priority === 'ems' ? '#ef4444' : (isLightTheme() ? '#1e3a8a' : '#93c5fd');
+      ctx.textAlign = 'center';
+      const tag = u.priority === 'ems' && viol ? `${u.label} (SINR违约!)` : u.label;
+      ctx.fillText(tag, p.sx, p.sy + 16);
+      ctx.restore();
+    }
+
+    function renderScene() {
+      const dpr = window.devicePixelRatio || 1;
+      const rect = canvas.getBoundingClientRect();
+      if (canvas.width !== Math.round(rect.width * dpr) || canvas.height !== Math.round(rect.height * dpr)) {
+        canvas.width = Math.round(rect.width * dpr);
+        canvas.height = Math.round(rect.height * dpr);
+      }
+      const w = rect.width;
+      const h = rect.height;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const pal = getThemePalette();
+      const grad = ctx.createLinearGradient(0, 0, 0, h);
+      grad.addColorStop(0, pal.canvasBgTop);
+      grad.addColorStop(1, pal.canvasBgBot);
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, w, h);
+
+      // 1. Ground plane grid (300m x 300m)
+      ctx.strokeStyle = pal.grid;
+      ctx.lineWidth = 1;
+      for (let g = -120; g <= 120; g += 20) {
+        const a1 = project([g, -120, 0], w, h), a2 = project([g, 120, 0], w, h);
+        ctx.beginPath(); ctx.moveTo(a1.sx, a1.sy); ctx.lineTo(a2.sx, a2.sy); ctx.stroke();
+        const b1 = project([-120, g, 0], w, h), b2 = project([120, g, 0], w, h);
+        ctx.beginPath(); ctx.moveTo(b1.sx, b1.sy); ctx.lineTo(b2.sx, b2.sy); ctx.stroke();
+      }
+
+      // 2. Main Avenue + East Blind-Zone Alley + West Corridor highlights
+      drawPoly([[-26, -115, 0.1], [6, -115, 0.1], [6, 115, 0.1], [-26, 115, 0.1]], pal.road, null, 0, w, h);
+      drawPoly([[-95, -14, 0.1], [-26, -14, 0.1], [-26, 14, 0.1], [-95, 14, 0.1]], pal.road, null, 0, w, h);
+      // Highlight East blind-zone alley A
+      drawPoly([[6, -13, 0.15], [76, -13, 0.15], [76, 13, 0.15], [6, 13, 0.15]], pal.alleyBg, 'rgba(245,158,11,0.55)', 1.2, w, h);
+
+      // Avenue centerline dashes
+      const cA = project([-10, -110, 0.2], w, h), cB = project([-10, 110, 0.2], w, h);
+      ctx.save();
+      ctx.beginPath(); ctx.moveTo(cA.sx, cA.sy); ctx.lineTo(cB.sx, cB.sy);
+      ctx.strokeStyle = pal.roadLine; ctx.setLineDash([8, 8]); ctx.lineWidth = 1.4; ctx.stroke();
+      ctx.restore();
+
+      // Zone floor captions
+      ctx.save();
+      ctx.font = 'bold 12px "Microsoft YaHei", sans-serif';
+      ctx.textAlign = 'center';
+      const zEast = project([44, 0, 0.3], w, h);
+      ctx.fillStyle = isLightTheme() ? '#b45309' : '#fbbf24';
+      ctx.fillText('东区盲区小巷 A (NLOS)', zEast.sx, zEast.sy);
+      const zWest = project([-62, 0, 0.3], w, h);
+      ctx.fillStyle = pal.labelMuted;
+      ctx.fillText('西区走廊 C', zWest.sx, zWest.sy);
+      ctx.restore();
+
+      const dyn = getDynamicFrame(state.stage, state.stageProgress, state.policy);
+
+      // 3. Far-field & anti-collision guardrail rings on ground/altitude
+      if (state.showGuard) {
+        // RIS-1 14m far-field safety ring
+        drawCircle3D(RIS_PANELS[0].pos, 14.0, 0.3, 'rgba(20,184,166,0.55)', 'rgba(20,184,166,0.06)', true, w, h);
+        // UAV-3 relay path guide in Stage 3 (Agentic)
+        if (state.policy === 'agentic' && state.stage >= 2) {
+          drawBeam3D([-10, 56, 20], [-8, 4, 18], 'rgba(16,185,129,0.65)', 2.0, true, (state.time * 0.6) % 1, w, h);
+        }
+        // Collision warning ring in Greedy Stage 3
+        if (dyn.conflictCollision) {
+          drawCircle3D(dyn.uavs[0].pos, 11.0, dyn.uavs[0].pos[2], '#ef4444', 'rgba(239,68,68,0.16)', false, w, h);
+        }
+      }
+
+      // 4. Depth-sorted 3D Buildings (Painter's algorithm)
+      const alpha = state.showXray ? 0.44 : 0.90;
+      const bSorted = BUILDINGS.map(b => {
+        const cx = 0.5 * (b.x0 + b.x1), cy = 0.5 * (b.y0 + b.y1);
+        return { b, depth: project([cx, cy, b.h * 0.5], w, h).depth };
+      }).sort((a, b) => b.depth - a.depth);
+
+      for (const item of bSorted) {
+        const b = item.b;
+        const faces = [
+          { pts: [[b.x0,b.y0,0],[b.x1,b.y0,0],[b.x1,b.y0,b.h],[b.x0,b.y0,b.h]], col: `${pal.bSideA}${alpha})` },
+          { pts: [[b.x1,b.y0,0],[b.x1,b.y1,0],[b.x1,b.y1,b.h],[b.x1,b.y0,b.h]], col: `${pal.bSideB}${alpha})` },
+          { pts: [[b.x1,b.y1,0],[b.x0,b.y1,0],[b.x0,b.y1,b.h],[b.x1,b.y1,b.h]], col: `${pal.bSideA}${alpha})` },
+          { pts: [[b.x0,b.y1,0],[b.x0,b.y0,0],[b.x0,b.y0,b.h],[b.x0,b.y1,b.h]], col: `${pal.bSideB}${alpha})` },
+          { pts: [[b.x0,b.y0,b.h],[b.x1,b.y0,b.h],[b.x1,b.y1,b.h],[b.x0,b.y1,b.h]], col: `${pal.bTop}${Math.min(0.95, alpha + 0.14)})` },
+        ].map(f => {
+          const mid = f.pts.reduce((acc, p) => [acc[0]+p[0]/4, acc[1]+p[1]/4, acc[2]+p[2]/4], [0,0,0]);
+          return { ...f, d: project(mid, w, h).depth };
+        }).sort((a, b) => b.d - a.d);
+
+        faces.forEach(f => drawPoly(f.pts, f.col, pal.bStroke, 1.0, w, h));
+
+        const topC = project([0.5*(b.x0+b.x1), 0.5*(b.y0+b.y1), b.h + 2], w, h);
+        ctx.save();
+        ctx.font = '11px "Microsoft YaHei", sans-serif';
+        ctx.fillStyle = pal.labelMuted;
+        ctx.textAlign = 'center';
+        ctx.fillText(b.name, topC.sx, topC.sy);
+        ctx.restore();
+      }
+
+      // 5. RIS Panels
+      RIS_PANELS.forEach(ris => {
+        const owner = dyn.risOwner[ris.id] || '空闲';
+        const isConf = (ris.id === 'RIS-1' && dyn.conflictRIS1);
+        drawRIS(ris, owner, isConf, w, h);
+      });
+
+      // 6. Ground Users & Blind-Zone Targets
+      USERS.forEach(u => drawUser(u, u.priority === 'ems' && dyn.emsViol, w, h));
+      drawTarget(dyn.tEast, '东区盲区目标 T-East', '#f59e0b', dyn.eastLocked, w, h);
+      drawTarget(dyn.tNorth, '北区目标 T-North', '#f59e0b', true, w, h);
+
+      // 7. 28 GHz mmWave Comm & Double-Hop RIS Sensing Beams
+      if (state.showBeams) {
+        const pulse = (state.time * 0.9) % 1;
+        const u1 = dyn.uavs[0], u2 = dyn.uavs[1], u3 = dyn.uavs[2];
+        const ris1 = RIS_PANELS[0].pos;
+
+        // Direct blocked LoS line (shows building occlusion!)
+        const activeEastUAV = (state.policy === 'agentic' && state.stage >= 2) ? u3 : u2;
+        drawBeam3D(activeEastUAV.pos, dyn.tEast, 'rgba(239,68,68,0.45)', 1.2, true, null, w, h);
+
+        // Double-hop RIS-1 beam for East blind-zone target
+        if (state.policy === 'agentic') {
+          drawBeam3D(activeEastUAV.pos, ris1, '#2dd4bf', 2.4, false, pulse, w, h);
+          drawBeam3D(ris1, dyn.tEast, '#2dd4bf', 2.4, false, (pulse + 0.5) % 1, w, h);
+          // UAV-1 serving EMS + West users
+          drawBeam3D(u1.pos, USERS[0].pos, '#f43f5e', 2.3, false, pulse, w, h);
+          drawBeam3D(u1.pos, USERS[2].pos, 'rgba(59,130,246,0.65)', 1.4, false, null, w, h);
+          drawBeam3D(u1.pos, USERS[3].pos, 'rgba(59,130,246,0.65)', 1.4, false, null, w, h);
+          // UAV-3 serving North user when in North
+          if (state.stage < 2) {
+            drawBeam3D(u3.pos, USERS[1].pos, 'rgba(59,130,246,0.65)', 1.4, false, null, w, h);
+          }
+        } else {
+          // Greedy conflict beams
+          if (dyn.conflictRIS1) {
+            drawBeam3D(u1.pos, ris1, '#ef4444', 2.6, false, pulse, w, h);
+            drawBeam3D(u2.pos, ris1, '#ef4444', 2.6, false, (pulse + 0.5) % 1, w, h);
+          } else if (state.stage === 0) {
+            drawBeam3D(u2.pos, ris1, '#2dd4bf', 2.2, false, pulse, w, h);
+            drawBeam3D(ris1, dyn.tEast, '#2dd4bf', 2.2, false, (pulse + 0.5) % 1, w, h);
+          }
+          drawBeam3D(u1.pos, USERS[0].pos, dyn.emsViol ? 'rgba(239,68,68,0.55)' : '#f43f5e', 1.6, dyn.emsViol, null, w, h);
+        }
+      }
+
+      // 8. Draw UAVs on top (depth-sorted)
+      [...dyn.uavs]
+        .sort((a, b) => project(b.pos, w, h).depth - project(a.pos, w, h).depth)
+        .forEach(u => drawUAV(u, w, h, pal));
+    }
+
+    // =========================================================================
+    // 2. UI TELEMETRY & ORCHESTRATION PANEL UPDATER
+    // =========================================================================
+    function updatePanels() {
+      const info = STAGE_INFO[state.stage];
+      const isA = (state.policy === 'agentic');
+      const dyn = getDynamicFrame(state.stage, state.stageProgress, state.policy);
+
+      // Policy buttons
+      const bA = document.getElementById('btnPolicyAgentic');
+      const bG = document.getElementById('btnPolicyGreedy');
+      bA.className = isA
+        ? 'px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer'
+        : 'px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-transparent text-[var(--muted-foreground)] cursor-pointer';
+      bG.className = !isA
+        ? 'px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--error)] bg-[var(--error)] text-white cursor-pointer'
+        : 'px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-transparent text-[var(--muted-foreground)] cursor-pointer';
+
+      // Stage overlay
+      const badge = document.getElementById('stageBadge');
+      badge.textContent = info.badge;
+      badge.style.background = isA ? '#0d9488' : '#dc2626';
+      badge.style.color = '#ffffff';
+      document.getElementById('stageTitle').textContent = info.title;
+      document.getElementById('stageDesc').textContent = isA ? info.agenticDesc : info.greedyDesc;
+
+      const slBadge = document.getElementById('slowLoopBadge');
+      slBadge.textContent = isA ? `慢环: ${info.slowLoop}` : '慢环: 未启用';
+      slBadge.style.background = isA && (state.stage === 1 || state.stage === 2) ? 'rgba(20,184,166,0.18)' : 'rgba(100,116,139,0.16)';
+      slBadge.style.color = isA && (state.stage === 1 || state.stage === 2) ? '#14b8a6' : 'var(--muted-foreground)';
+
+      // Stage buttons active state
+      document.querySelectorAll('.stage-btn').forEach(btn => {
+        const s = Number(btn.dataset.stage);
+        if (s === state.stage) {
+          btn.className = 'stage-btn text-left p-2 rounded-lg border-2 border-[var(--primary)] bg-[var(--background)] cursor-pointer';
+        } else {
+          btn.className = 'stage-btn text-left p-2 rounded-lg border border-[var(--border)] opacity-75 hover:opacity-100 cursor-pointer';
+        }
+      });
+
+      // Fleet Cards
+      const fleetHtml = dyn.uavs.map(u => {
+        const barColor = u.bat < 20 ? '#ef4444' : (u.bat < 30 ? '#f59e0b' : '#10b981');
+        return `
+          <div class="p-2 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+            <div class="flex items-center justify-between">
+              <span class="font-bold flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full inline-block" style="background:${u.color}"></span>
+                ${u.id}
+              </span>
+              <span class="font-mono text-xs ${u.bat < 20 ? 'text-[var(--error)] font-bold' : ''}">电量 ${u.bat}%</span>
+            </div>
+            <div class="w-full h-1.5 rounded-full bg-[var(--border)] mt-1 overflow-hidden">
+              <div class="h-full rounded-full transition-all" style="width:${u.bat}%; background:${barColor}"></div>
+            </div>
+            <div class="text-[var(--muted-foreground)] mt-1 truncate">${u.role}</div>
+          </div>`;
+      }).join('');
+      document.getElementById('fleetCards').innerHTML = fleetHtml;
+
+      // Tool Trace & Guardrail Audit
+      const evrPill = document.getElementById('evrPill');
+      if (isA) {
+        evrPill.textContent = 'EVR = 0.00% (全网放行)';
+        evrPill.style.background = 'rgba(16,185,129,0.16)';
+        evrPill.style.color = '#10b981';
+      } else {
+        const vCnt = (dyn.conflictRIS1 ? 1 : 0) + (dyn.u2LowBattViol ? 1 : 0) + (dyn.emsViol ? 1 : 0);
+        evrPill.textContent = vCnt > 0 ? `硬违约 ${vCnt} 项!` : '尚无违约';
+        evrPill.style.background = vCnt > 0 ? 'rgba(239,68,68,0.18)' : 'rgba(100,116,139,0.16)';
+        evrPill.style.color = vCnt > 0 ? '#ef4444' : 'var(--muted-foreground)';
+      }
+
+      const logs = isA ? [
+        { k: 'T1 物理评估', v: state.stage >= 2 ? '复用冻结 nlos_crb：UAV-3+RIS-1 盲区预测 3.8 cm' : '各区快环 SNR 达标，待命', ok: true },
+        { k: 'T2 接力规划', v: state.stage >= 2 ? 'UAV-3 10 m/s 提前接棒，UAV-2 留 21% 安全返航' : '电量正常巡航中', ok: true },
+        { k: 'T3 RIS 仲裁', v: `RIS-1→${dyn.risOwner['RIS-1']} · RIS-3→${dyn.risOwner['RIS-3']}（严格互斥）`, ok: true },
+        { k: 'T4 切片权衡', v: state.stage >= 2 ? '保急救车 13.8 dB，西区普通用户平滑降至 8.6 dB' : '全区 SINR ≥ 10 dB', ok: true },
+      ] : [
+        { k: '单机贪心', v: state.stage >= 1 ? 'UAV-1 强抢 RIS-1，与 UAV-2 发生同频相干冲突!' : '各区静态巡航', ok: state.stage === 0 },
+        { k: '续航接力', v: dyn.u2LowBattViol ? 'UAV-2 跌破 20% 返航死线迫降，UAV-3 闲置未接棒!' : '尚未触发接力', ok: !dyn.u2LowBattViol },
+        { k: '应急通信', v: dyn.emsViol ? '急救车 SINR 跌至 9.1 dB（< 13 dB 硬红线）!' : '通信正常', ok: !dyn.emsViol },
+        { k: '盲区定位', v: !dyn.eastLocked ? '东区盲区连续失锁 4 帧（误差发散至 4.6 m）!' : '锁定正常', ok: dyn.eastLocked },
+      ];
+      document.getElementById('toolLog').innerHTML = logs.map(l => `
+        <div class="flex items-start gap-2 p-1.5 rounded bg-[var(--background)] border border-[var(--border)]">
+          <span class="shrink-0 font-bold ${l.ok ? 'text-[var(--success)]' : 'text-[var(--error)]'}">${l.ok ? '✓' : '✕'} ${l.k}</span>
+          <span class="text-[var(--muted-foreground)] leading-snug">${l.v}</span>
+        </div>`).join('');
+
+      const checks = [
+        { label: 'RIS 排他无冲突', ok: !dyn.conflictRIS1 },
+        { label: '返航电量 ≥ 20%', ok: !dyn.u2LowBattViol },
+        { label: '急救回传 ≥ 13dB', ok: !dyn.emsViol },
+        { label: '远场 ≥ 14m / 防撞', ok: !dyn.conflictCollision },
+      ];
+      document.getElementById('guardrailGrid').innerHTML = checks.map(c => `
+        <div class="px-2 py-1 rounded text-xs font-medium flex items-center justify-between bg-[var(--background)] border border-[var(--border)]">
+          <span>${c.label}</span>
+          <span class="font-bold ${c.ok ? 'text-[var(--success)]' : 'text-[var(--error)]'}">${c.ok ? 'PASS' : 'FAIL'}</span>
+        </div>`).join('');
+    }
+
+    // =========================================================================
+    // 3. INTERACTION & ANIMATION LOOP
+    // =========================================================================
+    canvas.addEventListener('mousedown', e => {
+      state.dragging = true;
+      state.lastX = e.clientX;
+      state.lastY = e.clientY;
+    });
+    window.addEventListener('mouseup', () => { state.dragging = false; });
+    window.addEventListener('mousemove', e => {
+      if (!state.dragging) return;
+      const dx = e.clientX - state.lastX;
+      const dy = e.clientY - state.lastY;
+      state.lastX = e.clientX;
+      state.lastY = e.clientY;
+      state.targetYaw += dx * 0.007;
+      state.targetPitch = Math.max(0.16, Math.min(1.45, state.targetPitch + dy * 0.006));
+    });
+    canvas.addEventListener('wheel', e => {
+      e.preventDefault();
+      state.targetZoom = Math.max(0.65, Math.min(2.1, state.targetZoom * (e.deltaY > 0 ? 0.93 : 1.07)));
+    }, { passive: false });
+
+    document.querySelectorAll('.cam-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const p = CAM_PRESETS[btn.dataset.cam];
+        state.targetYaw = p.yaw;
+        state.targetPitch = p.pitch;
+        state.targetZoom = p.zoom;
+      });
+    });
+
+    document.querySelectorAll('.stage-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.stage = Number(btn.dataset.stage);
+        state.stageProgress = 0.0;
+        updatePanels();
+      });
+    });
+
+    document.getElementById('btnPolicyAgentic').addEventListener('click', () => {
+      state.policy = 'agentic';
+      updatePanels();
+    });
+    document.getElementById('btnPolicyGreedy').addEventListener('click', () => {
+      state.policy = 'greedy';
+      updatePanels();
+    });
+
+    document.getElementById('chkXray').addEventListener('change', e => { state.showXray = e.target.checked; });
+    document.getElementById('chkBeams').addEventListener('change', e => { state.showBeams = e.target.checked; });
+    document.getElementById('chkGuard').addEventListener('change', e => { state.showGuard = e.target.checked; });
+
+    document.getElementById('btnPlay').addEventListener('click', e => {
+      state.playing = !state.playing;
+      e.target.textContent = state.playing ? '暂停演进' : '继续演进';
+    });
+
+    window.addEventListener('themechange', () => { renderScene(); updatePanels(); });
+
+    let lastTs = performance.now();
+    let panelAccum = 0;
+    function tick(ts) {
+      const dt = Math.min(0.05, (ts - lastTs) / 1000);
+      lastTs = ts;
+      state.time += dt;
+
+      // Smooth camera interpolation
+      state.yaw += (state.targetYaw - state.yaw) * 0.14;
+      state.pitch += (state.targetPitch - state.pitch) * 0.14;
+      state.zoom += (state.targetZoom - state.zoom) * 0.14;
+
+      if (state.playing) {
+        state.stageProgress += dt * 0.22; // ~4.5s per stage
+        if (state.stageProgress >= 1.0) {
+          state.stageProgress = 0.0;
+          state.stage = (state.stage + 1) % 4;
+          updatePanels();
+        }
+        panelAccum += dt;
+        if (panelAccum > 0.25) {
+          panelAccum = 0;
+          updatePanels();
+        }
+      }
+
+      renderScene();
+      requestAnimationFrame(tick);
+    }
+
+    updatePanels();
+    requestAnimationFrame(tick);
+  </script>
+</body>
+</html>
