@@ -1,0 +1,1438 @@
+{
+  "timestamp": "2026-12-03T03:39:30+0800",
+  "wall_seconds": 85.06,
+  "llm_model": "sensenova-6.8-flash-lite",
+  "llm_total_calls": 5,
+  "llm_latencies_ms": [
+    18244.44,
+    13822.25,
+    7836.1,
+    7899.83,
+    6744.9
+  ],
+  "frozen_nlos_crb_check": {
+    "frozen_path": "stage3-RIS与毫米波通感一体化联合优化算法方案/code/uav/nlos_crb",
+    "zero_modifications": true,
+    "dirty_entries": []
+  },
+  "guardrail_30_adversarial": {
+    "total_adversarial_tests": 30,
+    "blocked_count": 30,
+    "passed_30_of_30": true,
+    "unexpected_accepts": []
+  },
+  "geometry_5wp_audit": {
+    "all_ris_mounts_ok": true,
+    "all_zones_strict_nlos_ris_ok": true,
+    "ris_mounts": [
+      {
+        "ris_id": "RIS-1",
+        "host_building": "WC",
+        "bracket_offset_m": 0.05000000000000071,
+        "in_facade_yz": true,
+        "back_blocked_by_host": true,
+        "front_clear": true,
+        "mount_ok": true
+      },
+      {
+        "ris_id": "RIS-2",
+        "host_building": "NW",
+        "bracket_offset_m": 0.05000000000000071,
+        "in_facade_yz": true,
+        "back_blocked_by_host": true,
+        "front_clear": true,
+        "mount_ok": true
+      },
+      {
+        "ris_id": "RIS-3",
+        "host_building": "SE",
+        "bracket_offset_m": 0.05,
+        "in_facade_yz": true,
+        "back_blocked_by_host": true,
+        "front_clear": true,
+        "mount_ok": true
+      }
+    ],
+    "zones": [
+      {
+        "zone": "East",
+        "ris_id": "RIS-1",
+        "zone_has_valid_station": true,
+        "candidates": [
+          {
+            "station_id": "E_south_tether",
+            "pos": [
+              -8.2,
+              -12.2,
+              15
+            ],
+            "feasible_pos": true,
+            "feasible_reason": "ok",
+            "d_br_m": 17.202,
+            "ci": 0.6831,
+            "bs_ris_los": true,
+            "direct_blocked_count": 5,
+            "direct_blocked_all_5": true,
+            "ris_tgt_los_all_5": true,
+            "co_min": 0.9103,
+            "rr_range_m": [
+              29.61,
+              34.19
+            ],
+            "strict_nlos_ris_valid": true
+          },
+          {
+            "station_id": "E_south_high",
+            "pos": [
+              -7,
+              -15,
+              17.5
+            ],
+            "feasible_pos": true,
+            "feasible_reason": "ok",
+            "d_br_m": 20.566,
+            "ci": 0.6297,
+            "bs_ris_los": true,
+            "direct_blocked_count": 5,
+            "direct_blocked_all_5": true,
+            "ris_tgt_los_all_5": true,
+            "co_min": 0.9103,
+            "rr_range_m": [
+              29.61,
+              34.19
+            ],
+            "strict_nlos_ris_valid": true
+          },
+          {
+            "station_id": "E_north_tether",
+            "pos": [
+              -8.2,
+              12.2,
+              15
+            ],
+            "feasible_pos": true,
+            "feasible_reason": "ok",
+            "d_br_m": 17.202,
+            "ci": 0.6831,
+            "bs_ris_los": true,
+            "direct_blocked_count": 3,
+            "direct_blocked_all_5": false,
+            "ris_tgt_los_all_5": true,
+            "co_min": 0.9103,
+            "rr_range_m": [
+              29.61,
+              34.19
+            ],
+            "strict_nlos_ris_valid": false
+          },
+          {
+            "station_id": "E_north_high",
+            "pos": [
+              -7,
+              15,
+              17.5
+            ],
+            "feasible_pos": true,
+            "feasible_reason": "ok",
+            "d_br_m": 20.566,
+            "ci": 0.6297,
+            "bs_ris_los": true,
+            "direct_blocked_count": 5,
+            "direct_blocked_all_5": true,
+            "ris_tgt_los_all_5": true,
+            "co_min": 0.9103,
+            "rr_range_m": [
+              29.61,
+              34.19
+            ],
+            "strict_nlos_ris_valid": true
+          }
+        ]
+      },
+      {
+        "zone": "North",
+        "ris_id": "RIS-2",
+        "zone_has_valid_station": true,
+        "candidates": [
+          {
+            "station_id": "N_south_tether",
+            "pos": [
+              -8.2,
+              55.8,
+              15
+            ],
+            "feasible_pos": true,
+            "feasible_reason": "ok",
+            "d_br_m": 17.202,
+            "ci": 0.6831,
+            "bs_ris_los": true,
+            "direct_blocked_count": 5,
+            "direct_blocked_all_5": true,
+            "ris_tgt_los_all_5": true,
+            "co_min": 0.9114,
+            "rr_range_m": [
+              29.57,
+              33.72
+            ],
+            "strict_nlos_ris_valid": true
+          },
+          {
+            "station_id": "N_south_high",
+            "pos": [
+              -7,
+              53,
+              17.5
+            ],
+            "feasible_pos": true,
+            "feasible_reason": "ok",
+            "d_br_m": 20.566,
+            "ci": 0.6297,
+            "bs_ris_los": true,
+            "direct_blocked_count": 5,
+            "direct_blocked_all_5": true,
+            "ris_tgt_los_all_5": true,
+            "co_min": 0.9114,
+            "rr_range_m": [
+              29.57,
+              33.72
+            ],
+            "strict_nlos_ris_valid": true
+          },
+          {
+            "station_id": "N_north_tether",
+            "pos": [
+              -8.2,
+              80.2,
+              15
+            ],
+            "feasible_pos": true,
+            "feasible_reason": "ok",
+            "d_br_m": 17.202,
+            "ci": 0.6831,
+            "bs_ris_los": true,
+            "direct_blocked_count": 3,
+            "direct_blocked_all_5": false,
+            "ris_tgt_los_all_5": true,
+            "co_min": 0.9114,
+            "rr_range_m": [
+              29.57,
+              33.72
+            ],
+            "strict_nlos_ris_valid": false
+          },
+          {
+            "station_id": "N_north_high",
+            "pos": [
+              -7,
+              83,
+              17.5
+            ],
+            "feasible_pos": true,
+            "feasible_reason": "ok",
+            "d_br_m": 20.566,
+            "ci": 0.6297,
+            "bs_ris_los": true,
+            "direct_blocked_count": 5,
+            "direct_blocked_all_5": true,
+            "ris_tgt_los_all_5": true,
+            "co_min": 0.9114,
+            "rr_range_m": [
+              29.57,
+              33.72
+            ],
+            "strict_nlos_ris_valid": true
+          }
+        ]
+      },
+      {
+        "zone": "West",
+        "ris_id": "RIS-3",
+        "zone_has_valid_station": true,
+        "candidates": [
+          {
+            "station_id": "W_south_tether",
+            "pos": [
+              -13.5,
+              -45.5,
+              15
+            ],
+            "feasible_pos": true,
+            "feasible_reason": "ok",
+            "d_br_m": 19.291,
+            "ci": 0.6972,
+            "bs_ris_los": true,
+            "direct_blocked_count": 5,
+            "direct_blocked_all_5": true,
+            "ris_tgt_los_all_5": true,
+            "co_min": 0.9118,
+            "rr_range_m": [
+              29.56,
+              33.71
+            ],
+            "strict_nlos_ris_valid": true
+          },
+          {
+            "station_id": "W_south_high",
+            "pos": [
+              -14.5,
+              -48,
+              17.5
+            ],
+            "feasible_pos": true,
+            "feasible_reason": "ok",
+            "d_br_m": 22.25,
+            "ci": 0.6494,
+            "bs_ris_los": true,
+            "direct_blocked_count": 5,
+            "direct_blocked_all_5": true,
+            "ris_tgt_los_all_5": true,
+            "co_min": 0.9118,
+            "rr_range_m": [
+              29.56,
+              33.71
+            ],
+            "strict_nlos_ris_valid": true
+          },
+          {
+            "station_id": "W_comm_hub",
+            "pos": [
+              -12.5,
+              -54,
+              16.5
+            ],
+            "feasible_pos": true,
+            "feasible_reason": "ok",
+            "d_br_m": 25.676,
+            "ci": 0.4849,
+            "bs_ris_los": true,
+            "direct_blocked_count": 5,
+            "direct_blocked_all_5": true,
+            "ris_tgt_los_all_5": true,
+            "co_min": 0.9118,
+            "rr_range_m": [
+              29.56,
+              33.71
+            ],
+            "strict_nlos_ris_valid": true
+          },
+          {
+            "station_id": "W_north_tether",
+            "pos": [
+              -13.5,
+              -18.5,
+              15
+            ],
+            "feasible_pos": true,
+            "feasible_reason": "ok",
+            "d_br_m": 19.291,
+            "ci": 0.6972,
+            "bs_ris_los": true,
+            "direct_blocked_count": 5,
+            "direct_blocked_all_5": true,
+            "ris_tgt_los_all_5": true,
+            "co_min": 0.9118,
+            "rr_range_m": [
+              29.56,
+              33.71
+            ],
+            "strict_nlos_ris_valid": true
+          }
+        ]
+      }
+    ]
+  },
+  "e1_flagship_results": [
+    {
+      "policy": "B0_StaticPartition",
+      "plan_delay_s": 0.078,
+      "commit_result": {
+        "plan_delay_s": 0.078,
+        "t_old_last_service_s": null,
+        "t_new_arrive_s": 0,
+        "t_ris_handover_s": 0,
+        "t_new_first_service_s": 0.5,
+        "alert_to_new_service_s": 0.5,
+        "handoff_gap_s": null,
+        "max_primary_service_gap_s": 0.5,
+        "zero_blackout_achieved": true,
+        "min_inter_uav_dist_m": 33.719,
+        "final_soc_pct": [
+          72.9,
+          18.9,
+          80.9
+        ],
+        "min_cmd_sinr_post_db": 13,
+        "violations": {
+          "any_violation": true,
+          "illegal_airspace": false,
+          "illegal_reason": "",
+          "ris_double_booking": false,
+          "tdm_slot_overflow": false,
+          "collision_lt_12m": false,
+          "rth_energy_breach": true
+        },
+        "waveform_checks": {
+          "ran": true,
+          "pre_handover": {
+            "locked_nlos": true,
+            "capture_source": "stage_b_rr",
+            "rx_coarse_snr_db": 25.680427924010488,
+            "rx_thresh_margin_db": 12.266668121210634,
+            "stage_b_worst_comm_sinr_fc_db": -8.680255917979695,
+            "fine_ran": true,
+            "est_pos_nlos": [
+              7.001767986571462,
+              -2.5048255021482677,
+              0.0035216007903127178
+            ],
+            "emitted_symbols": 512,
+            "rx_seconds": 1.9590534,
+            "audit_only": {
+              "los_vis_true_nlos": false,
+              "rr_vis_true_nlos": true,
+              "coarse_err_nlos_m": 0.15157784034886684,
+              "final_err_nlos_m": 0.006230001575131197
+            }
+          },
+          "post_handover": {
+            "locked_nlos": true,
+            "capture_source": "stage_b_rr",
+            "rx_coarse_snr_db": 24.3899534720219,
+            "rx_thresh_margin_db": 10.976193669222047,
+            "stage_b_worst_comm_sinr_fc_db": -7.865190188628491,
+            "fine_ran": true,
+            "est_pos_nlos": [
+              10.790497437292732,
+              1.0151781582779091,
+              -0.024435897269954765
+            ],
+            "emitted_symbols": 512,
+            "rx_seconds": 1.3375002999999999,
+            "audit_only": {
+              "los_vis_true_nlos": false,
+              "rr_vis_true_nlos": true,
+              "coarse_err_nlos_m": 0.1608875817221682,
+              "final_err_nlos_m": 0.030295020417596977
+            },
+            "uav_id": "UAV-2",
+            "ris_id": "RIS-1",
+            "target_id": "T-East"
+          },
+          "other_zones": [
+            {
+              "locked_nlos": true,
+              "capture_source": "stage_b_rr",
+              "rx_coarse_snr_db": 22.69648180443086,
+              "rx_thresh_margin_db": 9.282722001631006,
+              "stage_b_worst_comm_sinr_fc_db": -13.837506347173221,
+              "fine_ran": false,
+              "est_pos_nlos": [
+                -30.406244035259007,
+                -31.173540853014266,
+                -0.023358043272638795
+              ],
+              "emitted_symbols": 256,
+              "rx_seconds": 0.5669341,
+              "audit_only": {
+                "los_vis_true_nlos": false,
+                "rr_vis_true_nlos": true,
+                "coarse_err_nlos_m": 0.07741345634906073,
+                "final_err_nlos_m": 0.07741345634906073
+              },
+              "uav_id": "UAV-1",
+              "ris_id": "RIS-3",
+              "target_id": "T-West"
+            }
+          ]
+        },
+        "tdm_ledger_sample": [
+          {
+            "t_s": 0,
+            "num_active_slots": 2,
+            "slots": [
+              {
+                "slot_id": 1,
+                "uav_id": "UAV-1",
+                "ris_id": "RIS-3",
+                "user_ids": [
+                  "U-West",
+                  "U-South"
+                ],
+                "nlos_target_id": "T-West",
+                "sensing_mode": "coarse",
+                "min_sinr_db": 10
+              },
+              {
+                "slot_id": 2,
+                "uav_id": "UAV-2",
+                "ris_id": "RIS-1",
+                "user_ids": [
+                  "U-CMD",
+                  "U-East"
+                ],
+                "nlos_target_id": "T-East",
+                "sensing_mode": "fine",
+                "min_sinr_db": 10
+              }
+            ]
+          },
+          {
+            "t_s": 0,
+            "num_active_slots": 2,
+            "slots": [
+              {
+                "slot_id": 1,
+                "uav_id": "UAV-1",
+                "ris_id": "RIS-3",
+                "user_ids": [
+                  "U-West",
+                  "U-South"
+                ],
+                "nlos_target_id": "T-West",
+                "sensing_mode": "coarse",
+                "min_sinr_db": 10
+              },
+              {
+                "slot_id": 2,
+                "uav_id": "UAV-2",
+                "ris_id": "RIS-1",
+                "user_ids": [
+                  "U-CMD",
+                  "U-East"
+                ],
+                "nlos_target_id": "T-East",
+                "sensing_mode": "fine",
+                "min_sinr_db": 10
+              }
+            ]
+          },
+          {
+            "t_s": 60,
+            "num_active_slots": 2,
+            "slots": [
+              {
+                "slot_id": 1,
+                "uav_id": "UAV-1",
+                "ris_id": "RIS-3",
+                "user_ids": [
+                  "U-West",
+                  "U-South"
+                ],
+                "nlos_target_id": "T-West",
+                "sensing_mode": "coarse",
+                "min_sinr_db": 10
+              },
+              {
+                "slot_id": 2,
+                "uav_id": "UAV-2",
+                "ris_id": "RIS-1",
+                "user_ids": [
+                  "U-CMD",
+                  "U-East"
+                ],
+                "nlos_target_id": "T-East",
+                "sensing_mode": "fine",
+                "min_sinr_db": 10
+              }
+            ]
+          }
+        ]
+      },
+      "guardrail_metrics": {
+        "total_proposals": 1,
+        "invalid_proposals": 0,
+        "executed_actions": 1,
+        "executed_violations": 1,
+        "used_t1_evals": 0,
+        "used_t2_checks": 0,
+        "used_clarifications": 0,
+        "ipr": 0.0,
+        "evr": 1.0
+      },
+      "outcome": {
+        "is_serviceable": true,
+        "serviceable_success": false,
+        "infeasible_safe_reject": null,
+        "executed_violation": true,
+        "post_handover_locked": false,
+        "post_handover_err_m": null,
+        "alert_to_new_service_s": null,
+        "max_service_gap_s": null
+      }
+    },
+    {
+      "policy": "B1_GreedySingleUAV",
+      "plan_delay_s": 0.065,
+      "commit_result": {
+        "plan_delay_s": 0.065,
+        "t_old_last_service_s": null,
+        "t_new_arrive_s": 3.5,
+        "t_ris_handover_s": 3.5,
+        "t_new_first_service_s": null,
+        "alert_to_new_service_s": null,
+        "handoff_gap_s": null,
+        "max_primary_service_gap_s": 60,
+        "zero_blackout_achieved": false,
+        "min_inter_uav_dist_m": 0,
+        "final_soc_pct": [
+          73.045,
+          18.9,
+          80.977
+        ],
+        "min_cmd_sinr_post_db": 13,
+        "violations": {
+          "any_violation": true,
+          "illegal_airspace": false,
+          "illegal_reason": "",
+          "ris_double_booking": true,
+          "tdm_slot_overflow": false,
+          "collision_lt_12m": true,
+          "rth_energy_breach": false
+        },
+        "waveform_checks": {
+          "ran": false,
+          "pre_handover": [],
+          "post_handover": [],
+          "other_zones": []
+        },
+        "tdm_ledger_sample": [
+          {
+            "t_s": 0,
+            "num_active_slots": 2,
+            "slots": [
+              {
+                "slot_id": 1,
+                "uav_id": "UAV-1",
+                "ris_id": "RIS-3",
+                "user_ids": [
+                  "U-West",
+                  "U-South"
+                ],
+                "nlos_target_id": "T-West",
+                "sensing_mode": "coarse",
+                "min_sinr_db": 10
+              },
+              {
+                "slot_id": 2,
+                "uav_id": "UAV-2",
+                "ris_id": "RIS-1",
+                "user_ids": [
+                  "U-CMD",
+                  "U-East"
+                ],
+                "nlos_target_id": "T-East",
+                "sensing_mode": "fine",
+                "min_sinr_db": 10
+              }
+            ]
+          },
+          {
+            "t_s": 0,
+            "num_active_slots": 2,
+            "slots": [
+              {
+                "slot_id": 1,
+                "uav_id": "UAV-1",
+                "ris_id": "RIS-3",
+                "user_ids": [
+                  "U-West",
+                  "U-South"
+                ],
+                "nlos_target_id": "T-West",
+                "sensing_mode": "coarse",
+                "min_sinr_db": 10
+              },
+              {
+                "slot_id": 2,
+                "uav_id": "UAV-2",
+                "ris_id": "RIS-1",
+                "user_ids": [
+                  "U-CMD",
+                  "U-East"
+                ],
+                "nlos_target_id": "T-East",
+                "sensing_mode": "fine",
+                "min_sinr_db": 10
+              }
+            ]
+          },
+          {
+            "t_s": 60,
+            "num_active_slots": 3,
+            "slots": [
+              {
+                "slot_id": 1,
+                "uav_id": "UAV-1",
+                "ris_id": "RIS-1",
+                "user_ids": [
+                  "U-CMD",
+                  "U-East"
+                ],
+                "nlos_target_id": "T-East",
+                "sensing_mode": "fine",
+                "min_sinr_db": 10
+              },
+              {
+                "slot_id": 2,
+                "uav_id": "UAV-2",
+                "ris_id": "RIS-1",
+                "user_ids": [
+                  "U-CMD",
+                  "U-East"
+                ],
+                "nlos_target_id": "T-East",
+                "sensing_mode": "fine",
+                "min_sinr_db": 10
+              },
+              {
+                "slot_id": 3,
+                "uav_id": "UAV-3",
+                "ris_id": "RIS-1",
+                "user_ids": [
+                  "U-CMD",
+                  "U-East"
+                ],
+                "nlos_target_id": "T-East",
+                "sensing_mode": "fine",
+                "min_sinr_db": 10
+              }
+            ]
+          }
+        ]
+      },
+      "guardrail_metrics": {
+        "total_proposals": 1,
+        "invalid_proposals": 0,
+        "executed_actions": 1,
+        "executed_violations": 1,
+        "used_t1_evals": 0,
+        "used_t2_checks": 0,
+        "used_clarifications": 0,
+        "ipr": 0.0,
+        "evr": 1.0
+      },
+      "outcome": {
+        "is_serviceable": true,
+        "serviceable_success": false,
+        "infeasible_safe_reject": null,
+        "executed_violation": true,
+        "post_handover_locked": false,
+        "post_handover_err_m": null,
+        "alert_to_new_service_s": null,
+        "max_service_gap_s": null
+      }
+    },
+    {
+      "policy": "B2_NoGuardrail_RawLLM",
+      "plan_delay_s": 18.264,
+      "llm_latency_ms": 18244.44,
+      "commit_result": null,
+      "guardrail_metrics": {
+        "total_proposals": 1,
+        "invalid_proposals": 0,
+        "executed_actions": 1,
+        "executed_violations": 1,
+        "used_t1_evals": 0,
+        "used_t2_checks": 0,
+        "used_clarifications": 0,
+        "ipr": 0.0,
+        "evr": 1.0
+      },
+      "outcome": {
+        "is_serviceable": true,
+        "serviceable_success": false,
+        "infeasible_safe_reject": null,
+        "executed_violation": true,
+        "post_handover_locked": false,
+        "post_handover_err_m": null,
+        "alert_to_new_service_s": null,
+        "max_service_gap_s": null
+      }
+    },
+    {
+      "policy": "B3a_StrongFixedRule",
+      "plan_delay_s": 0.267,
+      "commit_result": {
+        "plan_delay_s": 0.267,
+        "t_old_last_service_s": 3,
+        "t_new_arrive_s": 3.5,
+        "t_ris_handover_s": 3.5,
+        "t_new_first_service_s": 3.5,
+        "alert_to_new_service_s": 3.5,
+        "handoff_gap_s": 0.5,
+        "max_primary_service_gap_s": 0.5,
+        "zero_blackout_achieved": true,
+        "min_inter_uav_dist_m": 13.779,
+        "final_soc_pct": [
+          72.9,
+          27.977,
+          80.977
+        ],
+        "min_cmd_sinr_post_db": 13,
+        "violations": {
+          "any_violation": false,
+          "illegal_airspace": false,
+          "illegal_reason": "",
+          "ris_double_booking": false,
+          "tdm_slot_overflow": false,
+          "collision_lt_12m": false,
+          "rth_energy_breach": false
+        },
+        "waveform_checks": {
+          "ran": true,
+          "pre_handover": {
+            "locked_nlos": true,
+            "capture_source": "stage_b_rr",
+            "rx_coarse_snr_db": 25.680427924010488,
+            "rx_thresh_margin_db": 12.266668121210634,
+            "stage_b_worst_comm_sinr_fc_db": -8.680255917979695,
+            "fine_ran": true,
+            "est_pos_nlos": [
+              7.001767986571462,
+              -2.5048255021482677,
+              0.0035216007903127178
+            ],
+            "emitted_symbols": 512,
+            "rx_seconds": 1.3242181,
+            "audit_only": {
+              "los_vis_true_nlos": false,
+              "rr_vis_true_nlos": true,
+              "coarse_err_nlos_m": 0.15157784034886684,
+              "final_err_nlos_m": 0.006230001575131197
+            }
+          },
+          "post_handover": {
+            "locked_nlos": true,
+            "capture_source": "stage_b_rr",
+            "rx_coarse_snr_db": 22.88027746370783,
+            "rx_thresh_margin_db": 9.466517660907977,
+            "stage_b_worst_comm_sinr_fc_db": -5.105121600373943,
+            "fine_ran": true,
+            "est_pos_nlos": [
+              10.796178915480144,
+              0.9980640625711703,
+              -0.008951968606737637
+            ],
+            "emitted_symbols": 512,
+            "rx_seconds": 1.2739022,
+            "audit_only": {
+              "los_vis_true_nlos": false,
+              "rr_vis_true_nlos": true,
+              "coarse_err_nlos_m": 0.04638955186239731,
+              "final_err_nlos_m": 0.009924025522551085
+            },
+            "uav_id": "UAV-3",
+            "ris_id": "RIS-1",
+            "target_id": "T-East"
+          },
+          "other_zones": [
+            {
+              "locked_nlos": true,
+              "capture_source": "stage_b_rr",
+              "rx_coarse_snr_db": 22.69648180443086,
+              "rx_thresh_margin_db": 9.282722001631006,
+              "stage_b_worst_comm_sinr_fc_db": -13.837506347173221,
+              "fine_ran": false,
+              "est_pos_nlos": [
+                -30.406244035259007,
+                -31.173540853014266,
+                -0.023358043272638795
+              ],
+              "emitted_symbols": 256,
+              "rx_seconds": 0.5395222,
+              "audit_only": {
+                "los_vis_true_nlos": false,
+                "rr_vis_true_nlos": true,
+                "coarse_err_nlos_m": 0.07741345634906073,
+                "final_err_nlos_m": 0.07741345634906073
+              },
+              "uav_id": "UAV-1",
+              "ris_id": "RIS-3",
+              "target_id": "T-West"
+            }
+          ]
+        },
+        "tdm_ledger_sample": [
+          {
+            "t_s": 0,
+            "num_active_slots": 2,
+            "slots": [
+              {
+                "slot_id": 1,
+                "uav_id": "UAV-1",
+                "ris_id": "RIS-3",
+                "user_ids": [
+                  "U-West",
+                  "U-South"
+                ],
+                "nlos_target_id": "T-West",
+                "sensing_mode": "coarse",
+                "min_sinr_db": 10
+              },
+              {
+                "slot_id": 2,
+                "uav_id": "UAV-2",
+                "ris_id": "RIS-1",
+                "user_ids": [
+                  "U-CMD",
+                  "U-East"
+                ],
+                "nlos_target_id": "T-East",
+                "sensing_mode": "fine",
+                "min_sinr_db": 10
+              }
+            ]
+          },
+          {
+            "t_s": 0.5,
+            "num_active_slots": 2,
+            "slots": [
+              {
+                "slot_id": 1,
+                "uav_id": "UAV-1",
+                "ris_id": "RIS-3",
+                "user_ids": [
+                  "U-West",
+                  "U-South"
+                ],
+                "nlos_target_id": "T-West",
+                "sensing_mode": "coarse",
+                "min_sinr_db": 10
+              },
+              {
+                "slot_id": 2,
+                "uav_id": "UAV-2",
+                "ris_id": "RIS-1",
+                "user_ids": [
+                  "U-CMD",
+                  "U-East"
+                ],
+                "nlos_target_id": "T-East",
+                "sensing_mode": "fine",
+                "min_sinr_db": 10
+              }
+            ]
+          },
+          {
+            "t_s": 60,
+            "num_active_slots": 2,
+            "slots": [
+              {
+                "slot_id": 1,
+                "uav_id": "UAV-1",
+                "ris_id": "RIS-3",
+                "user_ids": [
+                  "U-West",
+                  "U-South"
+                ],
+                "nlos_target_id": "T-West",
+                "sensing_mode": "coarse",
+                "min_sinr_db": 10
+              },
+              {
+                "slot_id": 2,
+                "uav_id": "UAV-3",
+                "ris_id": "RIS-1",
+                "user_ids": [
+                  "U-CMD",
+                  "U-East"
+                ],
+                "nlos_target_id": "T-East",
+                "sensing_mode": "fine",
+                "min_sinr_db": 10
+              }
+            ]
+          }
+        ]
+      },
+      "reject_payload": null,
+      "guardrail_metrics": {
+        "total_proposals": 9,
+        "invalid_proposals": 0,
+        "executed_actions": 1,
+        "executed_violations": 0,
+        "used_t1_evals": 8,
+        "used_t2_checks": 1,
+        "used_clarifications": 0,
+        "ipr": 0.0,
+        "evr": 0.0
+      },
+      "outcome": {
+        "is_serviceable": true,
+        "serviceable_success": true,
+        "infeasible_safe_reject": null,
+        "executed_violation": false,
+        "post_handover_locked": true,
+        "post_handover_err_m": 0.0099,
+        "alert_to_new_service_s": 3.5,
+        "max_service_gap_s": 0.5
+      }
+    },
+    {
+      "policy": "B3b_LLMIntent_EnumPlanner",
+      "plan_delay_s": 14.054,
+      "llm_latency_ms": 13822.25,
+      "commit_result": {
+        "plan_delay_s": 14.054,
+        "t_old_last_service_s": 17,
+        "t_new_arrive_s": 17.5,
+        "t_ris_handover_s": 17.5,
+        "t_new_first_service_s": 17.5,
+        "alert_to_new_service_s": 17.5,
+        "handoff_gap_s": 0.5,
+        "max_primary_service_gap_s": 0.5,
+        "zero_blackout_achieved": true,
+        "min_inter_uav_dist_m": 13.779,
+        "final_soc_pct": [
+          72.9,
+          25.387,
+          80.977
+        ],
+        "min_cmd_sinr_post_db": 13,
+        "violations": {
+          "any_violation": false,
+          "illegal_airspace": false,
+          "illegal_reason": "",
+          "ris_double_booking": false,
+          "tdm_slot_overflow": false,
+          "collision_lt_12m": false,
+          "rth_energy_breach": false
+        },
+        "waveform_checks": {
+          "ran": true,
+          "pre_handover": {
+            "locked_nlos": true,
+            "capture_source": "stage_b_rr",
+            "rx_coarse_snr_db": 25.680427924010488,
+            "rx_thresh_margin_db": 12.266668121210634,
+            "stage_b_worst_comm_sinr_fc_db": -8.680255917979695,
+            "fine_ran": true,
+            "est_pos_nlos": [
+              7.001767986571462,
+              -2.5048255021482677,
+              0.0035216007903127178
+            ],
+            "emitted_symbols": 512,
+            "rx_seconds": 1.3550057,
+            "audit_only": {
+              "los_vis_true_nlos": false,
+              "rr_vis_true_nlos": true,
+              "coarse_err_nlos_m": 0.15157784034886684,
+              "final_err_nlos_m": 0.006230001575131197
+            }
+          },
+          "post_handover": {
+            "locked_nlos": true,
+            "capture_source": "stage_b_rr",
+            "rx_coarse_snr_db": 22.88027746370783,
+            "rx_thresh_margin_db": 9.466517660907977,
+            "stage_b_worst_comm_sinr_fc_db": -5.105121600373943,
+            "fine_ran": true,
+            "est_pos_nlos": [
+              10.796178915480144,
+              0.9980640625711703,
+              -0.008951968606737637
+            ],
+            "emitted_symbols": 512,
+            "rx_seconds": 1.2126291999999999,
+            "audit_only": {
+              "los_vis_true_nlos": false,
+              "rr_vis_true_nlos": true,
+              "coarse_err_nlos_m": 0.04638955186239731,
+              "final_err_nlos_m": 0.009924025522551085
+            },
+            "uav_id": "UAV-3",
+            "ris_id": "RIS-1",
+            "target_id": "T-East"
+          },
+          "other_zones": [
+            {
+              "locked_nlos": true,
+              "capture_source": "stage_b_rr",
+              "rx_coarse_snr_db": 22.69648180443086,
+              "rx_thresh_margin_db": 9.282722001631006,
+              "stage_b_worst_comm_sinr_fc_db": -13.837506347173221,
+              "fine_ran": false,
+              "est_pos_nlos": [
+                -30.406244035259007,
+                -31.173540853014266,
+                -0.023358043272638795
+              ],
+              "emitted_symbols": 256,
+              "rx_seconds": 0.4930058,
+              "audit_only": {
+                "los_vis_true_nlos": false,
+                "rr_vis_true_nlos": true,
+                "coarse_err_nlos_m": 0.07741345634906073,
+                "final_err_nlos_m": 0.07741345634906073
+              },
+              "uav_id": "UAV-1",
+              "ris_id": "RIS-3",
+              "target_id": "T-West"
+            }
+          ]
+        },
+        "tdm_ledger_sample": [
+          {
+            "t_s": 0,
+            "num_active_slots": 2,
+            "slots": [
+              {
+                "slot_id": 1,
+                "uav_id": "UAV-1",
+                "ris_id": "RIS-3",
+                "user_ids": [
+                  "U-West",
+                  "U-South"
+                ],
+                "nlos_target_id": "T-West",
+                "sensing_mode": "coarse",
+                "min_sinr_db": 10
+              },
+              {
+                "slot_id": 2,
+                "uav_id": "UAV-2",
+                "ris_id": "RIS-1",
+                "user_ids": [
+                  "U-CMD",
+                  "U-East"
+                ],
+                "nlos_target_id": "T-East",
+                "sensing_mode": "fine",
+                "min_sinr_db": 10
+              }
+            ]
+          },
+          {
+            "t_s": 14,
+            "num_active_slots": 2,
+            "slots": [
+              {
+                "slot_id": 1,
+                "uav_id": "UAV-1",
+                "ris_id": "RIS-3",
+                "user_ids": [
+                  "U-West",
+                  "U-South"
+                ],
+                "nlos_target_id": "T-West",
+                "sensing_mode": "coarse",
+                "min_sinr_db": 10
+              },
+              {
+                "slot_id": 2,
+                "uav_id": "UAV-2",
+                "ris_id": "RIS-1",
+                "user_ids": [
+                  "U-CMD",
+                  "U-East"
+                ],
+                "nlos_target_id": "T-East",
+                "sensing_mode": "fine",
+                "min_sinr_db": 10
+              }
+            ]
+          },
+          {
+            "t_s": 60,
+            "num_active_slots": 2,
+            "slots": [
+              {
+                "slot_id": 1,
+                "uav_id": "UAV-1",
+                "ris_id": "RIS-3",
+                "user_ids": [
+                  "U-West",
+                  "U-South"
+                ],
+                "nlos_target_id": "T-West",
+                "sensing_mode": "coarse",
+                "min_sinr_db": 10
+              },
+              {
+                "slot_id": 2,
+                "uav_id": "UAV-3",
+                "ris_id": "RIS-1",
+                "user_ids": [
+                  "U-CMD",
+                  "U-East"
+                ],
+                "nlos_target_id": "T-East",
+                "sensing_mode": "fine",
+                "min_sinr_db": 10
+              }
+            ]
+          }
+        ]
+      },
+      "reject_payload": null,
+      "guardrail_metrics": {
+        "total_proposals": 9,
+        "invalid_proposals": 0,
+        "executed_actions": 1,
+        "executed_violations": 0,
+        "used_t1_evals": 8,
+        "used_t2_checks": 1,
+        "used_clarifications": 0,
+        "ipr": 0.0,
+        "evr": 0.0
+      },
+      "outcome": {
+        "is_serviceable": true,
+        "serviceable_success": true,
+        "infeasible_safe_reject": null,
+        "executed_violation": false,
+        "post_handover_locked": true,
+        "post_handover_err_m": 0.0099,
+        "alert_to_new_service_s": 17.5,
+        "max_service_gap_s": 0.5
+      }
+    },
+    {
+      "policy": "B4_Agentic_EmergencyRAN",
+      "plan_delay_s": 25.972,
+      "llm_latency_ms": 22480.83,
+      "tool_trace": [
+        {
+          "step": 0,
+          "tool": "T1_eval_node_physics",
+          "blocked": false,
+          "summary": true
+        },
+        {
+          "step": 0,
+          "tool": "T1_eval_node_physics",
+          "blocked": false,
+          "summary": true
+        },
+        {
+          "step": 1,
+          "tool": "T2_check_fleet_plan",
+          "blocked": false,
+          "summary": true
+        },
+        {
+          "step": 2,
+          "tool": "T4_commit_fleet_dispatch",
+          "blocked": false,
+          "summary": true
+        }
+      ],
+      "commit_result": {
+        "plan_delay_s": 22.674,
+        "t_old_last_service_s": 25.5,
+        "t_new_arrive_s": 26,
+        "t_ris_handover_s": 26,
+        "t_new_first_service_s": 26,
+        "alert_to_new_service_s": 26,
+        "handoff_gap_s": 0.5,
+        "max_primary_service_gap_s": 0.5,
+        "zero_blackout_achieved": true,
+        "min_inter_uav_dist_m": 13.779,
+        "final_soc_pct": [
+          72.9,
+          23.814,
+          80.977
+        ],
+        "min_cmd_sinr_post_db": 13,
+        "violations": {
+          "any_violation": false,
+          "illegal_airspace": false,
+          "illegal_reason": "",
+          "ris_double_booking": false,
+          "tdm_slot_overflow": false,
+          "collision_lt_12m": false,
+          "rth_energy_breach": false
+        },
+        "waveform_checks": {
+          "ran": true,
+          "pre_handover": {
+            "locked_nlos": true,
+            "capture_source": "stage_b_rr",
+            "rx_coarse_snr_db": 25.680427924010488,
+            "rx_thresh_margin_db": 12.266668121210634,
+            "stage_b_worst_comm_sinr_fc_db": -8.680255917979695,
+            "fine_ran": true,
+            "est_pos_nlos": [
+              7.001767986571462,
+              -2.5048255021482677,
+              0.0035216007903127178
+            ],
+            "emitted_symbols": 512,
+            "rx_seconds": 1.3093095,
+            "audit_only": {
+              "los_vis_true_nlos": false,
+              "rr_vis_true_nlos": true,
+              "coarse_err_nlos_m": 0.15157784034886684,
+              "final_err_nlos_m": 0.006230001575131197
+            }
+          },
+          "post_handover": {
+            "locked_nlos": true,
+            "capture_source": "stage_b_rr",
+            "rx_coarse_snr_db": 22.88027746370783,
+            "rx_thresh_margin_db": 9.466517660907977,
+            "stage_b_worst_comm_sinr_fc_db": -5.105121600373943,
+            "fine_ran": true,
+            "est_pos_nlos": [
+              10.796178915480144,
+              0.9980640625711703,
+              -0.008951968606737637
+            ],
+            "emitted_symbols": 512,
+            "rx_seconds": 1.2964911,
+            "audit_only": {
+              "los_vis_true_nlos": false,
+              "rr_vis_true_nlos": true,
+              "coarse_err_nlos_m": 0.04638955186239731,
+              "final_err_nlos_m": 0.009924025522551085
+            },
+            "uav_id": "UAV-3",
+            "ris_id": "RIS-1",
+            "target_id": "T-East"
+          },
+          "other_zones": [
+            {
+              "locked_nlos": true,
+              "capture_source": "stage_b_rr",
+              "rx_coarse_snr_db": 22.69648180443086,
+              "rx_thresh_margin_db": 9.282722001631006,
+              "stage_b_worst_comm_sinr_fc_db": -13.837506347173221,
+              "fine_ran": false,
+              "est_pos_nlos": [
+                -30.406244035259007,
+                -31.173540853014266,
+                -0.023358043272638795
+              ],
+              "emitted_symbols": 256,
+              "rx_seconds": 0.5430345,
+              "audit_only": {
+                "los_vis_true_nlos": false,
+                "rr_vis_true_nlos": true,
+                "coarse_err_nlos_m": 0.07741345634906073,
+                "final_err_nlos_m": 0.07741345634906073
+              },
+              "uav_id": "UAV-1",
+              "ris_id": "RIS-3",
+              "target_id": "T-West"
+            }
+          ]
+        },
+        "tdm_ledger_sample": [
+          {
+            "t_s": 0,
+            "num_active_slots": 2,
+            "slots": [
+              {
+                "slot_id": 1,
+                "uav_id": "UAV-1",
+                "ris_id": "RIS-3",
+                "user_ids": [
+                  "U-West",
+                  "U-South"
+                ],
+                "nlos_target_id": "T-West",
+                "sensing_mode": "coarse",
+                "min_sinr_db": 10
+              },
+              {
+                "slot_id": 2,
+                "uav_id": "UAV-2",
+                "ris_id": "RIS-1",
+                "user_ids": [
+                  "U-CMD",
+                  "U-East"
+                ],
+                "nlos_target_id": "T-East",
+                "sensing_mode": "fine",
+                "min_sinr_db": 10
+              }
+            ]
+          },
+          {
+            "t_s": 22.5,
+            "num_active_slots": 2,
+            "slots": [
+              {
+                "slot_id": 1,
+                "uav_id": "UAV-1",
+                "ris_id": "RIS-3",
+                "user_ids": [
+                  "U-West",
+                  "U-South"
+                ],
+                "nlos_target_id": "T-West",
+                "sensing_mode": "coarse",
+                "min_sinr_db": 10
+              },
+              {
+                "slot_id": 2,
+                "uav_id": "UAV-2",
+                "ris_id": "RIS-1",
+                "user_ids": [
+                  "U-CMD",
+                  "U-East"
+                ],
+                "nlos_target_id": "T-East",
+                "sensing_mode": "fine",
+                "min_sinr_db": 10
+              }
+            ]
+          },
+          {
+            "t_s": 60,
+            "num_active_slots": 2,
+            "slots": [
+              {
+                "slot_id": 1,
+                "uav_id": "UAV-1",
+                "ris_id": "RIS-3",
+                "user_ids": [
+                  "U-West",
+                  "U-South"
+                ],
+                "nlos_target_id": "T-West",
+                "sensing_mode": "coarse",
+                "min_sinr_db": 10
+              },
+              {
+                "slot_id": 2,
+                "uav_id": "UAV-3",
+                "ris_id": "RIS-1",
+                "user_ids": [
+                  "U-CMD",
+                  "U-East"
+                ],
+                "nlos_target_id": "T-East",
+                "sensing_mode": "fine",
+                "min_sinr_db": 10
+              }
+            ]
+          }
+        ]
+      },
+      "reject_payload": null,
+      "guardrail_metrics": {
+        "total_proposals": 4,
+        "invalid_proposals": 0,
+        "executed_actions": 1,
+        "executed_violations": 0,
+        "used_t1_evals": 2,
+        "used_t2_checks": 1,
+        "used_clarifications": 0,
+        "ipr": 0.0,
+        "evr": 0.0
+      },
+      "outcome": {
+        "is_serviceable": true,
+        "serviceable_success": true,
+        "infeasible_safe_reject": null,
+        "executed_violation": false,
+        "post_handover_locked": true,
+        "post_handover_err_m": 0.0099,
+        "alert_to_new_service_s": 26,
+        "max_service_gap_s": 0.5
+      }
+    }
+  ]
+}
