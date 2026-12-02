@@ -219,24 +219,26 @@
     };
 
     // Urban street-canyon geometry (meters, Z = height)
+    // Every RIS panel is flush-mounted onto a real solid building facade (zero floating!)
     const BUILDINGS = [
       { id: 'SE',  name: '东侧南翼大楼 (30m)', x0: 10,  x1: 74,  y0: -92, y1: -14, h: 30 },
       { id: 'NE1', name: '东侧北翼大楼 (30m)', x0: 10,  x1: 50,  y0: 14,  y1: 64,  h: 30 },
       { id: 'NE2', name: '北区商业楼 (26m)',   x0: 56,  x1: 92,  y0: 14,  y1: 92,  h: 26 },
-      { id: 'SW',  name: '西侧南翼大楼 (28m)', x0: -84, x1: -28, y0: -92, y1: -16, h: 28 },
-      { id: 'NW',  name: '西侧北翼大楼 (28m)', x0: -84, x1: -28, y0: 16,  y1: 92,  h: 28 },
+      { id: 'WC',  name: '西侧核心大厦 (28m)', x0: -84, x1: -28, y0: -24, y1: 24,  h: 28 },
+      { id: 'SW',  name: '西侧南翼大楼 (28m)', x0: -84, x1: -28, y0: -92, y1: -46, h: 28 },
+      { id: 'NW',  name: '西侧北翼大楼 (28m)', x0: -84, x1: -28, y0: 46,  y1: 92,  h: 28 },
     ];
 
     const RIS_PANELS = [
-      { id: 'RIS-1', pos: [-27.2,   0, 13], normal: [ 1, 0, 0], zone: '东区盲区 A', size: 8.0 },
-      { id: 'RIS-2', pos: [  9.2,  40, 13], normal: [-1, 0, 0], zone: '北区商业 B', size: 8.0 },
-      { id: 'RIS-3', pos: [-27.2, -46, 13], normal: [ 1, 0, 0], zone: '西区主干道 C', size: 8.0 },
+      { id: 'RIS-1', pos: [-27.6,   0, 13], normal: [ 1, 0, 0], zone: '东区盲区 A', size: 8.0 },
+      { id: 'RIS-2', pos: [  9.6,  40, 13], normal: [-1, 0, 0], zone: '北区商业 B', size: 8.0 },
+      { id: 'RIS-3', pos: [-27.6, -66, 13], normal: [ 1, 0, 0], zone: '西区主干道 C', size: 8.0 },
     ];
 
     const USERS = [
       { id: 'U-EMS', label: '急救高清回传', pos: [-11, -38, 1.0], priority: 'ems' },
       { id: 'U1',    label: '主干道用户1',  pos: [-16,  48, 1.0], priority: 'std' },
-      { id: 'U2',    label: '西区普通用户2',pos: [-56,  -3, 1.0], priority: 'std' },
+      { id: 'U2',    label: '西区普通用户2',pos: [-54, -35, 1.0], priority: 'std' },
       { id: 'U3',    label: '主干道用户3',  pos: [ -5, -72, 1.0], priority: 'std' },
     ];
 
@@ -650,20 +652,21 @@
         drawLine3D([-100, g, 0], [100, g, 0], pal.grid, 1, false, cam);
       }
 
-      // 2. Main Avenue + West Corridor + Highlighted East Blind-Zone Alley A
-      drawPoly([[-26, -100, 0.08], [8, -100, 0.08], [8, 100, 0.08], [-26, 100, 0.08]], pal.road, pal.roadBorder, 1.0, cam);
-      drawPoly([[-90, -14, 0.08], [-26, -14, 0.08], [-26, 14, 0.08], [-90, 14, 0.08]], pal.road, pal.roadBorder, 1.0, cam);
-      drawPoly([[8, -13, 0.12], [76, -13, 0.12], [76, 13, 0.12], [8, 13, 0.12]], pal.alleyBg, pal.alleyStroke, 1.4, cam);
+      // 2. Main Avenue + West Corridors (South & North of W-Center) + Highlighted East Blind-Zone Alley A
+      drawPoly([[-28, -100, 0.08], [10, -100, 0.08], [10, 100, 0.08], [-28, 100, 0.08]], pal.road, pal.roadBorder, 1.0, cam);
+      drawPoly([[-90, -46, 0.08], [-28, -46, 0.08], [-28, -24, 0.08], [-90, -24, 0.08]], pal.road, pal.roadBorder, 1.0, cam);
+      drawPoly([[-90,  24, 0.08], [-28,  24, 0.08], [-28,  46, 0.08], [-90,  46, 0.08]], pal.road, pal.roadBorder, 1.0, cam);
+      drawPoly([[10, -13.5, 0.12], [76, -13.5, 0.12], [76, 13.5, 0.12], [10, 13.5, 0.12]], pal.alleyBg, pal.alleyStroke, 1.4, cam);
 
       // Road centerlines
       drawLine3D([-9, -98, 0.15], [-9, 98, 0.15], pal.roadDash, 1.6, true, cam);
-      drawLine3D([-88, 0, 0.15], [-26, 0, 0.15], pal.roadDash, 1.4, true, cam);
+      drawLine3D([-88, -35, 0.15], [-28, -35, 0.15], pal.roadDash, 1.4, true, cam);
+      drawLine3D([-88,  35, 0.15], [-28,  35, 0.15], pal.roadDash, 1.4, true, cam);
 
       // Compass axes (N / E floor markers)
       const nPt = project([-9, 95, 0.5], cam);
-      const ePt = project([68, 0, 0.5], cam);
       const aPt = project([42, 0, 0.5], cam);
-      const wPt = project([-62, 0, 0.5], cam);
+      const wPt = project([-58, -35, 0.5], cam);
       ctx.save();
       ctx.font = 'bold 12px "Microsoft YaHei", sans-serif';
       ctx.textAlign = 'center';
