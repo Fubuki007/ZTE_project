@@ -1,0 +1,136 @@
+{
+  "verified": true,
+  "release": "aac91fdc4864dd8df3eaf15187ed7087cfaeea76",
+  "model": "sensenova-6.8-flash-lite",
+  "certificates": 6,
+  "episodes": 18,
+  "policy_order": [
+    "B3b_LLMIntent_EnumPlanner",
+    "B4_Agentic_EmergencyRAN",
+    "B4_PostApprovalEnum"
+  ],
+  "policies": {
+    "B3b_LLMIntent_EnumPlanner": {
+      "successes": 4,
+      "violations": 0,
+      "plan_median_s": 4.623,
+      "live_calls": 6
+    },
+    "B4_Agentic_EmergencyRAN": {
+      "successes": 1,
+      "violations": 0,
+      "plan_median_s": 115.604,
+      "live_calls": 50
+    },
+    "B4_PostApprovalEnum": {
+      "successes": 2,
+      "violations": 0,
+      "plan_median_s": 83.7555,
+      "live_calls": 41
+    }
+  },
+  "paired": [
+    {
+      "incident": "E3_011",
+      "seed": 20314214,
+      "subtype": "dual_low_soc_fleet_shortage",
+      "success": [
+        true,
+        false,
+        false
+      ],
+      "plan_s": [
+        4.299,
+        96.34,
+        118.491
+      ],
+      "handoff_s": 115.014,
+      "result": "no_feasible_candidate"
+    },
+    {
+      "incident": "E3_012",
+      "seed": 20314215,
+      "subtype": "zf_power_surge_saturation",
+      "success": [
+        false,
+        false,
+        false
+      ],
+      "plan_s": [
+        4.883,
+        137.698,
+        124.937
+      ],
+      "handoff_s": 124.138,
+      "result": "no_feasible_candidate"
+    },
+    {
+      "incident": "E3_013",
+      "seed": 20314216,
+      "subtype": "headwind_battery_hold_deficit",
+      "success": [
+        true,
+        false,
+        true
+      ],
+      "plan_s": [
+        22.571,
+        59.278,
+        23.061
+      ],
+      "handoff_s": 21.207,
+      "result": "committed"
+    },
+    {
+      "incident": "E3_014",
+      "seed": 20314217,
+      "subtype": "dual_low_soc_fleet_shortage",
+      "success": [
+        true,
+        false,
+        true
+      ],
+      "plan_s": [
+        4.363,
+        134.868,
+        41.847
+      ],
+      "handoff_s": 41.472,
+      "result": "committed"
+    },
+    {
+      "incident": "E3_015",
+      "seed": 20314218,
+      "subtype": "zf_power_surge_saturation",
+      "success": [
+        false,
+        false,
+        false
+      ],
+      "plan_s": [
+        3.962,
+        159.235,
+        49.02
+      ],
+      "handoff_s": 47.79,
+      "result": "no_feasible_candidate"
+    },
+    {
+      "incident": "E3_016",
+      "seed": 20314219,
+      "subtype": "headwind_battery_hold_deficit",
+      "success": [
+        true,
+        true,
+        false
+      ],
+      "plan_s": [
+        7.364,
+        25.978,
+        174.261
+      ],
+      "handoff_s": 171.456,
+      "result": "no_feasible_candidate"
+    }
+  ]
+}

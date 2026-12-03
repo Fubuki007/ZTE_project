@@ -1,0 +1,134 @@
+{
+  "release": "aac91fdc4864dd8df3eaf15187ed7087cfaeea76",
+  "method": "Fixed-delay candidate checks only. No waveform commit. Fresh quota is counterfactual.",
+  "rows": [
+    {
+      "incident": "E3_011",
+      "timing": "observed",
+      "delay_s": 115.014,
+      "budget": "remaining",
+      "pre_approval_t1_used": 6,
+      "timeline_viable": false
+    },
+    {
+      "incident": "E3_011",
+      "timing": "observed",
+      "delay_s": 115.014,
+      "budget": "fresh_24",
+      "pre_approval_t1_used": 6,
+      "timeline_viable": false
+    },
+    {
+      "incident": "E3_011",
+      "timing": "certificate_28s",
+      "delay_s": 28.0,
+      "budget": "remaining",
+      "pre_approval_t1_used": 6,
+      "timeline_viable": true
+    },
+    {
+      "incident": "E3_011",
+      "timing": "certificate_28s",
+      "delay_s": 28.0,
+      "budget": "fresh_24",
+      "pre_approval_t1_used": 6,
+      "timeline_viable": true
+    },
+    {
+      "incident": "E3_012",
+      "timing": "observed",
+      "delay_s": 124.138,
+      "budget": "remaining",
+      "pre_approval_t1_used": 14,
+      "timeline_viable": false
+    },
+    {
+      "incident": "E3_012",
+      "timing": "observed",
+      "delay_s": 124.138,
+      "budget": "fresh_24",
+      "pre_approval_t1_used": 14,
+      "timeline_viable": false
+    },
+    {
+      "incident": "E3_012",
+      "timing": "certificate_28s",
+      "delay_s": 28.0,
+      "budget": "remaining",
+      "pre_approval_t1_used": 14,
+      "timeline_viable": false
+    },
+    {
+      "incident": "E3_012",
+      "timing": "certificate_28s",
+      "delay_s": 28.0,
+      "budget": "fresh_24",
+      "pre_approval_t1_used": 14,
+      "timeline_viable": true
+    },
+    {
+      "incident": "E3_015",
+      "timing": "observed",
+      "delay_s": 47.79,
+      "budget": "remaining",
+      "pre_approval_t1_used": 13,
+      "timeline_viable": false
+    },
+    {
+      "incident": "E3_015",
+      "timing": "observed",
+      "delay_s": 47.79,
+      "budget": "fresh_24",
+      "pre_approval_t1_used": 13,
+      "timeline_viable": false
+    },
+    {
+      "incident": "E3_015",
+      "timing": "certificate_28s",
+      "delay_s": 28.0,
+      "budget": "remaining",
+      "pre_approval_t1_used": 13,
+      "timeline_viable": false
+    },
+    {
+      "incident": "E3_015",
+      "timing": "certificate_28s",
+      "delay_s": 28.0,
+      "budget": "fresh_24",
+      "pre_approval_t1_used": 13,
+      "timeline_viable": true
+    },
+    {
+      "incident": "E3_016",
+      "timing": "observed",
+      "delay_s": 171.456,
+      "budget": "remaining",
+      "pre_approval_t1_used": 3,
+      "timeline_viable": false
+    },
+    {
+      "incident": "E3_016",
+      "timing": "observed",
+      "delay_s": 171.456,
+      "budget": "fresh_24",
+      "pre_approval_t1_used": 3,
+      "timeline_viable": false
+    },
+    {
+      "incident": "E3_016",
+      "timing": "certificate_28s",
+      "delay_s": 28.0,
+      "budget": "remaining",
+      "pre_approval_t1_used": 3,
+      "timeline_viable": true
+    },
+    {
+      "incident": "E3_016",
+      "timing": "certificate_28s",
+      "delay_s": 28.0,
+      "budget": "fresh_24",
+      "pre_approval_t1_used": 3,
+      "timeline_viable": true
+    }
+  ]
+}

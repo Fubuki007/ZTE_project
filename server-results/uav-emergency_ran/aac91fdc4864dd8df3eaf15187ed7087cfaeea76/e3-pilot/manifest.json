@@ -1,0 +1,73 @@
+{
+  "release": "aac91fdc4864dd8df3eaf15187ed7087cfaeea76",
+  "base_seed": 20311203,
+  "workers": 1,
+  "max_t1_evals": 24,
+  "max_clarifications": 1,
+  "max_b4_steps": 10,
+  "max_b4_tokens_per_call": 900,
+  "cache": "disabled",
+  "physics": "full",
+  "incidents": [
+    {
+      "id": "E3_011",
+      "seed": 20314214,
+      "subtype": "dual_low_soc_fleet_shortage",
+      "order": [
+        "B3b_LLMIntent_EnumPlanner",
+        "B4_Agentic_EmergencyRAN",
+        "B4_PostApprovalEnum"
+      ]
+    },
+    {
+      "id": "E3_012",
+      "seed": 20314215,
+      "subtype": "zf_power_surge_saturation",
+      "order": [
+        "B4_Agentic_EmergencyRAN",
+        "B4_PostApprovalEnum",
+        "B3b_LLMIntent_EnumPlanner"
+      ]
+    },
+    {
+      "id": "E3_013",
+      "seed": 20314216,
+      "subtype": "headwind_battery_hold_deficit",
+      "order": [
+        "B4_PostApprovalEnum",
+        "B3b_LLMIntent_EnumPlanner",
+        "B4_Agentic_EmergencyRAN"
+      ]
+    },
+    {
+      "id": "E3_014",
+      "seed": 20314217,
+      "subtype": "dual_low_soc_fleet_shortage",
+      "order": [
+        "B4_PostApprovalEnum",
+        "B4_Agentic_EmergencyRAN",
+        "B3b_LLMIntent_EnumPlanner"
+      ]
+    },
+    {
+      "id": "E3_015",
+      "seed": 20314218,
+      "subtype": "zf_power_surge_saturation",
+      "order": [
+        "B3b_LLMIntent_EnumPlanner",
+        "B4_PostApprovalEnum",
+        "B4_Agentic_EmergencyRAN"
+      ]
+    },
+    {
+      "id": "E3_016",
+      "seed": 20314219,
+      "subtype": "headwind_battery_hold_deficit",
+      "order": [
+        "B4_Agentic_EmergencyRAN",
+        "B3b_LLMIntent_EnumPlanner",
+        "B4_PostApprovalEnum"
+      ]
+    }
+  ]
+}

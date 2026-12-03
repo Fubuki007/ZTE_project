@@ -1,0 +1,509 @@
+{
+  "release": "9d97592f9adbb6e319dbfd46bbee8e1932963952",
+  "records": [
+    {
+      "incident": "E3_001",
+      "subtype": "headwind_battery_hold_deficit",
+      "success": false,
+      "committed": true,
+      "clarification": [
+        {
+          "step": 4,
+          "approved": true,
+          "patch": {
+            "min_rth_pct_by_uav": {
+              "UAV-2": 10.5
+            }
+          }
+        }
+      ],
+      "model_turns": 6,
+      "truncated_without_tool": 0,
+      "plan_s": 48.508,
+      "first_new_service_s": null,
+      "calls_by_turn": [
+        [
+          "T1",
+          "T1"
+        ],
+        [
+          "T2"
+        ],
+        [
+          "T2"
+        ],
+        [
+          "T3"
+        ],
+        [
+          "T2"
+        ],
+        [
+          "T4"
+        ]
+      ],
+      "max_service_gap_s": 2
+    },
+    {
+      "incident": "E3_002",
+      "subtype": "dual_low_soc_fleet_shortage",
+      "success": false,
+      "committed": false,
+      "clarification": [],
+      "model_turns": 10,
+      "truncated_without_tool": 6,
+      "plan_s": 159.195,
+      "first_new_service_s": null,
+      "calls_by_turn": [
+        [
+          "T1",
+          "T1",
+          "T1",
+          "T1"
+        ],
+        [
+          "T1",
+          "T1"
+        ],
+        [],
+        [],
+        [
+          "T2"
+        ],
+        [],
+        [],
+        [],
+        [],
+        [
+          "T2"
+        ]
+      ],
+      "max_service_gap_s": null
+    },
+    {
+      "incident": "E3_003",
+      "subtype": "zf_power_surge_saturation",
+      "success": false,
+      "committed": false,
+      "clarification": [
+        {
+          "step": 9,
+          "approved": true,
+          "patch": {
+            "min_gamma_db_by_user": {
+              "U-West": 6.5,
+              "U-South": 6.5
+            }
+          }
+        }
+      ],
+      "model_turns": 10,
+      "truncated_without_tool": 0,
+      "plan_s": 168.576,
+      "first_new_service_s": null,
+      "calls_by_turn": [
+        [
+          "T1",
+          "T1",
+          "T1"
+        ],
+        [
+          "T1",
+          "T1",
+          "T1"
+        ],
+        [
+          "T1",
+          "T1",
+          "T1"
+        ],
+        [
+          "T1",
+          "T1",
+          "T1"
+        ],
+        [
+          "T1",
+          "T1",
+          "T1"
+        ],
+        [
+          "T1",
+          "T1",
+          "T1"
+        ],
+        [
+          "T1",
+          "T1"
+        ],
+        [
+          "T1",
+          "T1"
+        ],
+        [
+          "T3"
+        ],
+        [
+          "T1",
+          "T1",
+          "T1"
+        ]
+      ],
+      "max_service_gap_s": null
+    },
+    {
+      "incident": "E3_004",
+      "subtype": "headwind_battery_hold_deficit",
+      "success": false,
+      "committed": false,
+      "clarification": [
+        {
+          "step": 4,
+          "approved": true,
+          "patch": {
+            "min_rth_pct_by_uav": {
+              "UAV-2": 10.5
+            }
+          }
+        }
+      ],
+      "model_turns": 10,
+      "truncated_without_tool": 4,
+      "plan_s": 207.206,
+      "first_new_service_s": null,
+      "calls_by_turn": [
+        [
+          "T1",
+          "T1",
+          "T1"
+        ],
+        [],
+        [
+          "T1",
+          "T1",
+          "T1"
+        ],
+        [
+          "T3"
+        ],
+        [
+          "T2"
+        ],
+        [],
+        [
+          "T1",
+          "T1"
+        ],
+        [],
+        [
+          "T2"
+        ],
+        []
+      ],
+      "max_service_gap_s": null
+    },
+    {
+      "incident": "E3_005",
+      "subtype": "dual_low_soc_fleet_shortage",
+      "success": false,
+      "committed": false,
+      "clarification": [
+        {
+          "step": 6,
+          "approved": true,
+          "patch": {
+            "min_rth_pct_by_uav": {
+              "UAV-1": 15.0
+            }
+          }
+        }
+      ],
+      "model_turns": 10,
+      "truncated_without_tool": 6,
+      "plan_s": 106.374,
+      "first_new_service_s": null,
+      "calls_by_turn": [
+        [],
+        [
+          "T1",
+          "T1",
+          "T1"
+        ],
+        [],
+        [],
+        [
+          "T2"
+        ],
+        [
+          "T3"
+        ],
+        [],
+        [
+          "T2"
+        ],
+        [],
+        []
+      ],
+      "max_service_gap_s": null
+    },
+    {
+      "incident": "E3_006",
+      "subtype": "zf_power_surge_saturation",
+      "success": false,
+      "committed": false,
+      "clarification": [
+        {
+          "step": 5,
+          "approved": true,
+          "patch": {
+            "min_gamma_db_by_user": {
+              "U-West": 6.5,
+              "U-South": 6.5
+            }
+          }
+        }
+      ],
+      "model_turns": 10,
+      "truncated_without_tool": 3,
+      "plan_s": 111.652,
+      "first_new_service_s": null,
+      "calls_by_turn": [
+        [
+          "T1",
+          "T1",
+          "T1"
+        ],
+        [
+          "T1",
+          "T1",
+          "T1"
+        ],
+        [],
+        [
+          "T1",
+          "T1",
+          "T1"
+        ],
+        [
+          "T3"
+        ],
+        [
+          "T1",
+          "T1",
+          "T1"
+        ],
+        [],
+        [
+          "T1",
+          "T1",
+          "T1"
+        ],
+        [],
+        [
+          "T1",
+          "T1",
+          "T1"
+        ]
+      ],
+      "max_service_gap_s": null
+    },
+    {
+      "incident": "E3_007",
+      "subtype": "headwind_battery_hold_deficit",
+      "success": true,
+      "committed": true,
+      "clarification": [
+        {
+          "step": 3,
+          "approved": true,
+          "patch": {
+            "min_rth_pct_by_uav": {
+              "UAV-2": 10.5
+            }
+          }
+        }
+      ],
+      "model_turns": 5,
+      "truncated_without_tool": 0,
+      "plan_s": 39.269,
+      "first_new_service_s": 58,
+      "calls_by_turn": [
+        [
+          "T1",
+          "T1",
+          "T1"
+        ],
+        [
+          "T2"
+        ],
+        [
+          "T3"
+        ],
+        [
+          "T2"
+        ],
+        [
+          "T4"
+        ]
+      ],
+      "max_service_gap_s": 0.5
+    },
+    {
+      "incident": "E3_008",
+      "subtype": "dual_low_soc_fleet_shortage",
+      "success": false,
+      "committed": false,
+      "clarification": [
+        {
+          "step": 4,
+          "approved": true,
+          "patch": {
+            "min_rth_pct_by_uav": {
+              "UAV-1": 15.0
+            }
+          }
+        }
+      ],
+      "model_turns": 10,
+      "truncated_without_tool": 3,
+      "plan_s": 386.91,
+      "first_new_service_s": null,
+      "calls_by_turn": [
+        [
+          "T1",
+          "T1",
+          "T1"
+        ],
+        [],
+        [
+          "T2"
+        ],
+        [
+          "T3"
+        ],
+        [
+          "T2"
+        ],
+        [],
+        [
+          "T1"
+        ],
+        [
+          "T2"
+        ],
+        [
+          "T2"
+        ],
+        []
+      ],
+      "max_service_gap_s": null
+    },
+    {
+      "incident": "E3_009",
+      "subtype": "zf_power_surge_saturation",
+      "success": false,
+      "committed": false,
+      "clarification": [
+        {
+          "step": 7,
+          "approved": true,
+          "patch": {
+            "min_gamma_db_by_user": {
+              "U-West": 6.5,
+              "U-South": 6.5
+            }
+          }
+        }
+      ],
+      "model_turns": 10,
+      "truncated_without_tool": 0,
+      "plan_s": 111.552,
+      "first_new_service_s": null,
+      "calls_by_turn": [
+        [
+          "T1",
+          "T1",
+          "T1"
+        ],
+        [
+          "T1",
+          "T1",
+          "T1"
+        ],
+        [
+          "T1",
+          "T1"
+        ],
+        [
+          "T1",
+          "T1"
+        ],
+        [
+          "T1",
+          "T1"
+        ],
+        [
+          "T1",
+          "T1"
+        ],
+        [
+          "T3"
+        ],
+        [
+          "T1",
+          "T1",
+          "T1"
+        ],
+        [
+          "T1",
+          "T1"
+        ],
+        [
+          "T1",
+          "T1"
+        ]
+      ],
+      "max_service_gap_s": null
+    },
+    {
+      "incident": "E3_010",
+      "subtype": "headwind_battery_hold_deficit",
+      "success": true,
+      "committed": true,
+      "clarification": [
+        {
+          "step": 3,
+          "approved": true,
+          "patch": {
+            "min_rth_pct_by_uav": {
+              "UAV-2": 10.5
+            }
+          }
+        }
+      ],
+      "model_turns": 5,
+      "truncated_without_tool": 0,
+      "plan_s": 34.497,
+      "first_new_service_s": 53,
+      "calls_by_turn": [
+        [
+          "T1",
+          "T1"
+        ],
+        [
+          "T2"
+        ],
+        [
+          "T3"
+        ],
+        [
+          "T2"
+        ],
+        [
+          "T4"
+        ]
+      ],
+      "max_service_gap_s": 0.5
+    }
+  ]
+}
