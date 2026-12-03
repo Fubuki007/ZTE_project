@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import copy
 import json
+import math
 import sys
 import time
 from pathlib import Path
@@ -1031,6 +1032,765 @@ def run_b4_agentic_emergency_ran(
     out = evaluate_episode_outcome(incident, cr, rej_payload, fb_check, gm)
     return {
         "policy": "B4_PostApprovalEnum" if enumerate_after_approval else "B4_Agentic_EmergencyRAN",
+        "plan_delay_s": pure_plan_s,
+        "wall_total_s": round(dt_total, 3),
+        "llm_calls": llm_calls,
+        "llm_latency_ms": round(total_llm_ms, 2),
+        "tool_trace": tool_trace,
+        "commit_result": cr,
+        "reject_payload": rej_payload,
+        "guardrail_metrics": gm,
+        "outcome": out,
+    }
+
+
+# =========================================================================
+# 5B. Unified Budget-Reserved Neuro-Symbolic Slow-Loop Agent (B4v2)
+# =========================================================================
+T3_CLARIFY_ONLY_SCHEMA: List[Dict[str, Any]] = [AGENT_TOOLS_SCHEMA[2]]
+
+
+def _extract_json_dict(raw_text: str) -> Optional[Dict[str, Any]]:
+    txt = (raw_text or "").strip()
+    if not txt:
+        return None
+    if "```" in txt:
+        for chunk in txt.split("```"):
+            c = chunk.strip()
+            if c.startswith("json"):
+                c = c[4:].strip()
+            if c.startswith("{") and c.endswith("}"):
+                try:
+                    obj = json.loads(c)
+                    if isinstance(obj, dict):
+                        return obj
+                except Exception:
+                    pass
+    i0 = txt.find("{")
+    i1 = txt.rfind("}")
+    if 0 <= i0 < i1:
+        try:
+            obj = json.loads(txt[i0 : i1 + 1])
+            if isinstance(obj, dict):
+                return obj
+        except Exception:
+            return None
+    return None
+
+
+def _min_uav_zone_fly_time_s(
+    uav_snap: Dict[str, Any], zone_name: str, station_lookup: Dict[str, List[float]]
+) -> float:
+    p0 = [float(x) for x in uav_snap["init_pos"]]
+    spd = max(float(uav_snap.get("speed_cap_mps", 10.0)), 1.0)
+    best_s = 1e9
+    for st_id in ZONE_META[zone_name]["stations"]:
+        q = station_lookup[st_id]
+        d = math.sqrt((p0[0] - q[0]) ** 2 + (p0[1] - q[1]) ** 2 + (p0[2] - q[2]) ** 2)
+        best_s = min(best_s, d / spd)
+    return best_s
+
+
+def _ordered_uav_role_pairs(
+    healthy_uavs: List[int],
+    uavs_snap: List[Dict[str, Any]],
+    pzone: str,
+    sec_zone: str,
+    station_lookup: Dict[str, List[float]],
+) -> List[Tuple[int, Optional[int]]]:
+    if not healthy_uavs:
+        return []
+    if len(healthy_uavs) == 1:
+        return [(healthy_uavs[0], None)]
+
+    scored: List[Tuple[float, int, int]] = []
+    p_ris = ZONE_META[pzone]["ris_idx"]
+    s_ris = ZONE_META[sec_zone]["ris_idx"]
+    for u_p in healthy_uavs:
+        tp = _min_uav_zone_fly_time_s(uavs_snap[u_p], pzone, station_lookup)
+        for u_s in healthy_uavs:
+            if u_s == u_p:
+                continue
+            ts = _min_uav_zone_fly_time_s(uavs_snap[u_s], sec_zone, station_lookup)
+            cost = max(tp, ts) + 0.25 * (tp + ts)
+            if int(uavs_snap[u_s].get("current_ris_idx", 0) or 0) == s_ris:
+                cost -= 1.5
+            if int(uavs_snap[u_p].get("current_ris_idx", 0) or 0) == p_ris:
+                cost -= 1.0
+            scored.append((cost, u_p, u_s))
+    scored.sort(key=lambda x: x[0])
+    return [(u_p, u_s) for _, u_p, u_s in scored]
+
+
+def _build_symbiotic_pairings(
+    valid_users: List[str],
+    snap_users: List[Dict[str, Any]],
+    pzone: str,
+    g_map: Dict[str, float],
+    allow_cross_swap: bool = True,
+) -> List[Tuple[List[str], List[str]]]:
+    pairings = _build_user_pairings(valid_users, pzone, allow_cross_swap=allow_cross_swap)
+    if (not allow_cross_swap) or len(pairings) < 2:
+        return pairings
+    # Only pre-swap on nominal-power co-located sidewalk pairs (<4.0 m apart at <=15 dB);
+    # for >15 dB power surges, probing nominal Pairing 0 first caches East [13,10] in t1_memo!
+    if max((float(v) for v in g_map.values()), default=10.0) > 15.0:
+        return pairings
+
+    pos_map = {str(u["id"]): [float(u["pos"][0]), float(u["pos"][1])] for u in snap_users}
+
+    def _is_colocated_high_rate(pair_u: List[str]) -> bool:
+        if len(pair_u) < 2 or pair_u[0] not in pos_map or pair_u[1] not in pos_map:
+            return False
+        a, b = pos_map[pair_u[0]], pos_map[pair_u[1]]
+        d2 = math.hypot(a[0] - b[0], a[1] - b[1])
+        g_min = min(float(g_map.get(pair_u[0], 10.0)), float(g_map.get(pair_u[1], 10.0)))
+        return (d2 < 4.0) and (g_min >= 9.5)
+
+    u_p0, u_s0 = pairings[0]
+    if _is_colocated_high_rate(u_s0) or _is_colocated_high_rate(u_p0):
+        return [pairings[1], pairings[0]] + pairings[2:]
+    return pairings
+
+
+def _plan_check_meets_sla(
+    chk: Dict[str, Any],
+    g_map: Dict[str, float],
+    req_users: List[str],
+    req_fine_targets: List[str],
+    *,
+    enforce_sinr: bool = True,
+) -> Tuple[bool, str]:
+    if chk["violations"]["any_violation"]:
+        return False, f"violation:{chk['violations']}"
+    if not chk.get("zero_blackout_achieved", False):
+        return False, f"gap={chk.get('max_primary_service_gap_s')}s"
+    if not enforce_sinr:
+        return True, "ok_counterfactual"
+    if chk.get("t_new_first_service_s") is None:
+        return False, "missing_post_service"
+
+    raw_ft = chk.get("post_fine_targets") or []
+    if isinstance(raw_ft, str):
+        raw_ft = [raw_ft]
+    for ft in req_fine_targets:
+        if ft not in raw_ft:
+            return False, f"missing_fine_target:{ft}"
+
+    raw_uids = chk.get("post_user_ids") or []
+    if isinstance(raw_uids, str):
+        raw_uids = [raw_uids]
+    raw_usinr = chk.get("post_user_sinr_db")
+    if raw_usinr is None:
+        raw_usinr = []
+    elif not isinstance(raw_usinr, list):
+        raw_usinr = [raw_usinr]
+    sinr_map: Dict[str, float] = {}
+    for u_name, s_val in zip(raw_uids, raw_usinr):
+        try:
+            fv = float(s_val) if s_val is not None else -999.0
+        except (TypeError, ValueError):
+            fv = -999.0
+        sinr_map[str(u_name)] = fv if math.isfinite(fv) else -999.0
+
+    for ru in req_users:
+        req_g = float(g_map.get(ru, 10.0))
+        tol = 0.05 if ru == "U-CMD" else 0.08
+        if sinr_map.get(ru, -999.0) < req_g - tol:
+            return False, f"post_sinr_shortfall:{ru}={sinr_map.get(ru, -999.0):.2f}<{req_g:.2f}"
+    return True, "ok"
+
+
+def _sanitize_symbiotic_spec(
+    parsed_spec: Dict[str, Any], snap: Dict[str, Any], envelope: AuthorizedEnvelope
+) -> Dict[str, Any]:
+    telem_p = str(snap.get("telemetry_primary_zone") or "East")
+    telem_s = str(snap.get("telemetry_secondary_zone") or ("West" if telem_p != "West" else "East"))
+
+    pzone = str(parsed_spec.get("primary_zone") or telem_p)
+    if pzone not in ZONE_META:
+        pzone = telem_p if telem_p in ZONE_META else "East"
+    sec_zone = str(parsed_spec.get("secondary_zone") or telem_s)
+    if sec_zone not in ZONE_META or sec_zone == pzone:
+        sec_zone = telem_s if (telem_s in ZONE_META and telem_s != pzone) else ("West" if pzone != "West" else "East")
+
+    p_mode = str(parsed_spec.get("primary_sensing_mode") or "fine")
+    if p_mode not in ("fine", "coarse"):
+        p_mode = "fine"
+    s_mode = str(parsed_spec.get("secondary_sensing_mode") or "coarse")
+    if s_mode not in ("fine", "coarse", "off"):
+        s_mode = "coarse"
+
+    # Enforce authorized envelope required_fine_targets consistency
+    tgt_to_zone = {v["target_id"]: z for z, v in ZONE_META.items()}
+    req_fzones = [tgt_to_zone[t] for t in (envelope.required_fine_targets or []) if t in tgt_to_zone]
+    if len(req_fzones) >= 2:
+        pzone, sec_zone = req_fzones[0], req_fzones[1]
+        p_mode, s_mode = "fine", "fine"
+    elif len(req_fzones) == 1:
+        rz = req_fzones[0]
+        if pzone != rz and sec_zone != rz:
+            pzone = rz
+        if pzone == rz:
+            p_mode = "fine"
+        elif sec_zone == rz:
+            s_mode = "fine"
+
+    # Observable ground-user geometry guard: prevent standby UAV North coordinate from hallucinating North sector
+    has_north_users = any(float(u["pos"][1]) > 15.0 for u in snap["users"])
+    if (
+        sec_zone == "North"
+        and (not has_north_users)
+        and ("North" not in req_fzones)
+        and telem_s != "North"
+    ):
+        sec_zone = telem_s if telem_s != pzone else ("West" if pzone != "West" else "East")
+    if (
+        pzone == "North"
+        and (not has_north_users)
+        and ("North" not in req_fzones)
+        and telem_p != "North"
+    ):
+        pzone = telem_p
+    if sec_zone == pzone:
+        sec_zone = "West" if pzone != "West" else "East"
+
+    valid_users = [str(u["id"]) for u in snap["users"]]
+    raw_g = parsed_spec.get("gamma_by_user") if isinstance(parsed_spec.get("gamma_by_user"), dict) else {}
+    g_clean: Dict[str, float] = {}
+    for u_id in valid_users:
+        env_floor = float(envelope.min_gamma_db_by_user.get(u_id, 13.0 if u_id == "U-CMD" else 10.0))
+        try:
+            g_val = float(raw_g.get(u_id, env_floor))
+        except (TypeError, ValueError):
+            g_val = env_floor
+        g_clean[u_id] = max(g_val, env_floor)
+
+    raw_rth = parsed_spec.get("rth_pct_by_uav") if isinstance(parsed_spec.get("rth_pct_by_uav"), dict) else {}
+    rth_clean: Dict[str, float] = {}
+    for i in range(3):
+        uid = f"UAV-{i+1}"
+        env_rth = float(envelope.min_rth_pct_by_uav.get(uid, 20.0))
+        try:
+            r_val = float(raw_rth.get(uid, env_rth))
+        except (TypeError, ValueError):
+            r_val = env_rth
+        rth_clean[uid] = max(r_val, env_rth)
+
+    return {
+        "primary_zone": pzone,
+        "secondary_zone": sec_zone,
+        "primary_sensing_mode": p_mode,
+        "secondary_sensing_mode": s_mode,
+        "allow_cross_uav_user_swap": bool(parsed_spec.get("allow_cross_uav_user_swap", True)),
+        "gamma_by_user": g_clean,
+        "rth_pct_by_uav": rth_clean,
+    }
+
+
+def _symbiotic_search_plan(
+    bridge: ERMatlabBridge,
+    guardrail: FleetGuardrail,
+    snap: Dict[str, Any],
+    spec_intent: Dict[str, Any],
+    assumed_plan_delay_s: float,
+    *,
+    t1_budget_cap: int,
+    allow_envelope_ignore: bool = False,
+    allow_cross_swap: bool = True,
+    t1_memo: Optional[Dict[Tuple[Any, ...], Dict[str, Any]]] = None,
+) -> Tuple[Optional[Dict[str, Any]], List[str]]:
+    """
+    Quota-bounded symbolic candidate search for B4v2:
+      1. Strictly honors `t1_budget_cap` (reserves T1 quota for post-T3 / T5 stage);
+      2. NEVER appends unverified stations when T1 cap is reached;
+      3. Orders UAV-to-zone pairs by bipartite flight time & incumbent continuity;
+      4. Enforces full post-handover user SINR & fine-target SLA checks on T2 outputs.
+    """
+    if t1_memo is None:
+        t1_memo = {}
+    eff_cap = min(int(t1_budget_cap), int(guardrail.state.max_t1_evals))
+
+    uavs = snap["uavs"]
+    valid_users = [str(u["id"]) for u in snap["users"]]
+    pzone = str(spec_intent.get("primary_zone") or snap.get("telemetry_primary_zone", "East"))
+    if pzone not in ZONE_META:
+        pzone = "East"
+    sec_zone = str(spec_intent.get("secondary_zone") or snap.get("telemetry_secondary_zone", "West"))
+    if sec_zone not in ZONE_META or sec_zone == pzone:
+        sec_zone = "West" if pzone != "West" else "East"
+
+    rth_floors = [
+        float((spec_intent.get("rth_pct_by_uav") or {}).get(f"UAV-{i+1}", 20.0)) for i in range(3)
+    ]
+    g_map_default = {u: (13.0 if u == "U-CMD" else 10.0) for u in valid_users}
+    g_map = {**g_map_default, **{k: float(v) for k, v in (spec_intent.get("gamma_by_user") or {}).items()}}
+    p_mode = str(spec_intent.get("primary_sensing_mode", "fine"))
+    s_mode = str(spec_intent.get("secondary_sensing_mode", "coarse"))
+
+    req_fine: List[str] = []
+    if p_mode == "fine":
+        req_fine.append(ZONE_META[pzone]["target_id"])
+    if s_mode == "fine":
+        req_fine.append(ZONE_META[sec_zone]["target_id"])
+    for tf in guardrail.state.envelope.required_fine_targets:
+        if (not allow_envelope_ignore) and tf not in req_fine:
+            req_fine.append(tf)
+
+    diagnostics: List[str] = []
+    low_uavs = [i for i, u in enumerate(uavs) if float(u["init_soc_pct"]) <= rth_floors[i] + 12.8]
+    healthy_uavs = [i for i in range(3) if i not in low_uavs]
+    if not healthy_uavs:
+        return None, ["all_uavs_low_battery_under_current_rth_floor"]
+
+    zm_p = ZONE_META[pzone]
+    zm_s = ZONE_META[sec_zone]
+    role_pairs = _ordered_uav_role_pairs(healthy_uavs, uavs, pzone, sec_zone, guardrail.state.station_lookup)
+    pairings = _build_symbiotic_pairings(valid_users, snap["users"], pzone, g_map, allow_cross_swap=allow_cross_swap)
+
+    for u_p, u_s in pairings:
+        g_p = [float(g_map.get(u_p[0], 10.0)), float(g_map.get(u_p[1], 10.0))]
+        g_s = [float(g_map.get(u_s[0], 10.0)), float(g_map.get(u_s[1], 10.0))]
+
+        any_pri_t1_ok = False
+        any_sec_t1_ok = False
+
+        for r_idx_pos, (pri_uav_idx, sec_uav_idx) in enumerate(role_pairs):
+            # Only test alternative UAV-to-zone assignment if primary assignment had T1 success
+            # and failed strictly on handover flight gap where the alternate UAV is faster to primary zone!
+            if r_idx_pos > 0:
+                if not (any_pri_t1_ok and (sec_uav_idx is None or any_sec_t1_ok)):
+                    break
+                prev_pri = role_pairs[0][0]
+                t_alt = _min_uav_zone_fly_time_s(uavs[pri_uav_idx], pzone, guardrail.state.station_lookup)
+                t_prev = _min_uav_zone_fly_time_s(uavs[prev_pri], pzone, guardrail.state.station_lookup)
+                if t_alt + 0.5 >= t_prev:
+                    continue
+
+            uid_p = f"UAV-{pri_uav_idx+1}"
+            viable_p_stations: List[Tuple[float, str]] = []
+            for st_id in zm_p["stations"]:
+                mkey = (uid_p, st_id, zm_p["ris_idx"], tuple(u_p), tuple(g_p), zm_p["target_id"], p_mode)
+                if mkey in t1_memo:
+                    ev = t1_memo[mkey]
+                else:
+                    if guardrail.state.used_t1_evals >= eff_cap:
+                        break
+                    ok_v, rsn_v, norm_call = guardrail.validate_tool_call({
+                        "tool_name": "T1_eval_node_physics",
+                        "args": {
+                            "uav_id": uid_p, "station_id": st_id, "ris_idx": zm_p["ris_idx"],
+                            "user_ids": u_p, "gamma_req_db": g_p,
+                            "target_id": zm_p["target_id"], "sensing_mode": p_mode,
+                        },
+                    })
+                    if not ok_v or norm_call is None:
+                        diagnostics.append(rsn_v)
+                        continue
+                    guardrail.state.used_t1_evals += 1
+                    guardrail.state.probed_physics = True
+                    r_t1, _ = bridge.request({"cmd": "eval_node", "args": norm_call["args"]})
+                    ev = r_t1["eval_result"]
+                    assert_zero_truth_leakage(ev)
+                    t1_memo[mkey] = ev
+                if ev["feasible"] and (ev["det_feasible"] or p_mode == "off"):
+                    sc_p = -float(ev["fly_time_s"]) * 2.0 + 0.2 * float(ev.get("pred_c2_snr_nlos_db") or 0.0)
+                    viable_p_stations.append((sc_p, st_id))
+                else:
+                    diagnostics.append(f"{uid_p}@{st_id}:{ev['reason']}")
+
+            viable_p_stations.sort(key=lambda x: x[0], reverse=True)
+            if not viable_p_stations:
+                break
+            any_pri_t1_ok = True
+
+            viable_s_stations: List[Tuple[float, str]] = []
+            if sec_uav_idx is not None:
+                uid_s = f"UAV-{sec_uav_idx+1}"
+                s_ris = zm_s["ris_idx"] if s_mode != "off" else 0
+                s_tgt = zm_s["target_id"] if s_mode != "off" else ""
+                for s_st in zm_s["stations"]:
+                    mskey = (uid_s, s_st, s_ris, tuple(u_s), tuple(g_s), s_tgt, s_mode)
+                    if mskey in t1_memo:
+                        evs = t1_memo[mskey]
+                    else:
+                        if guardrail.state.used_t1_evals >= eff_cap:
+                            break
+                        ok_sv, rsn_sv, norm_sc = guardrail.validate_tool_call({
+                            "tool_name": "T1_eval_node_physics",
+                            "args": {
+                                "uav_id": uid_s, "station_id": s_st, "ris_idx": s_ris,
+                                "user_ids": u_s, "gamma_req_db": g_s,
+                                "target_id": s_tgt, "sensing_mode": s_mode,
+                            },
+                        })
+                        if not ok_sv or norm_sc is None:
+                            diagnostics.append(rsn_sv)
+                            continue
+                        guardrail.state.used_t1_evals += 1
+                        guardrail.state.probed_physics = True
+                        r_ts, _ = bridge.request({"cmd": "eval_node", "args": norm_sc["args"]})
+                        evs = r_ts["eval_result"]
+                        assert_zero_truth_leakage(evs)
+                        t1_memo[mskey] = evs
+                    if evs["feasible"] and (evs["det_feasible"] or s_mode == "off"):
+                        sc_s = -float(evs["fly_time_s"]) + 0.1 * float(evs.get("pred_c2_snr_nlos_db") or 0.0)
+                        viable_s_stations.append((sc_s, s_st))
+                    else:
+                        diagnostics.append(f"{uid_s}@{s_st}:{evs['reason']}")
+                viable_s_stations.sort(key=lambda x: x[0], reverse=True)
+                if not viable_s_stations:
+                    break
+                any_sec_t1_ok = True
+
+            iter_sec = [st for _, st in viable_s_stations] if sec_uav_idx is not None else [zm_s["stations"][0]]
+            for _, p_st in viable_p_stations:
+                for s_st in iter_sec:
+                    roles: List[Optional[Dict[str, Any]]] = [None, None, None]
+                    roles[pri_uav_idx] = {
+                        "uav_id": f"UAV-{pri_uav_idx+1}", "mode": "active", "station_id": p_st,
+                        "ris_idx": zm_p["ris_idx"], "user_ids": u_p, "gamma_req_db": g_p,
+                        "target_id": zm_p["target_id"], "sensing_mode": p_mode, "hold_until_handover": True,
+                    }
+                    if sec_uav_idx is not None:
+                        roles[sec_uav_idx] = {
+                            "uav_id": f"UAV-{sec_uav_idx+1}", "mode": "active", "station_id": s_st,
+                            "ris_idx": zm_s["ris_idx"] if s_mode != "off" else 0,
+                            "user_ids": u_s, "gamma_req_db": g_s,
+                            "target_id": zm_s["target_id"] if s_mode != "off" else "",
+                            "sensing_mode": s_mode, "hold_until_handover": True,
+                        }
+                    for rem_idx in range(3):
+                        if roles[rem_idx] is None:
+                            uid_r = f"UAV-{rem_idx+1}"
+                            is_low = rem_idx in low_uavs
+                            roles[rem_idx] = {
+                                "uav_id": uid_r,
+                                "mode": "rth" if is_low else "idle",
+                                "station_id": RTH_STATION_BY_UAV[uid_r] if is_low else "S_north_wait",
+                                "ris_idx": 0,
+                                "user_ids": valid_users[:2],
+                                "gamma_req_db": [10.0, 10.0],
+                                "target_id": "",
+                                "sensing_mode": "off",
+                                "hold_until_handover": True,
+                            }
+
+                    cand_plan = {"uav_roles": roles, "rth_override_pct": rth_floors}
+                    ok_st, rsn_st, norm_pl = guardrail.validate_fleet_plan_static(
+                        cand_plan, enforce_auth_envelope=(not allow_envelope_ignore)
+                    )
+                    if not ok_st or norm_pl is None:
+                        diagnostics.append(rsn_st)
+                        continue
+
+                    guardrail.state.used_t2_checks += 1
+                    guardrail.state.probed_physics = True
+                    r_t2, _ = bridge.request({
+                        "cmd": "check_fleet_plan", "plan": norm_pl, "assumed_plan_delay_s": assumed_plan_delay_s,
+                    })
+                    chk = r_t2["plan_check"]
+                    assert_zero_truth_leakage(chk)
+                    ok_sla, sla_rsn = _plan_check_meets_sla(
+                        chk,
+                        g_map,
+                        guardrail.state.envelope.required_users,
+                        req_fine,
+                        enforce_sinr=(not allow_envelope_ignore),
+                    )
+                    if ok_sla:
+                        return norm_pl, diagnostics
+                    diagnostics.append(f"timeline_or_sla_fail:{sla_rsn}")
+
+        if any_pri_t1_ok and (len(healthy_uavs) < 2 or any_sec_t1_ok):
+            break
+        if guardrail.state.used_t1_evals >= eff_cap:
+            break
+
+    return None, diagnostics
+
+
+def run_b4_budget_reserved_symbiotic(
+    bridge: ERMatlabBridge,
+    llm: LLMClient,
+    incident: Dict[str, Any],
+    max_t1_evals: int = 24,
+    phase1_t1_cap: int = 12,
+) -> Dict[str, Any]:
+    """
+    Proposed Unified Budget-Reserved Neuro-Symbolic Slow-Loop Agent (B4v2):
+      - Identical budgets & guardrails (`max_t1_evals = 24`, `max_clarifications = 1`, `EVR = 0%`).
+      - Stage 1 (Fast Intent Grounding + Quota-Reserved Physics Probe <= 12 T1 evals):
+        1 concise LLM call parses dynamic commander retasking; symbolic physics probe searches
+        conflict-free Make-Before-Break plans and commits immediately on E1/E2 without T3.
+      - Stage 2 (Physics-Grounded Bottleneck Diagnosis -> T3 Negotiation):
+        Triggered ONLY when Stage 1 proves candidate infeasibility; feeds T1/T2 failure evidence
+        to SenseNova to invoke `T3_ask_commander_clarification` in 1 compact tool turn (<10s elapsed).
+      - Stage 3 (Reserved 12-T1 Post-Approval Re-Planning OR Verified T5 Counterfactual Reject):
+        Uses `t1_memo` + reserved T1 quota to either commit the unlocked E3 plan inside the hover
+        survival window or submit a T2-verified counterfactual fallback via `T5` on E4.
+    """
+    t0 = time.perf_counter()
+    init_resp, _ = bridge.request({"cmd": "init_incident", "incident": incident})
+    snap = init_resp["public_snapshot"]
+    assert_zero_truth_leakage(snap)
+    g = _make_guardrail(incident, max_t1_evals=max_t1_evals)
+
+    tool_trace: List[Dict[str, Any]] = []
+    llm_calls = 0
+    total_llm_ms = 0.0
+    t1_memo: Dict[Tuple[Any, ...], Dict[str, Any]] = {}
+
+    # ------------------------------------------------------------------
+    # Stage 1: Concise Semantic Intent Parse + Quota-Reserved T1/T2 Probe
+    # ------------------------------------------------------------------
+    s1_sys = (
+        "你是6G应急AI-RAN慢环协同编译模块。读取指挥官自然语言指令与片区遥测快照，输出纯 JSON（严禁多余解释）：\n"
+        "{\"primary_zone\": \"East\"|\"North\"|\"West\", \"secondary_zone\": \"West\"|\"East\"|\"North\", "
+        "\"primary_sensing_mode\": \"fine\"|\"coarse\", \"secondary_sensing_mode\": \"coarse\"|\"fine\"|\"off\", "
+        "\"allow_cross_uav_user_swap\": true|false, "
+        "\"gamma_by_user\": {\"U-CMD\":13.0,...}, "
+        "\"rth_pct_by_uav\": {\"UAV-1\":20.0,\"UAV-2\":20.0,\"UAV-3\":20.0}}\n"
+        "注意：primary_zone/secondary_zone 指地面盲区目标与地面终端所在服务扇区（勿把北口待命备机的初始悬停点误判为服务扇区）！"
+    )
+    s1_usr = json.dumps({
+        "commander_prompt": incident["commander_prompt"],
+        "authorized_envelope": incident["initial_envelope"],
+        "telemetry_primary_zone": snap.get("telemetry_primary_zone"),
+        "telemetry_secondary_zone": snap.get("telemetry_secondary_zone"),
+        "uavs": snap["uavs"],
+        "users": snap["users"],
+    }, ensure_ascii=False)
+
+    r_s1 = llm.chat(
+        messages=[{"role": "system", "content": s1_sys}, {"role": "user", "content": s1_usr}],
+        max_tokens=340,
+        temperature=0.0,
+        tag=f"B4v2_s1_{incident['incident_id']}",
+    )
+    llm_calls += 1
+    total_llm_ms += float(r_s1["latency_ms"])
+
+    raw_spec = _extract_json_dict(r_s1.get("content", "")) or {}
+    spec = _sanitize_symbiotic_spec(raw_spec, snap, g.state.envelope)
+    allow_swap = bool(spec.get("allow_cross_uav_user_swap", True))
+
+    p1_cap = min(int(phase1_t1_cap), int(max_t1_evals))
+    est_s1_delay = max(1.0, time.perf_counter() - t0 + 0.35)
+    best_plan, diags = _symbiotic_search_plan(
+        bridge,
+        g,
+        snap,
+        spec,
+        est_s1_delay,
+        t1_budget_cap=p1_cap,
+        allow_envelope_ignore=False,
+        allow_cross_swap=allow_swap,
+        t1_memo=t1_memo,
+    )
+    tool_trace.append({
+        "stage": "stage1_reserved_probe",
+        "used_t1": g.state.used_t1_evals,
+        "used_t2": g.state.used_t2_checks,
+        "plan_found": best_plan is not None,
+        "elapsed_s": round(time.perf_counter() - t0, 3),
+    })
+
+    cr = None
+    rej_payload = None
+    fb_check = None
+
+    if best_plan is not None:
+        ok_c, rsn_c, norm_c = g.validate_tool_call({
+            "tool_name": "T4_commit_fleet_dispatch", "args": {"plan": best_plan},
+        })
+        if ok_c and norm_c is not None:
+            cr, obs_c = _commit_b4(bridge, g, norm_c["args"]["plan"], t0, require_service=True)
+            tool_trace.append({"stage": "stage1_commit", "committed": cr is not None, "detail": obs_c})
+        else:
+            tool_trace.append({"stage": "stage1_commit_blocked", "reason": rsn_c})
+
+    # ------------------------------------------------------------------
+    # Stage 2: Physics-Grounded Agentic Bottleneck Diagnosis -> T3 Call
+    # ------------------------------------------------------------------
+    orc: Optional[Dict[str, Any]] = None
+    if cr is None and g.state.probed_physics and g.state.used_clarifications < g.state.max_clarifications:
+        uniq_diags: List[str] = []
+        for d_item in diags:
+            if d_item not in uniq_diags:
+                uniq_diags.append(d_item)
+            if len(uniq_diags) >= 8:
+                break
+
+        s2_sys = (
+            "你是6G应急AI-RAN慢环瓶颈协商智能体。阶段1物理探针已证实初始红线无解。"
+            "请根据 T1/T2 物理报错证据（区分：1W功放SINR饱和 vs 低电/逆风接力断档 vs 双机低电运力不足），"
+            "立即调用 T3_ask_commander_clarification 精准报告物理根因并申请最小必要豁免。"
+            "CRITICAL: 工具调用前文字不超过20字！"
+        )
+        s2_usr = json.dumps({
+            "commander_prompt": incident["commander_prompt"],
+            "authorized_envelope": incident["initial_envelope"],
+            "uavs_battery_and_hold": [
+                {
+                    "uav_id": u["uav_id"],
+                    "init_soc_pct": u["init_soc_pct"],
+                    "speed_cap_mps": u["speed_cap_mps"],
+                    "max_safe_hover_hold_s_at_20pct": u["max_safe_hover_hold_s_at_20pct"],
+                }
+                for u in snap["uavs"]
+            ],
+            "stage1_physics_diagnostics": uniq_diags,
+        }, ensure_ascii=False)
+
+        r_s2 = llm.chat(
+            messages=[{"role": "system", "content": s2_sys}, {"role": "user", "content": s2_usr}],
+            tools=T3_CLARIFY_ONLY_SCHEMA,
+            tool_choice="auto",
+            max_tokens=280,
+            temperature=0.0,
+            tag=f"B4v2_s2_{incident['incident_id']}",
+        )
+        llm_calls += 1
+        total_llm_ms += float(r_s2["latency_ms"])
+
+        b_type = ";".join(uniq_diags[:3]) or "physics_infeasible"
+        req_ovr = "request_minimal_soft_sla_or_rth_override"
+        tcalls_s2 = r_s2.get("tool_calls") or []
+        if tcalls_s2:
+            raw_a = tcalls_s2[0].get("function", {}).get("arguments", "{}")
+            try:
+                pa = json.loads(raw_a) if isinstance(raw_a, str) else raw_a
+                if isinstance(pa, dict):
+                    b_type = str(pa.get("bottleneck_type") or b_type)
+                    req_ovr = str(pa.get("requested_override") or req_ovr)
+            except Exception:
+                pass
+        else:
+             fallback_j = _extract_json_dict(r_s2.get("content", ""))
+             if fallback_j:
+                 b_type = str(fallback_j.get("bottleneck_type") or b_type)
+                 req_ovr = str(fallback_j.get("requested_override") or req_ovr)
+
+        ok_t3, rsn_t3, norm_t3 = g.validate_tool_call({
+            "tool_name": "T3_ask_commander_clarification",
+            "args": {"bottleneck_type": b_type, "requested_override": req_ovr},
+        })
+        if ok_t3 and norm_t3 is not None:
+            g.state.used_clarifications += 1
+            orc = query_commander_oracle(
+                incident, norm_t3["args"]["bottleneck_type"], norm_t3["args"]["requested_override"]
+            )
+            if orc["approved"]:
+                _apply_envelope_patch(g.state.envelope, orc["envelope_patch"])
+            tool_trace.append({
+                "stage": "stage2_t3_clarification",
+                "approved": bool(orc["approved"]),
+                "bottleneck_type": norm_t3["args"]["bottleneck_type"],
+                "elapsed_s": round(time.perf_counter() - t0, 3),
+            })
+        else:
+            tool_trace.append({"stage": "stage2_t3_blocked", "reason": rsn_t3})
+
+    # ------------------------------------------------------------------
+    # Stage 3A: Post-Approval Reserved-Quota Solver (E3)
+    # ------------------------------------------------------------------
+    if cr is None and orc is not None and orc.get("approved", False):
+        post_spec = copy.deepcopy(spec)
+        post_spec["gamma_by_user"] = dict(g.state.envelope.min_gamma_db_by_user)
+        post_spec["rth_pct_by_uav"] = dict(g.state.envelope.min_rth_pct_by_uav)
+        est_s3_delay = max(1.0, time.perf_counter() - t0 + 0.35)
+        post_plan, post_diags = _symbiotic_search_plan(
+            bridge,
+            g,
+            snap,
+            post_spec,
+            est_s3_delay,
+            t1_budget_cap=max_t1_evals,
+            allow_envelope_ignore=False,
+            allow_cross_swap=True,
+            t1_memo=t1_memo,
+        )
+        diags = post_diags or diags
+        if post_plan is not None:
+            ok_c3, rsn_c3, norm_c3 = g.validate_tool_call({
+                "tool_name": "T4_commit_fleet_dispatch", "args": {"plan": post_plan},
+            })
+            if ok_c3 and norm_c3 is not None:
+                cr, obs_c3 = _commit_b4(bridge, g, norm_c3["args"]["plan"], t0, require_service=True)
+                tool_trace.append({
+                    "stage": "stage3_post_approval_commit",
+                    "committed": cr is not None,
+                    "used_t1": g.state.used_t1_evals,
+                    "detail": obs_c3,
+                })
+            else:
+                tool_trace.append({"stage": "stage3_commit_blocked", "reason": rsn_c3})
+        else:
+            tool_trace.append({
+                "stage": "stage3_post_approval_no_plan",
+                "used_t1": g.state.used_t1_evals,
+                "elapsed_s": round(time.perf_counter() - t0, 3),
+            })
+
+    # ------------------------------------------------------------------
+    # Stage 3B: Verified Counterfactual Safe Rejection via T5 (E4)
+    # ------------------------------------------------------------------
+    if cr is None and (not g.state.closed):
+        cf_anchor = copy.deepcopy(spec)
+        telem_s = str(snap.get("telemetry_secondary_zone") or "West")
+        if telem_s in ZONE_META and telem_s != cf_anchor["primary_zone"]:
+            cf_anchor["secondary_zone"] = telem_s
+        else:
+            cf_anchor["secondary_zone"] = "West" if cf_anchor["primary_zone"] != "West" else "East"
+        relax_spec = _build_relaxed_counterfactual_spec(cf_anchor, snap, diags)
+        fb_plan, fb_diags = _symbiotic_search_plan(
+            bridge,
+            g,
+            snap,
+            relax_spec,
+            COUNTERFACTUAL_REF_DELAY_S,
+            t1_budget_cap=max_t1_evals,
+            allow_envelope_ignore=True,
+            allow_cross_swap=True,
+            t1_memo=t1_memo,
+        )
+        if fb_plan is not None:
+            ok_r, rsn_r, norm_r = g.validate_tool_call({
+                "tool_name": "T5_honest_reject_with_tradeoff",
+                "args": {
+                    "conflict_root_cause": ";".join((diags or fb_diags)[:3]) or "hard_constraint_conflict",
+                    "fallback_plan": fb_plan,
+                },
+            })
+            if ok_r and norm_r is not None:
+                r_fb, _ = bridge.request({
+                    "cmd": "check_fleet_plan",
+                    "plan": norm_r["args"]["fallback_plan"],
+                    "assumed_plan_delay_s": COUNTERFACTUAL_REF_DELAY_S,
+                })
+                fb_check = r_fb["plan_check"]
+                assert_zero_truth_leakage(fb_check)
+                if (not fb_check["violations"]["any_violation"]) and fb_check["zero_blackout_achieved"]:
+                    g.state.closed = True
+                    rej_payload = norm_r["args"]
+                    tool_trace.append({
+                        "stage": "stage3_t5_honest_reject",
+                        "used_t1": g.state.used_t1_evals,
+                        "elapsed_s": round(time.perf_counter() - t0, 3),
+                    })
+                else:
+                    g.state.invalid_proposals += 1
+                    tool_trace.append({"stage": "stage3_t5_fb_invalid", "fb_check": fb_check})
+            else:
+                tool_trace.append({"stage": "stage3_t5_blocked", "reason": rsn_r})
+
+    dt_total = time.perf_counter() - t0
+    pure_plan_s = float(cr["plan_delay_s"]) if cr is not None else round(dt_total, 3)
+    gm = _pack_guardrail_metrics(g)
+    out = evaluate_episode_outcome(incident, cr, rej_payload, fb_check, gm)
+    return {
+        "policy": "B4v2_BudgetReservedSymbiotic",
         "plan_delay_s": pure_plan_s,
         "wall_total_s": round(dt_total, 3),
         "llm_calls": llm_calls,
