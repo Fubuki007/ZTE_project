@@ -3,7 +3,7 @@ set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROFILE="${ER_PROFILE:-gate2}"
-WORKERS="${ER_WORKERS:-8}"
+WORKERS="${ER_WORKERS:-1}"
 OUT_DIR="${ER_OUT_DIR:-$SCRIPT_DIR/results_${PROFILE}}"
 export MATLAB_EXE="${MATLAB_EXE:-/home/jzm123/MATLAB/R2022b/bin/matlab}"
 export PYTHONUNBUFFERED=1

@@ -84,6 +84,9 @@ def paired_incident_bootstrap(
 
 def audit(result_dir: pathlib.Path) -> Dict[str, Any]:
     manifest = json.loads((result_dir / "manifest.json").read_text(encoding="utf-8"))
+    if manifest.get("mode") in ("paired24", "full", "smoke"):
+        from run_er_paired_v2 import run_paired_audit
+        return run_paired_audit(result_dir)
     summary = json.loads((result_dir / "summary.json").read_text(encoding="utf-8"))
     certs_obj = json.loads((result_dir / "candidate_certificates.json").read_text(encoding="utf-8"))
     preflight = json.loads((result_dir / "preflight_verification.json").read_text(encoding="utf-8"))

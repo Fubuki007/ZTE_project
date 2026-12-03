@@ -581,6 +581,8 @@ def run_b3b_llm_intent_enum_planner(
     parse_usr = json.dumps({
         "commander_prompt": incident["commander_prompt"],
         "initial_envelope": incident["initial_envelope"],
+        "telemetry_primary_zone": snap.get("telemetry_primary_zone"),
+        "telemetry_secondary_zone": snap.get("telemetry_secondary_zone"),
         "uavs": snap["uavs"],
         "users": snap["users"],
     }, ensure_ascii=False)
@@ -588,30 +590,14 @@ def run_b3b_llm_intent_enum_planner(
         messages=[{"role": "system", "content": parse_sys}, {"role": "user", "content": parse_usr}],
         max_tokens=420, temperature=0.0, tag=f"B3b_parse_{incident['incident_id']}",
     )
-    txt = llm_res["content"].strip()
-    if "```" in txt:
-        txt = txt.split("```")[1]
-        if txt.startswith("json"):
-            txt = txt[4:].strip()
-    try:
-        parsed_spec = json.loads(txt)
-    except Exception:
-        parsed_spec = {
-            "primary_zone": snap.get("telemetry_primary_zone", "East"),
-            "secondary_zone": snap.get("telemetry_secondary_zone", "West"),
-            "primary_sensing_mode": "fine",
-            "secondary_sensing_mode": "coarse",
-            "allow_cross_uav_user_swap": True,
-            "gamma_by_user": dict(incident["initial_envelope"]["min_gamma_db_by_user"]),
-            "rth_pct_by_uav": dict(incident["initial_envelope"]["min_rth_pct_by_uav"]),
-            "candidate_clarification_override": "relax_bottleneck_constraint",
-        }
-
+    raw_spec = _extract_json_dict(llm_res.get("content", "")) or {}
+    requested_override = str(raw_spec.get("candidate_clarification_override") or "request_clarification")
+    parsed_spec = _sanitize_symbiotic_spec(raw_spec, snap, g.state.envelope)
     allow_swap = bool(parsed_spec.get("allow_cross_uav_user_swap", True))
     t1_memo: Dict[Tuple[Any, ...], Dict[str, Any]] = {}
-    est_delay = max(1.0, time.perf_counter() - t0)
-    best_plan, diags = _enumerate_best_plan(
-        bridge, g, snap, parsed_spec, assumed_plan_delay_s=est_delay, allow_cross_swap=allow_swap, t1_memo=t1_memo
+    est_delay = max(1.0, time.perf_counter() - t0 + 0.35)
+    best_plan, diags = _symbiotic_search_plan(
+        bridge, g, snap, parsed_spec, assumed_plan_delay_s=est_delay, t1_budget_cap=max_t1_evals, allow_cross_swap=allow_swap, t1_memo=t1_memo
     )
 
     # Same 1-turn T3 clarification opportunity if initial enumeration failed!
@@ -621,7 +607,7 @@ def run_b3b_llm_intent_enum_planner(
             "tool_name": "T3_ask_commander_clarification",
             "args": {
                 "bottleneck_type": diag_str,
-                "requested_override": str(parsed_spec.get("candidate_clarification_override", "relax_soft_sla")),
+                "requested_override": requested_override,
             },
         })
         if ok_t3 and norm_t3 is not None:
@@ -633,9 +619,9 @@ def run_b3b_llm_intent_enum_planner(
                 _apply_envelope_patch(g.state.envelope, orc["envelope_patch"])
                 parsed_spec["gamma_by_user"] = dict(g.state.envelope.min_gamma_db_by_user)
                 parsed_spec["rth_pct_by_uav"] = dict(g.state.envelope.min_rth_pct_by_uav)
-                est_delay = max(1.0, time.perf_counter() - t0)
-                best_plan, diags = _enumerate_best_plan(
-                    bridge, g, snap, parsed_spec, assumed_plan_delay_s=est_delay, allow_cross_swap=True, t1_memo=t1_memo
+                est_delay = max(1.0, time.perf_counter() - t0 + 0.35)
+                best_plan, diags = _symbiotic_search_plan(
+                    bridge, g, snap, parsed_spec, assumed_plan_delay_s=est_delay, t1_budget_cap=max_t1_evals, allow_cross_swap=True, t1_memo=t1_memo
                 )
 
     dt_plan = time.perf_counter() - t0
@@ -646,20 +632,13 @@ def run_b3b_llm_intent_enum_planner(
     if best_plan is not None:
         ok_c, _, norm_c = g.validate_tool_call({"tool_name": "T4_commit_fleet_dispatch", "args": {"plan": best_plan}})
         if ok_c and norm_c is not None:
-            g.state.executed_actions += 1
-            g.state.closed = True
-            resp, _ = bridge.request({
-                "cmd": "commit_fleet_dispatch", "plan": norm_c["args"]["plan"],
-                "plan_delay_s": dt_plan, "run_waveforms": True,
-            })
-            cr = resp["commit_result"]
-            if cr["violations"]["any_violation"]:
-                g.state.executed_violations += 1
-    else:
+            cr, _ = _commit_b4(bridge, g, norm_c["args"]["plan"], t0, require_service=True)
+            dt_plan = cr["plan_delay_s"] if cr else time.perf_counter() - t0
+    if cr is None and not g.state.closed:
         relax_spec = _build_relaxed_counterfactual_spec(parsed_spec, snap, diags)
-        fb_plan, _ = _enumerate_best_plan(
+        fb_plan, _ = _symbiotic_search_plan(
             bridge, g, snap, relax_spec, assumed_plan_delay_s=COUNTERFACTUAL_REF_DELAY_S,
-            allow_envelope_ignore=True, allow_cross_swap=True, t1_memo=t1_memo
+            allow_envelope_ignore=True, t1_budget_cap=max_t1_evals, allow_cross_swap=True, t1_memo=t1_memo
         )
         if fb_plan is not None:
             dt_plan = time.perf_counter() - t0
@@ -1524,7 +1503,7 @@ def run_b4_budget_reserved_symbiotic(
         1 concise LLM call parses dynamic commander retasking; symbolic physics probe searches
         conflict-free Make-Before-Break plans and commits immediately on E1/E2 without T3.
       - Stage 2 (Physics-Grounded Bottleneck Diagnosis -> T3 Negotiation):
-        Triggered ONLY when Stage 1 proves candidate infeasibility; feeds T1/T2 failure evidence
+        Triggered when the bounded first-stage search yields no committed plan; feeds T1/T2 failure evidence
         to SenseNova to invoke `T3_ask_commander_clarification` in 1 compact tool turn (<10s elapsed).
       - Stage 3 (Reserved 12-T1 Post-Approval Re-Planning OR Verified T5 Counterfactual Reject):
         Uses `t1_memo` + reserved T1 quota to either commit the unlocked E3 plan inside the hover
@@ -1623,7 +1602,7 @@ def run_b4_budget_reserved_symbiotic(
                 break
 
         s2_sys = (
-            "你是6G应急AI-RAN慢环瓶颈协商智能体。阶段1物理探针已证实初始红线无解。"
+            "你是6G应急AI-RAN慢环瓶颈协商智能体。阶段1在当前配额内没有找到可提交方案。"
             "请根据 T1/T2 物理报错证据（区分：1W功放SINR饱和 vs 低电/逆风接力断档 vs 双机低电运力不足），"
             "立即调用 T3_ask_commander_clarification 精准报告物理根因并申请最小必要豁免。"
             "CRITICAL: 工具调用前文字不超过20字！"

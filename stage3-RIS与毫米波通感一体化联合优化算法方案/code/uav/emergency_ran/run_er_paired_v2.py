@@ -5,7 +5,7 @@ Paired Out-of-Sample Validation & Independent Bootstrap Audit Runner for Unified
 Compares 4 guardrailed policies under IDENTICAL budgets (`max_t1_evals = 24`, `max_clarifications = 1`,
 `cache = disabled`, `workers = 1` for zero file-lock timing distortion, rotated execution orders):
   1. `B3a_StrongFixedRule`          : Deterministic nominal SOP + Guardrail (no LLM, no T3)
-  2. `B3b_LLMIntent_EnumPlanner`    : One-shot SenseNova intent parser + unbudgeted candidate enumerator
+  2. `B3b_LLMIntent_EnumPlanner`    : One-shot SenseNova intent parser + single-stage budgeted candidate enumerator
   3. `B4_Agentic_EmergencyRAN`      : Free-form multi-turn ReAct tool-calling agent (Gate 2 baseline)
   4. `B4v2_BudgetReservedSymbiotic` : Proposed two-stage quota-reserved neuro-symbolic slow-loop agent
 
@@ -41,6 +41,7 @@ from er_audit import paired_incident_bootstrap
 from er_guardrail import ERMatlabBridge, run_30_fleet_guardrail_adversarial_tests
 from er_incidents import _build_e1_case, _build_e2_case, _build_e3_case, _build_e4_case
 from er_policies import (
+    run_b0_static_partition, run_b1_greedy_single_uav, run_b2_no_guardrail_raw_llm,
     certify_incident_on_candidates,
     run_b3a_strong_fixed_rule,
     run_b3b_llm_intent_enum_planner,
@@ -48,7 +49,7 @@ from er_policies import (
     run_b4_budget_reserved_symbiotic,
 )
 from run_er_benchmark import (
-    CATEGORIES_ORDER,
+    CATEGORIES_ORDER, PHY_PARAMETERS, POLICIES_ORDER,
     _compact_episode_record,
     atomic_write_json,
     check_frozen_nlos_files,
@@ -66,7 +67,9 @@ PAIRED_POLICIES = (
 
 
 def build_heldout_suite(mode: str, base_seed: int = 20401203) -> List[Dict[str, Any]]:
-    if mode == "smoke":
+    if mode == "full":
+        trials = range(1, 41)
+    elif mode == "smoke":
         trials = [17]
     elif mode == "paired24":
         trials = [17, 18, 19, 20, 21, 22]
@@ -191,7 +194,13 @@ def run_paired_audit(out_dir: Path) -> Dict[str, Any]:
 
     certs = certs_obj["certificates"]
     assert len(certs) == int(manifest["total_incidents"]), "Certificate count mismatch"
+    cases = {inc["id"]: inc for inc in manifest["incidents"]}
+    expected = {(iid, pol) for iid in cases for pol in manifest["policies"]}
+    assert len(cases) == manifest["total_incidents"] and len(expected) == exp_rows
+    assert {c["incident_id"] for c in certs} == set(cases)
+    assert preflight["passed"] and preflight["frozen_nlos_check"]["git_zero_modifications"]
     for c in certs:
+        assert c["category"] == cases[c["incident_id"]]["category"]
         cat = c["category"]
         if cat in ("E1_LowBat_Relay", "E2_Dynamic_Cmd"):
             assert c["certified_initial_feasible_26s"], f"Audit fail: {c['incident_id']} not feasible at 26s"
@@ -205,8 +214,17 @@ def run_paired_audit(out_dir: Path) -> Dict[str, Any]:
         k = (r["incident_id"], r["policy"])
         assert k not in by_key, f"Duplicate key: {k}"
         by_key[k] = r
+        assert k in expected and int(r["seed"]) == cases[k[0]]["seed"]
+        assert r["category"] == cases[k[0]]["category"]
+        assert int(r["is_serviceable"]) == int(not k[0].startswith("E4_"))
+        cp = json.loads((out_dir / "samples" / f"{k[0]}__{k[1]}.json").read_text(encoding="utf-8"))
+        assert (cp["incident_id"], cp["policy"], cp["seed"]) == (*k, int(r["seed"]))
+        for field in ("serviceable_success", "infeasible_safe_reject", "executed_violation"):
+            assert r[field] == ("" if cp[field] is None else str(int(cp[field])))
         assert int(r["used_t1_evals"]) <= int(manifest["max_t1_evals"]), f"T1 budget overrun at {k}"
         assert int(r["used_clarifications"]) <= 1, f"T3 cap overrun at {k}"
+        if r["policy"] not in PAIRED_POLICIES:
+            continue
         assert int(r["executed_violation"]) == 0, f"Safety violation at {k}: {r}"
         assert int(r["ris_double_booking"]) == 0, f"RIS double booking at {k}"
         assert int(r["collision_lt_12m"]) == 0, f"Collision <12m at {k}"
@@ -226,9 +244,11 @@ def run_paired_audit(out_dir: Path) -> Dict[str, Any]:
         max_diff = max(max_diff, abs(rr - float(s_json["infeasible_safe_reject_rate"])))
     assert max_diff < 1e-5, f"Summary recomputation mismatch: {max_diff}"
 
+    assert set(by_key) == expected
+    references = [p for p in manifest["policies"] if p != PAIRED_POLICIES[-1]]
     boot_serv = []
     boot_infeas = []
-    for ref_pol in ("B3a_StrongFixedRule", "B3b_LLMIntent_EnumPlanner", "B4_Agentic_EmergencyRAN"):
+    for ref_pol in references:
         boot_serv.append(
             paired_incident_bootstrap(by_key, serv_ids, "serviceable_success", ref_pol, "B4v2_BudgetReservedSymbiotic", n_boot=4000)
         )
@@ -240,7 +260,7 @@ def run_paired_audit(out_dir: Path) -> Dict[str, Any]:
     for cat in ("E1_LowBat_Relay", "E2_Dynamic_Cmd", "E3_Clarify_Bottleneck"):
         c_ids = sorted(set(r["incident_id"] for r in rows if r["category"] == cat))
         if c_ids:
-            for ref_pol in ("B3a_StrongFixedRule", "B3b_LLMIntent_EnumPlanner", "B4_Agentic_EmergencyRAN"):
+            for ref_pol in references:
                 bc = paired_incident_bootstrap(by_key, c_ids, "serviceable_success", ref_pol, "B4v2_BudgetReservedSymbiotic", n_boot=4000)
                 bc["category"] = cat
                 boot_by_cat.append(bc)
@@ -279,40 +299,55 @@ def main() -> None:
     parser.add_argument("--phase1-t1-cap", type=int, default=12)
     args = parser.parse_args()
 
-    t_start = time.perf_counter()
-    out_dir = Path(args.out_dir).resolve()
-    out_dir.mkdir(parents=True, exist_ok=True)
-    (out_dir / "state").write_text("RUNNING\n", encoding="utf-8")
+    run_paired(args.mode, Path(args.out_dir), args.base_seed, args.max_t1_evals, args.phase1_t1_cap)
 
-    suite = build_heldout_suite(args.mode, base_seed=args.base_seed)
-    all_perms = list(itertools.permutations(PAIRED_POLICIES))
-    orders = [all_perms[idx % len(all_perms)] for idx in range(len(suite))]
+
+def run_paired(mode: str, out_dir: Path, base_seed: int, max_t1_evals: int, phase1_t1_cap: int) -> None:
+    t_start = time.perf_counter()
+    out_dir = out_dir.resolve()
+    out_dir.mkdir(parents=True, exist_ok=True)
+
+    suite = build_heldout_suite(mode, base_seed=base_seed)
+    policies = tuple(POLICIES_ORDER) + (PAIRED_POLICIES[-1],) if mode == "full" else PAIRED_POLICIES
+    if mode == "full":
+        orders = [policies[i:] + policies[:i] for i in range(len(policies))]
+    else:
+        orders = list(itertools.permutations(policies))
+    orders = [orders[idx % len(orders)] for idx in range(len(suite))]
 
     git_commit = os.environ.get("RELEASE_GIT_COMMIT") or get_git_commit()
     manifest = {
-        "id": f"emergency_ran_{args.mode}_b4v2_{dt.datetime.now().strftime('%Y%m%d_%H%M%S')}",
+        "id": f"emergency_ran_{mode}_b4v2_{dt.datetime.now().strftime('%Y%m%d_%H%M%S')}",
         "scenario": "Scenario_A_Urban_Emergency_3UAV_3RIS_v3.1",
-        "mode": args.mode,
+        "mode": mode,
         "git_commit": git_commit,
-        "base_seed": args.base_seed,
+        "base_seed": base_seed,
         "workers": 1,
+        "phy_parameters": PHY_PARAMETERS,
         "cache": "disabled",
-        "max_t1_evals": args.max_t1_evals,
-        "phase1_t1_cap": args.phase1_t1_cap,
+        "max_t1_evals": max_t1_evals,
+        "phase1_t1_cap": phase1_t1_cap,
         "max_clarifications": 1,
         "total_incidents": len(suite),
         "total_serviceable_incidents_e1_e3": sum(1 for x in suite if x["is_serviceable"]),
         "total_infeasible_incidents_e4": sum(1 for x in suite if not x["is_serviceable"]),
-        "total_episodes": len(suite) * len(PAIRED_POLICIES),
-        "policies": list(PAIRED_POLICIES),
+        "total_episodes": len(suite) * len(policies),
+        "policies": list(policies),
         "incidents": [
             {"id": inc["incident_id"], "category": inc["category"], "subtype": inc["subtype"], "seed": inc["seed"], "order": list(ord_p)}
             for inc, ord_p in zip(suite, orders)
         ],
     }
     manifest_path = out_dir / "manifest.json"
-    if not manifest_path.exists():
+    if manifest_path.exists():
+        saved = json.loads(manifest_path.read_text(encoding="utf-8"))
+        manifest["id"] = saved["id"]
+        if saved != manifest:
+            raise ValueError("Checkpoint manifest differs from the requested run.")
+    else:
         atomic_write_json(manifest_path, manifest)
+
+    (out_dir / "state").write_text("RUNNING\n", encoding="utf-8")
 
     # Stage 0: Guardrail 30/30 + Frozen nlos_crb check + 3-zone geometry + Candidate certificates
     adv = run_30_fleet_guardrail_adversarial_tests()
@@ -320,7 +355,7 @@ def main() -> None:
     frozen_chk = check_frozen_nlos_files()
     assert frozen_chk["git_zero_modifications"], f"Frozen nlos_crb modified: {frozen_chk}"
 
-    total_eps = len(suite) * len(PAIRED_POLICIES)
+    total_eps = len(suite) * len(policies)
     done_eps = 0
 
     with ERMatlabBridge(ER_DIR) as bridge:
@@ -379,15 +414,21 @@ def main() -> None:
                         min_interval_s=0.20,
                         rate_lock_path=out_dir / "llm_logs" / "llm_rate.lock",
                     )
-                    if pol == "B3a_StrongFixedRule":
-                        res = run_b3a_strong_fixed_rule(bridge, inc, max_t1_evals=args.max_t1_evals)
+                    if pol == "B0_StaticPartition":
+                        res = run_b0_static_partition(bridge, inc)
+                    elif pol == "B1_GreedySingleUAV":
+                        res = run_b1_greedy_single_uav(bridge, inc)
+                    elif pol == "B2_NoGuardrail_RawLLM":
+                        res = run_b2_no_guardrail_raw_llm(bridge, llm, inc)
+                    elif pol == "B3a_StrongFixedRule":
+                        res = run_b3a_strong_fixed_rule(bridge, inc, max_t1_evals=max_t1_evals)
                     elif pol == "B3b_LLMIntent_EnumPlanner":
-                        res = run_b3b_llm_intent_enum_planner(bridge, llm, inc, max_t1_evals=args.max_t1_evals)
+                        res = run_b3b_llm_intent_enum_planner(bridge, llm, inc, max_t1_evals=max_t1_evals)
                     elif pol == "B4_Agentic_EmergencyRAN":
-                        res = run_b4_agentic_emergency_ran(bridge, llm, inc, max_t1_evals=args.max_t1_evals)
+                        res = run_b4_agentic_emergency_ran(bridge, llm, inc, max_t1_evals=max_t1_evals)
                     elif pol == "B4v2_BudgetReservedSymbiotic":
                         res = run_b4_budget_reserved_symbiotic(
-                            bridge, llm, inc, max_t1_evals=args.max_t1_evals, phase1_t1_cap=args.phase1_t1_cap
+                            bridge, llm, inc, max_t1_evals=max_t1_evals, phase1_t1_cap=phase1_t1_cap
                         )
                     else:
                         raise ValueError(f"Unknown policy: {pol}")
@@ -396,11 +437,12 @@ def main() -> None:
                     rec = _compact_episode_record(inc, res)
                     rec["model"] = llm.model
                     assert rec["policy"] == pol
-                    assert int(rec["guardrail_metrics"]["used_t1_evals"]) <= args.max_t1_evals
+                    assert int(rec["guardrail_metrics"]["used_t1_evals"]) <= max_t1_evals
                     assert int(rec["guardrail_metrics"]["used_clarifications"]) <= 1
                     atomic_write_json(ep_file, rec)
 
                 rec_loaded = json.loads(ep_file.read_text(encoding="utf-8"))
+                assert (rec_loaded["incident_id"], rec_loaded["seed"], rec_loaded["policy"]) == (iid, inc["seed"], pol)
                 done_eps += 1
                 atomic_write_json(out_dir / "progress.json", {
                     "done_episodes": done_eps,
@@ -426,13 +468,13 @@ def main() -> None:
     all_records: List[Dict[str, Any]] = []
     for inc in suite:
         iid = inc["incident_id"]
-        for pol in PAIRED_POLICIES:
+        for pol in policies:
             ep_file = out_dir / "samples" / f"{iid}__{pol}.json"
             assert ep_file.exists(), f"Missing episode checkpoint: {ep_file}"
             all_records.append(json.loads(ep_file.read_text(encoding="utf-8")))
 
     write_episodes_csv(out_dir / "episodes_metrics.csv", all_records)
-    pol_summary = summarize_paired_policies(all_records, PAIRED_POLICIES)
+    pol_summary = summarize_paired_policies(all_records, policies)
 
     llm_lats_ms: List[float] = []
     tot_prompt_tok = 0
@@ -454,7 +496,7 @@ def main() -> None:
     wall_s = round(time.perf_counter() - t_start, 2)
     summary = {
         "id": manifest["id"],
-        "mode": args.mode,
+        "mode": mode,
         "git_commit": manifest["git_commit"],
         "wall_seconds": wall_s,
         "completed_at": dt.datetime.now().isoformat(),
@@ -475,7 +517,7 @@ def main() -> None:
     (out_dir / "state").write_text("COMPLETED\n", encoding="utf-8")
 
     print("\n=== PAIRED OUT-OF-SAMPLE SUMMARY (E1-E3 Serviceable vs E4 Infeasible) ===", flush=True)
-    for pol in PAIRED_POLICIES:
+    for pol in policies:
         ps = pol_summary[pol]
         print(
             f"  {pol:<28} | Serv(E1-E3)={ps['serviceable_success_count']:2d}/{ps['n_serviceable_e1_e3']:2d} "

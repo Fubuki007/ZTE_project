@@ -6,7 +6,7 @@ Urban Emergency 3-UAV x 3-RIS Symbiotic Agentic AI-RAN (v3.1 - Gate 2 & Gate 3).
 Profiles:
   - `smoke` :   4 incidents (1 per E1-E4) x 6 policies =  24 episodes (local smoke test per AGENTS.md)
   - `gate2` :  40 incidents (10 per E1-E4) x 6 policies = 240 episodes (remote server Gate 2)
-  - `full`  : 160 incidents (40 per E1-E4) x 6 policies = 960 episodes (remote server Gate 3)
+  - `full`  : 160 incidents x 7 policies = 1120 episodes (single-worker Gate 3)
 
 Strict Audit & Checkpointing Features:
   - Stage 0 pre-flight verification: 30/30 adversarial guardrail tests, 3-zone x 5-waypoint NLoS
@@ -70,6 +70,23 @@ CATEGORIES_ORDER = [
     "E3_Clarify_Bottleneck",
     "E4_Hard_Conflict",
 ]
+
+
+PHY_PARAMETERS = {
+    "fc_ghz": 28.0,
+    "subcarriers": 12672,
+    "bandwidth_ghz": 1.52064,
+    "tx_antennas": 16,
+    "rx_antennas": 64,
+    "ris_elements_per_panel": 1024,
+    "ris_bits": 2,
+    "symbols_per_cpi": 512,
+    "tdm_superframe_ms": 20.0,
+    "timeline_horizon_s": 60.0,
+    "timeline_dt_s": 0.5,
+    "collision_substep_s": 0.1,
+    "min_uav_sep_m": 12.0,
+}
 
 
 def atomic_write_json(path: Path, data: Any) -> None:
@@ -487,11 +504,19 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--profile", choices=["smoke", "gate2", "full"], required=True)
     parser.add_argument("--out-dir", required=True)
-    parser.add_argument("--workers", type=int, default=8)
+    parser.add_argument("--workers", type=int)
     parser.add_argument("--base-seed", type=int, default=20261203)
     parser.add_argument("--max-t1-evals", type=int, default=24)
     args = parser.parse_args()
 
+    if args.profile == "full":
+        if args.workers not in (None, 1):
+            parser.error("Gate 3 measures online latency and requires --workers 1.")
+        from run_er_paired_v2 import run_paired
+        run_paired("full", Path(args.out_dir), args.base_seed, args.max_t1_evals, 12)
+        return
+    if args.workers is None:
+        args.workers = 8
     t_start = time.perf_counter()
     out_dir = Path(args.out_dir).resolve()
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -515,21 +540,7 @@ def main() -> None:
         "total_episodes": len(suite) * len(POLICIES_ORDER),
         "policies": POLICIES_ORDER,
         "categories": CATEGORIES_ORDER,
-        "phy_parameters": {
-            "fc_ghz": 28.0,
-            "subcarriers": 12672,
-            "bandwidth_ghz": 1.52064,
-            "tx_antennas": 16,
-            "rx_antennas": 64,
-            "ris_elements_per_panel": 1024,
-            "ris_bits": 2,
-            "symbols_per_cpi": 512,
-            "tdm_superframe_ms": 20.0,
-            "timeline_horizon_s": 60.0,
-            "timeline_dt_s": 0.5,
-            "collision_substep_s": 0.1,
-            "min_uav_sep_m": 12.0,
-        },
+        "phy_parameters": PHY_PARAMETERS,
         "started_at": dt.datetime.now().isoformat(),
     }
     atomic_write_json(out_dir / "manifest.json", manifest)
