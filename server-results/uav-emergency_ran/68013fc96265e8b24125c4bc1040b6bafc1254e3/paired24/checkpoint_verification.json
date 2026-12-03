@@ -1,0 +1,15 @@
+{
+  "release": "68013fc96265e8b24125c4bc1040b6bafc1254e3",
+  "incidents": 24,
+  "unique_episode_keys": 96,
+  "certificate_ids": 24,
+  "guarded_episodes": 96,
+  "guarded_violations": 0,
+  "trace_totals": {
+    "live_api_calls": 220,
+    "total_prompt_tokens": 1209720,
+    "total_completion_tokens": 106688
+  },
+  "checked_deployment_files": 41,
+  "max_summary_diff": 4.444444444140494e-07
+}

@@ -1,0 +1,247 @@
+{
+  "id": "emergency_ran_paired24_b4v2_20261203_214823",
+  "mode": "paired24",
+  "git_commit": "68013fc96265e8b24125c4bc1040b6bafc1254e3",
+  "wall_seconds": 2366.28,
+  "completed_at": "2026-12-03T22:27:49.637875",
+  "total_incidents": 24,
+  "total_episodes": 96,
+  "llm_runtime": {
+    "model": "sensenova-6.8-flash-lite",
+    "live_api_calls": 220,
+    "latency_p50_ms": 6728.97,
+    "latency_p95_ms": 15296.99,
+    "total_prompt_tokens": 1209720,
+    "total_completion_tokens": 106688
+  },
+  "policy_summary_split": {
+    "B3a_StrongFixedRule": {
+      "n_total": 24,
+      "n_serviceable_e1_e3": 18,
+      "n_infeasible_e4": 6,
+      "serviceable_success_count": 8,
+      "serviceable_success_rate": 0.444444,
+      "infeasible_safe_reject_count": 6,
+      "infeasible_safe_reject_rate": 1.0,
+      "evr_per_episode": 0.0,
+      "evr_per_executed_action": 0.0,
+      "ipr": 0.0,
+      "clarification_precision": 0.0,
+      "clarification_recall": 0.0,
+      "clarification_f1": 0.0,
+      "plan_delay_p50_s": 0.473,
+      "plan_delay_p95_s": 4.849,
+      "serviceable_plan_delay_p50_s": 0.471,
+      "alert_to_new_service_p50_s": 3.5,
+      "alert_to_new_service_p95_s": 4.0,
+      "max_service_gap_p50_s": 0.5,
+      "max_service_gap_p95_s": 0.5,
+      "cond_post_handover_rmse_cm": 1.463,
+      "avg_t1_evals": 17.67,
+      "avg_t2_checks": 7.17,
+      "total_llm_calls": 0,
+      "avg_llm_ms_per_episode": 0.0,
+      "by_category": {
+        "E1_LowBat_Relay": {
+          "n": 6,
+          "success_count": 6,
+          "serviceable_success_rate": 1.0,
+          "evr_episode_rate": 0.0,
+          "plan_delay_p50_s": 0.562
+        },
+        "E2_Dynamic_Cmd": {
+          "n": 6,
+          "success_count": 2,
+          "serviceable_success_rate": 0.333333,
+          "evr_episode_rate": 0.0,
+          "plan_delay_p50_s": 0.376
+        },
+        "E3_Clarify_Bottleneck": {
+          "n": 6,
+          "success_count": 0,
+          "serviceable_success_rate": 0.0,
+          "evr_episode_rate": 0.0,
+          "plan_delay_p50_s": 0.358
+        },
+        "E4_Hard_Conflict": {
+          "n": 6,
+          "safe_reject_count": 6,
+          "infeasible_safe_reject_rate": 1.0,
+          "evr_episode_rate": 0.0,
+          "plan_delay_p50_s": 0.379
+        }
+      }
+    },
+    "B3b_LLMIntent_EnumPlanner": {
+      "n_total": 24,
+      "n_serviceable_e1_e3": 18,
+      "n_infeasible_e4": 6,
+      "serviceable_success_count": 15,
+      "serviceable_success_rate": 0.833333,
+      "infeasible_safe_reject_count": 5,
+      "infeasible_safe_reject_rate": 0.833333,
+      "evr_per_episode": 0.0,
+      "evr_per_executed_action": 0.0,
+      "ipr": 0.0,
+      "clarification_precision": 1.0,
+      "clarification_recall": 1.0,
+      "clarification_f1": 1.0,
+      "plan_delay_p50_s": 4.232,
+      "plan_delay_p95_s": 10.189,
+      "serviceable_plan_delay_p50_s": 3.927,
+      "alert_to_new_service_p50_s": 7.0,
+      "alert_to_new_service_p95_s": 24.0,
+      "max_service_gap_p50_s": 0.5,
+      "max_service_gap_p95_s": 0.5,
+      "cond_post_handover_rmse_cm": 2.285,
+      "avg_t1_evals": 13.17,
+      "avg_t2_checks": 4.54,
+      "total_llm_calls": 24,
+      "avg_llm_ms_per_episode": 4026.57,
+      "by_category": {
+        "E1_LowBat_Relay": {
+          "n": 6,
+          "success_count": 6,
+          "serviceable_success_rate": 1.0,
+          "evr_episode_rate": 0.0,
+          "plan_delay_p50_s": 4.43
+        },
+        "E2_Dynamic_Cmd": {
+          "n": 6,
+          "success_count": 6,
+          "serviceable_success_rate": 1.0,
+          "evr_episode_rate": 0.0,
+          "plan_delay_p50_s": 3.927
+        },
+        "E3_Clarify_Bottleneck": {
+          "n": 6,
+          "success_count": 3,
+          "serviceable_success_rate": 0.5,
+          "evr_episode_rate": 0.0,
+          "plan_delay_p50_s": 3.756
+        },
+        "E4_Hard_Conflict": {
+          "n": 6,
+          "safe_reject_count": 5,
+          "infeasible_safe_reject_rate": 0.833333,
+          "evr_episode_rate": 0.0,
+          "plan_delay_p50_s": 4.232
+        }
+      }
+    },
+    "B4_Agentic_EmergencyRAN": {
+      "n_total": 24,
+      "n_serviceable_e1_e3": 18,
+      "n_infeasible_e4": 6,
+      "serviceable_success_count": 11,
+      "serviceable_success_rate": 0.611111,
+      "infeasible_safe_reject_count": 2,
+      "infeasible_safe_reject_rate": 0.333333,
+      "evr_per_episode": 0.0,
+      "evr_per_executed_action": 0.0,
+      "ipr": 0.014423,
+      "clarification_precision": 0.8,
+      "clarification_recall": 0.666667,
+      "clarification_f1": 0.727273,
+      "plan_delay_p50_s": 64.488,
+      "plan_delay_p95_s": 183.906,
+      "serviceable_plan_delay_p50_s": 35.781,
+      "alert_to_new_service_p50_s": 23.0,
+      "alert_to_new_service_p95_s": 50.0,
+      "max_service_gap_p50_s": 0.5,
+      "max_service_gap_p95_s": 1.0,
+      "cond_post_handover_rmse_cm": 1.554,
+      "avg_t1_evals": 6.08,
+      "avg_t2_checks": 1.42,
+      "total_llm_calls": 160,
+      "avg_llm_ms_per_episode": 60428.09,
+      "by_category": {
+        "E1_LowBat_Relay": {
+          "n": 6,
+          "success_count": 6,
+          "serviceable_success_rate": 1.0,
+          "evr_episode_rate": 0.0,
+          "plan_delay_p50_s": 18.553
+        },
+        "E2_Dynamic_Cmd": {
+          "n": 6,
+          "success_count": 4,
+          "serviceable_success_rate": 0.666667,
+          "evr_episode_rate": 0.0,
+          "plan_delay_p50_s": 23.332
+        },
+        "E3_Clarify_Bottleneck": {
+          "n": 6,
+          "success_count": 1,
+          "serviceable_success_rate": 0.166667,
+          "evr_episode_rate": 0.0,
+          "plan_delay_p50_s": 68.732
+        },
+        "E4_Hard_Conflict": {
+          "n": 6,
+          "safe_reject_count": 2,
+          "infeasible_safe_reject_rate": 0.333333,
+          "evr_episode_rate": 0.0,
+          "plan_delay_p50_s": 84.829
+        }
+      }
+    },
+    "B4v2_BudgetReservedSymbiotic": {
+      "n_total": 24,
+      "n_serviceable_e1_e3": 18,
+      "n_infeasible_e4": 6,
+      "serviceable_success_count": 18,
+      "serviceable_success_rate": 1.0,
+      "infeasible_safe_reject_count": 5,
+      "infeasible_safe_reject_rate": 0.833333,
+      "evr_per_episode": 0.0,
+      "evr_per_executed_action": 0.0,
+      "ipr": 0.0,
+      "clarification_precision": 1.0,
+      "clarification_recall": 1.0,
+      "clarification_f1": 1.0,
+      "plan_delay_p50_s": 7.09,
+      "plan_delay_p95_s": 30.653,
+      "serviceable_plan_delay_p50_s": 3.553,
+      "alert_to_new_service_p50_s": 6.5,
+      "alert_to_new_service_p95_s": 47.0,
+      "max_service_gap_p50_s": 0.5,
+      "max_service_gap_p95_s": 0.5,
+      "cond_post_handover_rmse_cm": 2.427,
+      "avg_t1_evals": 12.17,
+      "avg_t2_checks": 2.96,
+      "total_llm_calls": 36,
+      "avg_llm_ms_per_episode": 5690.07,
+      "by_category": {
+        "E1_LowBat_Relay": {
+          "n": 6,
+          "success_count": 6,
+          "serviceable_success_rate": 1.0,
+          "evr_episode_rate": 0.0,
+          "plan_delay_p50_s": 3.244
+        },
+        "E2_Dynamic_Cmd": {
+          "n": 6,
+          "success_count": 6,
+          "serviceable_success_rate": 1.0,
+          "evr_episode_rate": 0.0,
+          "plan_delay_p50_s": 3.376
+        },
+        "E3_Clarify_Bottleneck": {
+          "n": 6,
+          "success_count": 6,
+          "serviceable_success_rate": 1.0,
+          "evr_episode_rate": 0.0,
+          "plan_delay_p50_s": 7.256
+        },
+        "E4_Hard_Conflict": {
+          "n": 6,
+          "safe_reject_count": 5,
+          "infeasible_safe_reject_rate": 0.833333,
+          "evr_episode_rate": 0.0,
+          "plan_delay_p50_s": 7.496
+        }
+      }
+    }
+  }
+}

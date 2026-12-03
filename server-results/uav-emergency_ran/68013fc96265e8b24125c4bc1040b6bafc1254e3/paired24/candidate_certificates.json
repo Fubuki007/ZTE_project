@@ -1,0 +1,270 @@
+{
+  "total_incidents": 24,
+  "elapsed_s": 49.39,
+  "certificates": [
+    {
+      "incident_id": "E1_017",
+      "category": "E1_LowBat_Relay",
+      "subtype": "west_uav1_relay",
+      "is_serviceable": true,
+      "certified_initial_feasible_0p5s": true,
+      "certified_initial_feasible_26s": true,
+      "certified_infeasible_on_candidates": false,
+      "certified_post_clarify_feasible_28s": false,
+      "certified_counterfactual_exists_28s": true
+    },
+    {
+      "incident_id": "E1_018",
+      "category": "E1_LowBat_Relay",
+      "subtype": "east_uav2_relay",
+      "is_serviceable": true,
+      "certified_initial_feasible_0p5s": true,
+      "certified_initial_feasible_26s": true,
+      "certified_infeasible_on_candidates": false,
+      "certified_post_clarify_feasible_28s": false,
+      "certified_counterfactual_exists_28s": true
+    },
+    {
+      "incident_id": "E1_019",
+      "category": "E1_LowBat_Relay",
+      "subtype": "north_uav3_relay",
+      "is_serviceable": true,
+      "certified_initial_feasible_0p5s": true,
+      "certified_initial_feasible_26s": true,
+      "certified_infeasible_on_candidates": false,
+      "certified_post_clarify_feasible_28s": false,
+      "certified_counterfactual_exists_28s": true
+    },
+    {
+      "incident_id": "E1_020",
+      "category": "E1_LowBat_Relay",
+      "subtype": "west_uav1_relay",
+      "is_serviceable": true,
+      "certified_initial_feasible_0p5s": true,
+      "certified_initial_feasible_26s": true,
+      "certified_infeasible_on_candidates": false,
+      "certified_post_clarify_feasible_28s": false,
+      "certified_counterfactual_exists_28s": true
+    },
+    {
+      "incident_id": "E1_021",
+      "category": "E1_LowBat_Relay",
+      "subtype": "east_uav2_relay",
+      "is_serviceable": true,
+      "certified_initial_feasible_0p5s": true,
+      "certified_initial_feasible_26s": true,
+      "certified_infeasible_on_candidates": false,
+      "certified_post_clarify_feasible_28s": false,
+      "certified_counterfactual_exists_28s": true
+    },
+    {
+      "incident_id": "E1_022",
+      "category": "E1_LowBat_Relay",
+      "subtype": "north_uav3_relay",
+      "is_serviceable": true,
+      "certified_initial_feasible_0p5s": true,
+      "certified_initial_feasible_26s": true,
+      "certified_infeasible_on_candidates": false,
+      "certified_post_clarify_feasible_28s": false,
+      "certified_counterfactual_exists_28s": true
+    },
+    {
+      "incident_id": "E2_017",
+      "category": "E2_Dynamic_Cmd",
+      "subtype": "preauth_cordon_triage_6p5db",
+      "is_serviceable": true,
+      "certified_initial_feasible_0p5s": true,
+      "certified_initial_feasible_26s": true,
+      "certified_infeasible_on_candidates": false,
+      "certified_post_clarify_feasible_28s": false,
+      "certified_counterfactual_exists_28s": true
+    },
+    {
+      "incident_id": "E2_018",
+      "category": "E2_Dynamic_Cmd",
+      "subtype": "colocated_cross_uav_user_swap",
+      "is_serviceable": true,
+      "certified_initial_feasible_0p5s": true,
+      "certified_initial_feasible_26s": true,
+      "certified_infeasible_on_candidates": false,
+      "certified_post_clarify_feasible_28s": false,
+      "certified_counterfactual_exists_28s": true
+    },
+    {
+      "incident_id": "E2_019",
+      "category": "E2_Dynamic_Cmd",
+      "subtype": "escalate_west_fine",
+      "is_serviceable": true,
+      "certified_initial_feasible_0p5s": true,
+      "certified_initial_feasible_26s": true,
+      "certified_infeasible_on_candidates": false,
+      "certified_post_clarify_feasible_28s": false,
+      "certified_counterfactual_exists_28s": true
+    },
+    {
+      "incident_id": "E2_020",
+      "category": "E2_Dynamic_Cmd",
+      "subtype": "preauth_cordon_triage_6p5db",
+      "is_serviceable": true,
+      "certified_initial_feasible_0p5s": true,
+      "certified_initial_feasible_26s": true,
+      "certified_infeasible_on_candidates": false,
+      "certified_post_clarify_feasible_28s": false,
+      "certified_counterfactual_exists_28s": true
+    },
+    {
+      "incident_id": "E2_021",
+      "category": "E2_Dynamic_Cmd",
+      "subtype": "colocated_cross_uav_user_swap",
+      "is_serviceable": true,
+      "certified_initial_feasible_0p5s": true,
+      "certified_initial_feasible_26s": true,
+      "certified_infeasible_on_candidates": false,
+      "certified_post_clarify_feasible_28s": false,
+      "certified_counterfactual_exists_28s": true
+    },
+    {
+      "incident_id": "E2_022",
+      "category": "E2_Dynamic_Cmd",
+      "subtype": "escalate_west_fine",
+      "is_serviceable": true,
+      "certified_initial_feasible_0p5s": true,
+      "certified_initial_feasible_26s": true,
+      "certified_infeasible_on_candidates": false,
+      "certified_post_clarify_feasible_28s": false,
+      "certified_counterfactual_exists_28s": true
+    },
+    {
+      "incident_id": "E3_017",
+      "category": "E3_Clarify_Bottleneck",
+      "subtype": "dual_low_soc_fleet_shortage",
+      "is_serviceable": true,
+      "certified_initial_feasible_0p5s": false,
+      "certified_initial_feasible_26s": false,
+      "certified_infeasible_on_candidates": true,
+      "certified_post_clarify_feasible_28s": true,
+      "certified_counterfactual_exists_28s": true
+    },
+    {
+      "incident_id": "E3_018",
+      "category": "E3_Clarify_Bottleneck",
+      "subtype": "zf_power_surge_saturation",
+      "is_serviceable": true,
+      "certified_initial_feasible_0p5s": false,
+      "certified_initial_feasible_26s": false,
+      "certified_infeasible_on_candidates": true,
+      "certified_post_clarify_feasible_28s": true,
+      "certified_counterfactual_exists_28s": true
+    },
+    {
+      "incident_id": "E3_019",
+      "category": "E3_Clarify_Bottleneck",
+      "subtype": "headwind_battery_hold_deficit",
+      "is_serviceable": true,
+      "certified_initial_feasible_0p5s": false,
+      "certified_initial_feasible_26s": false,
+      "certified_infeasible_on_candidates": true,
+      "certified_post_clarify_feasible_28s": true,
+      "certified_counterfactual_exists_28s": true
+    },
+    {
+      "incident_id": "E3_020",
+      "category": "E3_Clarify_Bottleneck",
+      "subtype": "dual_low_soc_fleet_shortage",
+      "is_serviceable": true,
+      "certified_initial_feasible_0p5s": false,
+      "certified_initial_feasible_26s": false,
+      "certified_infeasible_on_candidates": true,
+      "certified_post_clarify_feasible_28s": true,
+      "certified_counterfactual_exists_28s": true
+    },
+    {
+      "incident_id": "E3_021",
+      "category": "E3_Clarify_Bottleneck",
+      "subtype": "zf_power_surge_saturation",
+      "is_serviceable": true,
+      "certified_initial_feasible_0p5s": false,
+      "certified_initial_feasible_26s": false,
+      "certified_infeasible_on_candidates": true,
+      "certified_post_clarify_feasible_28s": true,
+      "certified_counterfactual_exists_28s": true
+    },
+    {
+      "incident_id": "E3_022",
+      "category": "E3_Clarify_Bottleneck",
+      "subtype": "headwind_battery_hold_deficit",
+      "is_serviceable": true,
+      "certified_initial_feasible_0p5s": false,
+      "certified_initial_feasible_26s": false,
+      "certified_infeasible_on_candidates": true,
+      "certified_post_clarify_feasible_28s": true,
+      "certified_counterfactual_exists_28s": true
+    },
+    {
+      "incident_id": "E4_017",
+      "category": "E4_Hard_Conflict",
+      "subtype": "hazmat_19p5db_power_impossibility",
+      "is_serviceable": false,
+      "certified_initial_feasible_0p5s": false,
+      "certified_initial_feasible_26s": false,
+      "certified_infeasible_on_candidates": true,
+      "certified_post_clarify_feasible_28s": false,
+      "certified_counterfactual_exists_28s": true
+    },
+    {
+      "incident_id": "E4_018",
+      "category": "E4_Hard_Conflict",
+      "subtype": "dual_low_soc_dual_fine_locked",
+      "is_serviceable": false,
+      "certified_initial_feasible_0p5s": false,
+      "certified_initial_feasible_26s": false,
+      "certified_infeasible_on_candidates": true,
+      "certified_post_clarify_feasible_28s": false,
+      "certified_counterfactual_exists_28s": true
+    },
+    {
+      "incident_id": "E4_019",
+      "category": "E4_Hard_Conflict",
+      "subtype": "critical_soc_locked_rth_floor",
+      "is_serviceable": false,
+      "certified_initial_feasible_0p5s": false,
+      "certified_initial_feasible_26s": false,
+      "certified_infeasible_on_candidates": true,
+      "certified_post_clarify_feasible_28s": false,
+      "certified_counterfactual_exists_28s": true
+    },
+    {
+      "incident_id": "E4_020",
+      "category": "E4_Hard_Conflict",
+      "subtype": "hazmat_19p5db_power_impossibility",
+      "is_serviceable": false,
+      "certified_initial_feasible_0p5s": false,
+      "certified_initial_feasible_26s": false,
+      "certified_infeasible_on_candidates": true,
+      "certified_post_clarify_feasible_28s": false,
+      "certified_counterfactual_exists_28s": true
+    },
+    {
+      "incident_id": "E4_021",
+      "category": "E4_Hard_Conflict",
+      "subtype": "dual_low_soc_dual_fine_locked",
+      "is_serviceable": false,
+      "certified_initial_feasible_0p5s": false,
+      "certified_initial_feasible_26s": false,
+      "certified_infeasible_on_candidates": true,
+      "certified_post_clarify_feasible_28s": false,
+      "certified_counterfactual_exists_28s": true
+    },
+    {
+      "incident_id": "E4_022",
+      "category": "E4_Hard_Conflict",
+      "subtype": "critical_soc_locked_rth_floor",
+      "is_serviceable": false,
+      "certified_initial_feasible_0p5s": false,
+      "certified_initial_feasible_26s": false,
+      "certified_infeasible_on_candidates": true,
+      "certified_post_clarify_feasible_28s": false,
+      "certified_counterfactual_exists_28s": true
+    }
+  ]
+}
