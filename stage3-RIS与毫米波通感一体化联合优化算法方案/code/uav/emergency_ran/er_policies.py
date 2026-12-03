@@ -781,12 +781,49 @@ AGENT_TOOLS_SCHEMA: List[Dict[str, Any]] = [
 ]
 
 
+def _commit_b4(bridge, g, plan, t0, *, require_service=False):
+    """Recheck the authorized plan at the elapsed wall time before physical execution."""
+    r_chk, _ = bridge.request({
+        "cmd": "check_fleet_plan", "plan": plan, "assumed_plan_delay_s": time.perf_counter() - t0,
+    })
+    chk = r_chk["plan_check"]
+    assert_zero_truth_leakage(chk)
+    if chk["violations"]["any_violation"]:
+        g.state.invalid_proposals += 1
+        obs = {
+            "ok": False,
+            "guardrail_blocked": True,
+            "reason": f"timeline_safety_guardrail_blocked:{chk['violations']}",
+            "plan_check": chk,
+        }
+        return None, obs
+    if require_service and (not chk["zero_blackout_achieved"] or chk.get("t_new_first_service_s") is None):
+        return None, {"ok": False, "reason": "service_window_missed"}
+
+    g.state.executed_actions += 1
+    g.state.closed = True
+    dt_commit = time.perf_counter() - t0
+    r_c, _ = bridge.request({
+        "cmd": "commit_fleet_dispatch",
+        "plan": plan,
+        "plan_delay_s": dt_commit,
+        "run_waveforms": True,
+    })
+    cr = r_c["commit_result"]
+    if cr["violations"]["any_violation"]:
+        g.state.executed_violations += 1
+    obs = {"ok": True, "committed": True, "plan_delay_s": round(dt_commit, 3)}
+    return cr, obs
+
+
 def run_b4_agentic_emergency_ran(
     bridge: ERMatlabBridge,
     llm: LLMClient,
     incident: Dict[str, Any],
     max_t1_evals: int = 24,
     max_steps: int = 10,
+    *,
+    enumerate_after_approval: bool = False,
 ) -> Dict[str, Any]:
     t0 = time.perf_counter()
     init_resp, _ = bridge.request({"cmd": "init_incident", "incident": incident})
@@ -834,8 +871,10 @@ def run_b4_agentic_emergency_ran(
     total_llm_ms = 0.0
     llm_calls = 0
 
+    approved_for_planner = False
+    t1_memo = {}
     for step in range(max_steps):
-        if g.state.closed:
+        if g.state.closed or approved_for_planner:
             break
         res = llm.chat(
             messages=messages,
@@ -893,6 +932,11 @@ def run_b4_agentic_emergency_ran(
                 r_m, _ = bridge.request({"cmd": "eval_node", "args": c_args})
                 ev = r_m["eval_result"]
                 assert_zero_truth_leakage(ev)
+                if enumerate_after_approval and parsed_args.get("station_id"):
+                    key = (c_args["uav_id"], parsed_args["station_id"], c_args["ris_idx"],
+                           tuple(c_args["user_ids"]), tuple(c_args["gamma_req_db"]),
+                           c_args["target_id"], c_args["sensing_mode"])
+                    t1_memo[key] = ev
                 obs = {"ok": True, "eval_result": ev, "remaining_t1_budget": g.state.max_t1_evals - g.state.used_t1_evals}
 
             elif tname == "T2_check_fleet_plan":
@@ -912,39 +956,15 @@ def run_b4_agentic_emergency_ran(
                 orc = query_commander_oracle(incident, c_args["bottleneck_type"], c_args["requested_override"])
                 if orc["approved"]:
                     _apply_envelope_patch(g.state.envelope, orc["envelope_patch"])
+                    approved_for_planner = enumerate_after_approval
                 obs = {"ok": True, "clarification_result": orc}
 
             elif tname == "T4_commit_fleet_dispatch":
-                r_chk, _ = bridge.request({
-                    "cmd": "check_fleet_plan", "plan": c_args["plan"], "assumed_plan_delay_s": elapsed_now,
-                })
-                chk = r_chk["plan_check"]
-                assert_zero_truth_leakage(chk)
-                if chk["violations"]["any_violation"]:
-                    g.state.invalid_proposals += 1
-                    obs = {
-                        "ok": False,
-                        "guardrail_blocked": True,
-                        "reason": f"timeline_safety_guardrail_blocked:{chk['violations']}",
-                        "plan_check": chk,
-                    }
+                cr, obs = _commit_b4(bridge, g, c_args["plan"], t0)
+                if cr is None:
                     tool_trace.append({"step": step, "tool": tname, "blocked": True, "reason": obs["reason"]})
                     messages.append({"role": "tool", "tool_call_id": tc["id"], "content": json.dumps(obs, ensure_ascii=False)})
                     continue
-
-                g.state.executed_actions += 1
-                g.state.closed = True
-                dt_commit = time.perf_counter() - t0
-                r_c, _ = bridge.request({
-                    "cmd": "commit_fleet_dispatch",
-                    "plan": c_args["plan"],
-                    "plan_delay_s": dt_commit,
-                    "run_waveforms": True,
-                })
-                cr = r_c["commit_result"]
-                if cr["violations"]["any_violation"]:
-                    g.state.executed_violations += 1
-                obs = {"ok": True, "committed": True, "plan_delay_s": round(dt_commit, 3)}
 
             elif tname == "T5_honest_reject_with_tradeoff":
                 dt_rej = time.perf_counter() - t0
@@ -974,8 +994,33 @@ def run_b4_agentic_emergency_ran(
 
             tool_trace.append({"step": step, "tool": tname, "blocked": False, "summary": obs.get("ok", False)})
             messages.append({"role": "tool", "tool_call_id": tc["id"], "content": json.dumps(obs, ensure_ascii=False)})
-            if g.state.closed:
+            if g.state.closed or approved_for_planner:
                 break
+
+    if approved_for_planner:
+        env = g.state.envelope
+        primary_zone = snap["telemetry_primary_zone"]
+        secondary_zone = snap["telemetry_secondary_zone"]
+        spec = {
+            "primary_zone": primary_zone,
+            "secondary_zone": secondary_zone,
+            "primary_sensing_mode": "fine" if ZONE_META[primary_zone]["target_id"] in env.required_fine_targets else "coarse",
+            "secondary_sensing_mode": "fine" if ZONE_META[secondary_zone]["target_id"] in env.required_fine_targets else "coarse",
+            "rth_pct_by_uav": env.min_rth_pct_by_uav,
+            "gamma_by_user": env.min_gamma_db_by_user,
+        }
+        handoff_s = time.perf_counter() - t0
+        plan, _ = _enumerate_best_plan(bridge, g, snap, spec, handoff_s, t1_memo=t1_memo)
+        final_reason = "no_feasible_candidate"
+        if plan is not None:
+            ok, final_reason, call = g.validate_tool_call({
+                "tool_name": "T4_commit_fleet_dispatch", "args": {"plan": plan},
+            })
+            if ok and call is not None:
+                cr, obs = _commit_b4(bridge, g, call["args"]["plan"], t0, require_service=True)
+                final_reason = "committed" if cr else obs["reason"]
+        tool_trace.append({"step": step, "tool": "post_approval_enumerator",
+                           "handoff_s": round(handoff_s, 3), "result": final_reason})
 
     dt_total = time.perf_counter() - t0
     if cr is not None:
@@ -985,7 +1030,7 @@ def run_b4_agentic_emergency_ran(
     gm = _pack_guardrail_metrics(g)
     out = evaluate_episode_outcome(incident, cr, rej_payload, fb_check, gm)
     return {
-        "policy": "B4_Agentic_EmergencyRAN",
+        "policy": "B4_PostApprovalEnum" if enumerate_after_approval else "B4_Agentic_EmergencyRAN",
         "plan_delay_s": pure_plan_s,
         "wall_total_s": round(dt_total, 3),
         "llm_calls": llm_calls,
