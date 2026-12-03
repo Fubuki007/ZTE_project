@@ -1275,6 +1275,7 @@ def _symbiotic_search_plan(
     assumed_plan_delay_s: float,
     *,
     t1_budget_cap: int,
+    exhaustive_pairs: bool = False,
     allow_envelope_ignore: bool = False,
     allow_cross_swap: bool = True,
     t1_memo: Optional[Dict[Tuple[Any, ...], Dict[str, Any]]] = None,
@@ -1337,7 +1338,7 @@ def _symbiotic_search_plan(
         for r_idx_pos, (pri_uav_idx, sec_uav_idx) in enumerate(role_pairs):
             # Only test alternative UAV-to-zone assignment if primary assignment had T1 success
             # and failed strictly on handover flight gap where the alternate UAV is faster to primary zone!
-            if r_idx_pos > 0:
+            if r_idx_pos > 0 and not exhaustive_pairs:
                 if not (any_pri_t1_ok and (sec_uav_idx is None or any_sec_t1_ok)):
                     break
                 prev_pri = role_pairs[0][0]
@@ -1380,6 +1381,8 @@ def _symbiotic_search_plan(
 
             viable_p_stations.sort(key=lambda x: x[0], reverse=True)
             if not viable_p_stations:
+                if exhaustive_pairs:
+                    continue
                 break
             any_pri_t1_ok = True
 
@@ -1419,6 +1422,8 @@ def _symbiotic_search_plan(
                         diagnostics.append(f"{uid_s}@{s_st}:{evs['reason']}")
                 viable_s_stations.sort(key=lambda x: x[0], reverse=True)
                 if not viable_s_stations:
+                    if exhaustive_pairs:
+                        continue
                     break
                 any_sec_t1_ok = True
 
@@ -1481,7 +1486,7 @@ def _symbiotic_search_plan(
                         return norm_pl, diagnostics
                     diagnostics.append(f"timeline_or_sla_fail:{sla_rsn}")
 
-        if any_pri_t1_ok and (len(healthy_uavs) < 2 or any_sec_t1_ok):
+        if not exhaustive_pairs and any_pri_t1_ok and (len(healthy_uavs) < 2 or any_sec_t1_ok):
             break
         if guardrail.state.used_t1_evals >= eff_cap:
             break
@@ -1825,6 +1830,16 @@ def certify_incident_on_candidates(bridge: ERMatlabBridge, incident: Dict[str, A
     g_init_26 = _make_guardrail(incident, max_t1_evals=500)
     pl_26, _ = _enumerate_best_plan(bridge, g_init_26, snap, base_spec, assumed_plan_delay_s=26.0, allow_cross_swap=True)
 
+    # The online early exits can miss a feasible cross-UAV user assignment.
+    # Verify a missing positive label without changing the task or its service modes.
+    witness_26 = None
+    if pl_26 is None and incident["category"] in ("E1_LowBat_Relay", "E2_Dynamic_Cmd"):
+        verifier = _make_guardrail(incident, max_t1_evals=500)
+        pl_26, _ = _symbiotic_search_plan(
+            bridge, verifier, snap, base_spec, 26.0, t1_budget_cap=500, exhaustive_pairs=True,
+        )
+        witness_26 = pl_26
+
     # 2) Check post-clarification feasibility (for E3) at t_plan = 28.0 s
     pl_post_t3 = None
     orc = incident["clarification_oracle"]
@@ -1850,6 +1865,7 @@ def certify_incident_on_candidates(bridge: ERMatlabBridge, incident: Dict[str, A
         "is_serviceable": incident["is_serviceable"],
         "certified_initial_feasible_0p5s": pl_fast is not None,
         "certified_initial_feasible_26s": pl_26 is not None,
+        "additional_pairing_witness_26s": witness_26,
         "certified_infeasible_on_candidates": pl_fast is None,
         "certified_post_clarify_feasible_28s": pl_post_t3 is not None,
         "certified_counterfactual_exists_28s": pl_cf is not None,
