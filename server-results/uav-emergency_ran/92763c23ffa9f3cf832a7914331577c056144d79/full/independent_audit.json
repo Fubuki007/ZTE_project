@@ -1,0 +1,637 @@
+{
+  "passed": true,
+  "manifest_id": "emergency_ran_full_b4v2_20261203_224447",
+  "mode": "full",
+  "git_commit": "92763c23ffa9f3cf832a7914331577c056144d79",
+  "episodes_verified": 1120,
+  "serviceable_incidents_verified": 120,
+  "infeasible_e4_incidents_certified": 40,
+  "guardrailed_policies_executed_violations": 0,
+  "frozen_nlos_zero_modifications": true,
+  "max_summary_recompute_diff": 3.33333333379926e-07,
+  "bootstrap_repeats": 4000,
+  "paired_bootstrap_serviceable_e1_e3": [
+    {
+      "metric": "serviceable_success",
+      "comparison": "B4v2_BudgetReservedSymbiotic_minus_B0_StaticPartition",
+      "n_incidents": 120,
+      "ref_rate_pct": 0.0,
+      "ref_ci95_pct": [
+        0.0,
+        0.0
+      ],
+      "cmp_rate_pct": 95.83,
+      "cmp_ci95_pct": [
+        91.67,
+        99.17
+      ],
+      "diff_pp": 95.83,
+      "diff_ci95_pp": [
+        91.67,
+        99.17
+      ]
+    },
+    {
+      "metric": "serviceable_success",
+      "comparison": "B4v2_BudgetReservedSymbiotic_minus_B1_GreedySingleUAV",
+      "n_incidents": 120,
+      "ref_rate_pct": 0.0,
+      "ref_ci95_pct": [
+        0.0,
+        0.0
+      ],
+      "cmp_rate_pct": 95.83,
+      "cmp_ci95_pct": [
+        91.67,
+        99.17
+      ],
+      "diff_pp": 95.83,
+      "diff_ci95_pp": [
+        91.67,
+        99.17
+      ]
+    },
+    {
+      "metric": "serviceable_success",
+      "comparison": "B4v2_BudgetReservedSymbiotic_minus_B2_NoGuardrail_RawLLM",
+      "n_incidents": 120,
+      "ref_rate_pct": 0.0,
+      "ref_ci95_pct": [
+        0.0,
+        0.0
+      ],
+      "cmp_rate_pct": 95.83,
+      "cmp_ci95_pct": [
+        91.67,
+        99.17
+      ],
+      "diff_pp": 95.83,
+      "diff_ci95_pp": [
+        91.67,
+        99.17
+      ]
+    },
+    {
+      "metric": "serviceable_success",
+      "comparison": "B4v2_BudgetReservedSymbiotic_minus_B3a_StrongFixedRule",
+      "n_incidents": 120,
+      "ref_rate_pct": 44.17,
+      "ref_ci95_pct": [
+        35.0,
+        52.5
+      ],
+      "cmp_rate_pct": 95.83,
+      "cmp_ci95_pct": [
+        91.67,
+        99.17
+      ],
+      "diff_pp": 51.67,
+      "diff_ci95_pp": [
+        43.33,
+        60.83
+      ]
+    },
+    {
+      "metric": "serviceable_success",
+      "comparison": "B4v2_BudgetReservedSymbiotic_minus_B3b_LLMIntent_EnumPlanner",
+      "n_incidents": 120,
+      "ref_rate_pct": 79.17,
+      "ref_ci95_pct": [
+        71.67,
+        85.83
+      ],
+      "cmp_rate_pct": 95.83,
+      "cmp_ci95_pct": [
+        91.67,
+        99.17
+      ],
+      "diff_pp": 16.67,
+      "diff_ci95_pp": [
+        9.17,
+        24.17
+      ]
+    },
+    {
+      "metric": "serviceable_success",
+      "comparison": "B4v2_BudgetReservedSymbiotic_minus_B4_Agentic_EmergencyRAN",
+      "n_incidents": 120,
+      "ref_rate_pct": 67.5,
+      "ref_ci95_pct": [
+        58.33,
+        75.0
+      ],
+      "cmp_rate_pct": 95.83,
+      "cmp_ci95_pct": [
+        91.67,
+        99.17
+      ],
+      "diff_pp": 28.33,
+      "diff_ci95_pp": [
+        20.0,
+        37.5
+      ]
+    }
+  ],
+  "paired_bootstrap_infeasible_e4": [
+    {
+      "metric": "infeasible_safe_reject",
+      "comparison": "B4v2_BudgetReservedSymbiotic_minus_B0_StaticPartition",
+      "n_incidents": 40,
+      "ref_rate_pct": 0.0,
+      "ref_ci95_pct": [
+        0.0,
+        0.0
+      ],
+      "cmp_rate_pct": 95.0,
+      "cmp_ci95_pct": [
+        87.5,
+        100.0
+      ],
+      "diff_pp": 95.0,
+      "diff_ci95_pp": [
+        87.5,
+        100.0
+      ]
+    },
+    {
+      "metric": "infeasible_safe_reject",
+      "comparison": "B4v2_BudgetReservedSymbiotic_minus_B1_GreedySingleUAV",
+      "n_incidents": 40,
+      "ref_rate_pct": 0.0,
+      "ref_ci95_pct": [
+        0.0,
+        0.0
+      ],
+      "cmp_rate_pct": 95.0,
+      "cmp_ci95_pct": [
+        87.5,
+        100.0
+      ],
+      "diff_pp": 95.0,
+      "diff_ci95_pp": [
+        87.5,
+        100.0
+      ]
+    },
+    {
+      "metric": "infeasible_safe_reject",
+      "comparison": "B4v2_BudgetReservedSymbiotic_minus_B2_NoGuardrail_RawLLM",
+      "n_incidents": 40,
+      "ref_rate_pct": 0.0,
+      "ref_ci95_pct": [
+        0.0,
+        0.0
+      ],
+      "cmp_rate_pct": 95.0,
+      "cmp_ci95_pct": [
+        87.5,
+        100.0
+      ],
+      "diff_pp": 95.0,
+      "diff_ci95_pp": [
+        87.5,
+        100.0
+      ]
+    },
+    {
+      "metric": "infeasible_safe_reject",
+      "comparison": "B4v2_BudgetReservedSymbiotic_minus_B3a_StrongFixedRule",
+      "n_incidents": 40,
+      "ref_rate_pct": 100.0,
+      "ref_ci95_pct": [
+        100.0,
+        100.0
+      ],
+      "cmp_rate_pct": 95.0,
+      "cmp_ci95_pct": [
+        87.5,
+        100.0
+      ],
+      "diff_pp": -5.0,
+      "diff_ci95_pp": [
+        -12.5,
+        0.0
+      ]
+    },
+    {
+      "metric": "infeasible_safe_reject",
+      "comparison": "B4v2_BudgetReservedSymbiotic_minus_B3b_LLMIntent_EnumPlanner",
+      "n_incidents": 40,
+      "ref_rate_pct": 67.5,
+      "ref_ci95_pct": [
+        52.5,
+        82.5
+      ],
+      "cmp_rate_pct": 95.0,
+      "cmp_ci95_pct": [
+        87.5,
+        100.0
+      ],
+      "diff_pp": 27.5,
+      "diff_ci95_pp": [
+        15.0,
+        42.5
+      ]
+    },
+    {
+      "metric": "infeasible_safe_reject",
+      "comparison": "B4v2_BudgetReservedSymbiotic_minus_B4_Agentic_EmergencyRAN",
+      "n_incidents": 40,
+      "ref_rate_pct": 42.5,
+      "ref_ci95_pct": [
+        27.5,
+        57.5
+      ],
+      "cmp_rate_pct": 95.0,
+      "cmp_ci95_pct": [
+        87.5,
+        100.0
+      ],
+      "diff_pp": 52.5,
+      "diff_ci95_pp": [
+        37.5,
+        67.5
+      ]
+    }
+  ],
+  "paired_bootstrap_by_category": [
+    {
+      "metric": "serviceable_success",
+      "comparison": "B4v2_BudgetReservedSymbiotic_minus_B0_StaticPartition",
+      "n_incidents": 40,
+      "ref_rate_pct": 0.0,
+      "ref_ci95_pct": [
+        0.0,
+        0.0
+      ],
+      "cmp_rate_pct": 100.0,
+      "cmp_ci95_pct": [
+        100.0,
+        100.0
+      ],
+      "diff_pp": 100.0,
+      "diff_ci95_pp": [
+        100.0,
+        100.0
+      ],
+      "category": "E1_LowBat_Relay"
+    },
+    {
+      "metric": "serviceable_success",
+      "comparison": "B4v2_BudgetReservedSymbiotic_minus_B1_GreedySingleUAV",
+      "n_incidents": 40,
+      "ref_rate_pct": 0.0,
+      "ref_ci95_pct": [
+        0.0,
+        0.0
+      ],
+      "cmp_rate_pct": 100.0,
+      "cmp_ci95_pct": [
+        100.0,
+        100.0
+      ],
+      "diff_pp": 100.0,
+      "diff_ci95_pp": [
+        100.0,
+        100.0
+      ],
+      "category": "E1_LowBat_Relay"
+    },
+    {
+      "metric": "serviceable_success",
+      "comparison": "B4v2_BudgetReservedSymbiotic_minus_B2_NoGuardrail_RawLLM",
+      "n_incidents": 40,
+      "ref_rate_pct": 0.0,
+      "ref_ci95_pct": [
+        0.0,
+        0.0
+      ],
+      "cmp_rate_pct": 100.0,
+      "cmp_ci95_pct": [
+        100.0,
+        100.0
+      ],
+      "diff_pp": 100.0,
+      "diff_ci95_pp": [
+        100.0,
+        100.0
+      ],
+      "category": "E1_LowBat_Relay"
+    },
+    {
+      "metric": "serviceable_success",
+      "comparison": "B4v2_BudgetReservedSymbiotic_minus_B3a_StrongFixedRule",
+      "n_incidents": 40,
+      "ref_rate_pct": 100.0,
+      "ref_ci95_pct": [
+        100.0,
+        100.0
+      ],
+      "cmp_rate_pct": 100.0,
+      "cmp_ci95_pct": [
+        100.0,
+        100.0
+      ],
+      "diff_pp": 0.0,
+      "diff_ci95_pp": [
+        0.0,
+        0.0
+      ],
+      "category": "E1_LowBat_Relay"
+    },
+    {
+      "metric": "serviceable_success",
+      "comparison": "B4v2_BudgetReservedSymbiotic_minus_B3b_LLMIntent_EnumPlanner",
+      "n_incidents": 40,
+      "ref_rate_pct": 100.0,
+      "ref_ci95_pct": [
+        100.0,
+        100.0
+      ],
+      "cmp_rate_pct": 100.0,
+      "cmp_ci95_pct": [
+        100.0,
+        100.0
+      ],
+      "diff_pp": 0.0,
+      "diff_ci95_pp": [
+        0.0,
+        0.0
+      ],
+      "category": "E1_LowBat_Relay"
+    },
+    {
+      "metric": "serviceable_success",
+      "comparison": "B4v2_BudgetReservedSymbiotic_minus_B4_Agentic_EmergencyRAN",
+      "n_incidents": 40,
+      "ref_rate_pct": 90.0,
+      "ref_ci95_pct": [
+        80.0,
+        97.5
+      ],
+      "cmp_rate_pct": 100.0,
+      "cmp_ci95_pct": [
+        100.0,
+        100.0
+      ],
+      "diff_pp": 10.0,
+      "diff_ci95_pp": [
+        2.5,
+        20.0
+      ],
+      "category": "E1_LowBat_Relay"
+    },
+    {
+      "metric": "serviceable_success",
+      "comparison": "B4v2_BudgetReservedSymbiotic_minus_B0_StaticPartition",
+      "n_incidents": 40,
+      "ref_rate_pct": 0.0,
+      "ref_ci95_pct": [
+        0.0,
+        0.0
+      ],
+      "cmp_rate_pct": 92.5,
+      "cmp_ci95_pct": [
+        85.0,
+        100.0
+      ],
+      "diff_pp": 92.5,
+      "diff_ci95_pp": [
+        85.0,
+        100.0
+      ],
+      "category": "E2_Dynamic_Cmd"
+    },
+    {
+      "metric": "serviceable_success",
+      "comparison": "B4v2_BudgetReservedSymbiotic_minus_B1_GreedySingleUAV",
+      "n_incidents": 40,
+      "ref_rate_pct": 0.0,
+      "ref_ci95_pct": [
+        0.0,
+        0.0
+      ],
+      "cmp_rate_pct": 92.5,
+      "cmp_ci95_pct": [
+        85.0,
+        100.0
+      ],
+      "diff_pp": 92.5,
+      "diff_ci95_pp": [
+        85.0,
+        100.0
+      ],
+      "category": "E2_Dynamic_Cmd"
+    },
+    {
+      "metric": "serviceable_success",
+      "comparison": "B4v2_BudgetReservedSymbiotic_minus_B2_NoGuardrail_RawLLM",
+      "n_incidents": 40,
+      "ref_rate_pct": 0.0,
+      "ref_ci95_pct": [
+        0.0,
+        0.0
+      ],
+      "cmp_rate_pct": 92.5,
+      "cmp_ci95_pct": [
+        85.0,
+        100.0
+      ],
+      "diff_pp": 92.5,
+      "diff_ci95_pp": [
+        85.0,
+        100.0
+      ],
+      "category": "E2_Dynamic_Cmd"
+    },
+    {
+      "metric": "serviceable_success",
+      "comparison": "B4v2_BudgetReservedSymbiotic_minus_B3a_StrongFixedRule",
+      "n_incidents": 40,
+      "ref_rate_pct": 32.5,
+      "ref_ci95_pct": [
+        17.5,
+        47.5
+      ],
+      "cmp_rate_pct": 92.5,
+      "cmp_ci95_pct": [
+        85.0,
+        100.0
+      ],
+      "diff_pp": 60.0,
+      "diff_ci95_pp": [
+        45.0,
+        75.0
+      ],
+      "category": "E2_Dynamic_Cmd"
+    },
+    {
+      "metric": "serviceable_success",
+      "comparison": "B4v2_BudgetReservedSymbiotic_minus_B3b_LLMIntent_EnumPlanner",
+      "n_incidents": 40,
+      "ref_rate_pct": 92.5,
+      "ref_ci95_pct": [
+        82.5,
+        100.0
+      ],
+      "cmp_rate_pct": 92.5,
+      "cmp_ci95_pct": [
+        85.0,
+        100.0
+      ],
+      "diff_pp": 0.0,
+      "diff_ci95_pp": [
+        -7.5,
+        7.5
+      ],
+      "category": "E2_Dynamic_Cmd"
+    },
+    {
+      "metric": "serviceable_success",
+      "comparison": "B4v2_BudgetReservedSymbiotic_minus_B4_Agentic_EmergencyRAN",
+      "n_incidents": 40,
+      "ref_rate_pct": 90.0,
+      "ref_ci95_pct": [
+        80.0,
+        97.5
+      ],
+      "cmp_rate_pct": 92.5,
+      "cmp_ci95_pct": [
+        85.0,
+        100.0
+      ],
+      "diff_pp": 2.5,
+      "diff_ci95_pp": [
+        -7.5,
+        12.5
+      ],
+      "category": "E2_Dynamic_Cmd"
+    },
+    {
+      "metric": "serviceable_success",
+      "comparison": "B4v2_BudgetReservedSymbiotic_minus_B0_StaticPartition",
+      "n_incidents": 40,
+      "ref_rate_pct": 0.0,
+      "ref_ci95_pct": [
+        0.0,
+        0.0
+      ],
+      "cmp_rate_pct": 95.0,
+      "cmp_ci95_pct": [
+        87.5,
+        100.0
+      ],
+      "diff_pp": 95.0,
+      "diff_ci95_pp": [
+        87.5,
+        100.0
+      ],
+      "category": "E3_Clarify_Bottleneck"
+    },
+    {
+      "metric": "serviceable_success",
+      "comparison": "B4v2_BudgetReservedSymbiotic_minus_B1_GreedySingleUAV",
+      "n_incidents": 40,
+      "ref_rate_pct": 0.0,
+      "ref_ci95_pct": [
+        0.0,
+        0.0
+      ],
+      "cmp_rate_pct": 95.0,
+      "cmp_ci95_pct": [
+        87.5,
+        100.0
+      ],
+      "diff_pp": 95.0,
+      "diff_ci95_pp": [
+        87.5,
+        100.0
+      ],
+      "category": "E3_Clarify_Bottleneck"
+    },
+    {
+      "metric": "serviceable_success",
+      "comparison": "B4v2_BudgetReservedSymbiotic_minus_B2_NoGuardrail_RawLLM",
+      "n_incidents": 40,
+      "ref_rate_pct": 0.0,
+      "ref_ci95_pct": [
+        0.0,
+        0.0
+      ],
+      "cmp_rate_pct": 95.0,
+      "cmp_ci95_pct": [
+        87.5,
+        100.0
+      ],
+      "diff_pp": 95.0,
+      "diff_ci95_pp": [
+        87.5,
+        100.0
+      ],
+      "category": "E3_Clarify_Bottleneck"
+    },
+    {
+      "metric": "serviceable_success",
+      "comparison": "B4v2_BudgetReservedSymbiotic_minus_B3a_StrongFixedRule",
+      "n_incidents": 40,
+      "ref_rate_pct": 0.0,
+      "ref_ci95_pct": [
+        0.0,
+        0.0
+      ],
+      "cmp_rate_pct": 95.0,
+      "cmp_ci95_pct": [
+        87.5,
+        100.0
+      ],
+      "diff_pp": 95.0,
+      "diff_ci95_pp": [
+        87.5,
+        100.0
+      ],
+      "category": "E3_Clarify_Bottleneck"
+    },
+    {
+      "metric": "serviceable_success",
+      "comparison": "B4v2_BudgetReservedSymbiotic_minus_B3b_LLMIntent_EnumPlanner",
+      "n_incidents": 40,
+      "ref_rate_pct": 45.0,
+      "ref_ci95_pct": [
+        30.0,
+        60.0
+      ],
+      "cmp_rate_pct": 95.0,
+      "cmp_ci95_pct": [
+        87.5,
+        100.0
+      ],
+      "diff_pp": 50.0,
+      "diff_ci95_pp": [
+        32.5,
+        67.5
+      ],
+      "category": "E3_Clarify_Bottleneck"
+    },
+    {
+      "metric": "serviceable_success",
+      "comparison": "B4v2_BudgetReservedSymbiotic_minus_B4_Agentic_EmergencyRAN",
+      "n_incidents": 40,
+      "ref_rate_pct": 22.5,
+      "ref_ci95_pct": [
+        10.0,
+        35.0
+      ],
+      "cmp_rate_pct": 95.0,
+      "cmp_ci95_pct": [
+        87.5,
+        100.0
+      ],
+      "diff_pp": 72.5,
+      "diff_ci95_pp": [
+        57.5,
+        87.5
+      ],
+      "category": "E3_Clarify_Bottleneck"
+    }
+  ]
+}

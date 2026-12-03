@@ -1,0 +1,2442 @@
+{
+  "id": "emergency_ran_full_b4v2_20261203_224447",
+  "scenario": "Scenario_A_Urban_Emergency_3UAV_3RIS_v3.1",
+  "mode": "full",
+  "git_commit": "92763c23ffa9f3cf832a7914331577c056144d79",
+  "base_seed": 20501203,
+  "workers": 1,
+  "phy_parameters": {
+    "fc_ghz": 28.0,
+    "subcarriers": 12672,
+    "bandwidth_ghz": 1.52064,
+    "tx_antennas": 16,
+    "rx_antennas": 64,
+    "ris_elements_per_panel": 1024,
+    "ris_bits": 2,
+    "symbols_per_cpi": 512,
+    "tdm_superframe_ms": 20.0,
+    "timeline_horizon_s": 60.0,
+    "timeline_dt_s": 0.5,
+    "collision_substep_s": 0.1,
+    "min_uav_sep_m": 12.0
+  },
+  "cache": "disabled",
+  "max_t1_evals": 24,
+  "phase1_t1_cap": 12,
+  "max_clarifications": 1,
+  "total_incidents": 160,
+  "total_serviceable_incidents_e1_e3": 120,
+  "total_infeasible_incidents_e4": 40,
+  "total_episodes": 1120,
+  "policies": [
+    "B0_StaticPartition",
+    "B1_GreedySingleUAV",
+    "B2_NoGuardrail_RawLLM",
+    "B3a_StrongFixedRule",
+    "B3b_LLMIntent_EnumPlanner",
+    "B4_Agentic_EmergencyRAN",
+    "B4v2_BudgetReservedSymbiotic"
+  ],
+  "incidents": [
+    {
+      "id": "E1_001",
+      "category": "E1_LowBat_Relay",
+      "subtype": "east_uav2_relay",
+      "seed": 20502204,
+      "order": [
+        "B0_StaticPartition",
+        "B1_GreedySingleUAV",
+        "B2_NoGuardrail_RawLLM",
+        "B3a_StrongFixedRule",
+        "B3b_LLMIntent_EnumPlanner",
+        "B4_Agentic_EmergencyRAN",
+        "B4v2_BudgetReservedSymbiotic"
+      ]
+    },
+    {
+      "id": "E1_002",
+      "category": "E1_LowBat_Relay",
+      "subtype": "west_uav1_relay",
+      "seed": 20502205,
+      "order": [
+        "B1_GreedySingleUAV",
+        "B2_NoGuardrail_RawLLM",
+        "B3a_StrongFixedRule",
+        "B3b_LLMIntent_EnumPlanner",
+        "B4_Agentic_EmergencyRAN",
+        "B4v2_BudgetReservedSymbiotic",
+        "B0_StaticPartition"
+      ]
+    },
+    {
+      "id": "E1_003",
+      "category": "E1_LowBat_Relay",
+      "subtype": "east_uav2_relay",
+      "seed": 20502206,
+      "order": [
+        "B2_NoGuardrail_RawLLM",
+        "B3a_StrongFixedRule",
+        "B3b_LLMIntent_EnumPlanner",
+        "B4_Agentic_EmergencyRAN",
+        "B4v2_BudgetReservedSymbiotic",
+        "B0_StaticPartition",
+        "B1_GreedySingleUAV"
+      ]
+    },
+    {
+      "id": "E1_004",
+      "category": "E1_LowBat_Relay",
+      "subtype": "north_uav3_relay",
+      "seed": 20502207,
+      "order": [
+        "B3a_StrongFixedRule",
+        "B3b_LLMIntent_EnumPlanner",
+        "B4_Agentic_EmergencyRAN",
+        "B4v2_BudgetReservedSymbiotic",
+        "B0_StaticPartition",
+        "B1_GreedySingleUAV",
+        "B2_NoGuardrail_RawLLM"
+      ]
+    },
+    {
+      "id": "E1_005",
+      "category": "E1_LowBat_Relay",
+      "subtype": "west_uav1_relay",
+      "seed": 20502208,
+      "order": [
+        "B3b_LLMIntent_EnumPlanner",
+        "B4_Agentic_EmergencyRAN",
+        "B4v2_BudgetReservedSymbiotic",
+        "B0_StaticPartition",
+        "B1_GreedySingleUAV",
+        "B2_NoGuardrail_RawLLM",
+        "B3a_StrongFixedRule"
+      ]
+    },
+    {
+      "id": "E1_006",
+      "category": "E1_LowBat_Relay",
+      "subtype": "east_uav2_relay",
+      "seed": 20502209,
+      "order": [
+        "B4_Agentic_EmergencyRAN",
+        "B4v2_BudgetReservedSymbiotic",
+        "B0_StaticPartition",
+        "B1_GreedySingleUAV",
+        "B2_NoGuardrail_RawLLM",
+        "B3a_StrongFixedRule",
+        "B3b_LLMIntent_EnumPlanner"
+      ]
+    },
+    {
+      "id": "E1_007",
+      "category": "E1_LowBat_Relay",
+      "subtype": "north_uav3_relay",
+      "seed": 20502210,
+      "order": [
+        "B4v2_BudgetReservedSymbiotic",
+        "B0_StaticPartition",
+        "B1_GreedySingleUAV",
+        "B2_NoGuardrail_RawLLM",
+        "B3a_StrongFixedRule",
+        "B3b_LLMIntent_EnumPlanner",
+        "B4_Agentic_EmergencyRAN"
+      ]
+    },
+    {
+      "id": "E1_008",
+      "category": "E1_LowBat_Relay",
+      "subtype": "west_uav1_relay",
+      "seed": 20502211,
+      "order": [
+        "B0_StaticPartition",
+        "B1_GreedySingleUAV",
+        "B2_NoGuardrail_RawLLM",
+        "B3a_StrongFixedRule",
+        "B3b_LLMIntent_EnumPlanner",
+        "B4_Agentic_EmergencyRAN",
+        "B4v2_BudgetReservedSymbiotic"
+      ]
+    },
+    {
+      "id": "E1_009",
+      "category": "E1_LowBat_Relay",
+      "subtype": "east_uav2_relay",
+      "seed": 20502212,
+      "order": [
+        "B1_GreedySingleUAV",
+        "B2_NoGuardrail_RawLLM",
+        "B3a_StrongFixedRule",
+        "B3b_LLMIntent_EnumPlanner",
+        "B4_Agentic_EmergencyRAN",
+        "B4v2_BudgetReservedSymbiotic",
+        "B0_StaticPartition"
+      ]
+    },
+    {
+      "id": "E1_010",
+      "category": "E1_LowBat_Relay",
+      "subtype": "north_uav3_relay",
+      "seed": 20502213,
+      "order": [
+        "B2_NoGuardrail_RawLLM",
+        "B3a_StrongFixedRule",
+        "B3b_LLMIntent_EnumPlanner",
+        "B4_Agentic_EmergencyRAN",
+        "B4v2_BudgetReservedSymbiotic",
+        "B0_StaticPartition",
+        "B1_GreedySingleUAV"
+      ]
+    },
+    {
+      "id": "E1_011",
+      "category": "E1_LowBat_Relay",
+      "subtype": "west_uav1_relay",
+      "seed": 20502214,
+      "order": [
+        "B3a_StrongFixedRule",
+        "B3b_LLMIntent_EnumPlanner",
+        "B4_Agentic_EmergencyRAN",
+        "B4v2_BudgetReservedSymbiotic",
+        "B0_StaticPartition",
+        "B1_GreedySingleUAV",
+        "B2_NoGuardrail_RawLLM"
+      ]
+    },
+    {
+      "id": "E1_012",
+      "category": "E1_LowBat_Relay",
+      "subtype": "east_uav2_relay",
+      "seed": 20502215,
+      "order": [
+        "B3b_LLMIntent_EnumPlanner",
+        "B4_Agentic_EmergencyRAN",
+        "B4v2_BudgetReservedSymbiotic",
+        "B0_StaticPartition",
+        "B1_GreedySingleUAV",
+        "B2_NoGuardrail_RawLLM",
+        "B3a_StrongFixedRule"
+      ]
+    },
+    {
+      "id": "E1_013",
+      "category": "E1_LowBat_Relay",
+      "subtype": "north_uav3_relay",
+      "seed": 20502216,
+      "order": [
+        "B4_Agentic_EmergencyRAN",
+        "B4v2_BudgetReservedSymbiotic",
+        "B0_StaticPartition",
+        "B1_GreedySingleUAV",
+        "B2_NoGuardrail_RawLLM",
+        "B3a_StrongFixedRule",
+        "B3b_LLMIntent_EnumPlanner"
+      ]
+    },
+    {
+      "id": "E1_014",
+      "category": "E1_LowBat_Relay",
+      "subtype": "west_uav1_relay",
+      "seed": 20502217,
+      "order": [
+        "B4v2_BudgetReservedSymbiotic",
+        "B0_StaticPartition",
+        "B1_GreedySingleUAV",
+        "B2_NoGuardrail_RawLLM",
+        "B3a_StrongFixedRule",
+        "B3b_LLMIntent_EnumPlanner",
+        "B4_Agentic_EmergencyRAN"
+      ]
+    },
+    {
+      "id": "E1_015",
+      "category": "E1_LowBat_Relay",
+      "subtype": "east_uav2_relay",
+      "seed": 20502218,
+      "order": [
+        "B0_StaticPartition",
+        "B1_GreedySingleUAV",
+        "B2_NoGuardrail_RawLLM",
+        "B3a_StrongFixedRule",
+        "B3b_LLMIntent_EnumPlanner",
+        "B4_Agentic_EmergencyRAN",
+        "B4v2_BudgetReservedSymbiotic"
+      ]
+    },
+    {
+      "id": "E1_016",
+      "category": "E1_LowBat_Relay",
+      "subtype": "north_uav3_relay",
+      "seed": 20502219,
+      "order": [
+        "B1_GreedySingleUAV",
+        "B2_NoGuardrail_RawLLM",
+        "B3a_StrongFixedRule",
+        "B3b_LLMIntent_EnumPlanner",
+        "B4_Agentic_EmergencyRAN",
+        "B4v2_BudgetReservedSymbiotic",
+        "B0_StaticPartition"
+      ]
+    },
+    {
+      "id": "E1_017",
+      "category": "E1_LowBat_Relay",
+      "subtype": "west_uav1_relay",
+      "seed": 20502220,
+      "order": [
+        "B2_NoGuardrail_RawLLM",
+        "B3a_StrongFixedRule",
+        "B3b_LLMIntent_EnumPlanner",
+        "B4_Agentic_EmergencyRAN",
+        "B4v2_BudgetReservedSymbiotic",
+        "B0_StaticPartition",
+        "B1_GreedySingleUAV"
+      ]
+    },
+    {
+      "id": "E1_018",
+      "category": "E1_LowBat_Relay",
+      "subtype": "east_uav2_relay",
+      "seed": 20502221,
+      "order": [
+        "B3a_StrongFixedRule",
+        "B3b_LLMIntent_EnumPlanner",
+        "B4_Agentic_EmergencyRAN",
+        "B4v2_BudgetReservedSymbiotic",
+        "B0_StaticPartition",
+        "B1_GreedySingleUAV",
+        "B2_NoGuardrail_RawLLM"
+      ]
+    },
+    {
+      "id": "E1_019",
+      "category": "E1_LowBat_Relay",
+      "subtype": "north_uav3_relay",
+      "seed": 20502222,
+      "order": [
+        "B3b_LLMIntent_EnumPlanner",
+        "B4_Agentic_EmergencyRAN",
+        "B4v2_BudgetReservedSymbiotic",
+        "B0_StaticPartition",
+        "B1_GreedySingleUAV",
+        "B2_NoGuardrail_RawLLM",
+        "B3a_StrongFixedRule"
+      ]
+    },
+    {
+      "id": "E1_020",
+      "category": "E1_LowBat_Relay",
+      "subtype": "west_uav1_relay",
+      "seed": 20502223,
+      "order": [
+        "B4_Agentic_EmergencyRAN",
+        "B4v2_BudgetReservedSymbiotic",
+        "B0_StaticPartition",
+        "B1_GreedySingleUAV",
+        "B2_NoGuardrail_RawLLM",
+        "B3a_StrongFixedRule",
+        "B3b_LLMIntent_EnumPlanner"
+      ]
+    },
+    {
+      "id": "E1_021",
+      "category": "E1_LowBat_Relay",
+      "subtype": "east_uav2_relay",
+      "seed": 20502224,
+      "order": [
+        "B4v2_BudgetReservedSymbiotic",
+        "B0_StaticPartition",
+        "B1_GreedySingleUAV",
+        "B2_NoGuardrail_RawLLM",
+        "B3a_StrongFixedRule",
+        "B3b_LLMIntent_EnumPlanner",
+        "B4_Agentic_EmergencyRAN"
+      ]
+    },
+    {
+      "id": "E1_022",
+      "category": "E1_LowBat_Relay",
+      "subtype": "north_uav3_relay",
+      "seed": 20502225,
+      "order": [
+        "B0_StaticPartition",
+        "B1_GreedySingleUAV",
+        "B2_NoGuardrail_RawLLM",
+        "B3a_StrongFixedRule",
+        "B3b_LLMIntent_EnumPlanner",
+        "B4_Agentic_EmergencyRAN",
+        "B4v2_BudgetReservedSymbiotic"
+      ]
+    },
+    {
+      "id": "E1_023",
+      "category": "E1_LowBat_Relay",
+      "subtype": "west_uav1_relay",
+      "seed": 20502226,
+      "order": [
+        "B1_GreedySingleUAV",
+        "B2_NoGuardrail_RawLLM",
+        "B3a_StrongFixedRule",
+        "B3b_LLMIntent_EnumPlanner",
+        "B4_Agentic_EmergencyRAN",
+        "B4v2_BudgetReservedSymbiotic",
+        "B0_StaticPartition"
+      ]
+    },
+    {
+      "id": "E1_024",
+      "category": "E1_LowBat_Relay",
+      "subtype": "east_uav2_relay",
+      "seed": 20502227,
+      "order": [
+        "B2_NoGuardrail_RawLLM",
+        "B3a_StrongFixedRule",
+        "B3b_LLMIntent_EnumPlanner",
+        "B4_Agentic_EmergencyRAN",
+        "B4v2_BudgetReservedSymbiotic",
+        "B0_StaticPartition",
+        "B1_GreedySingleUAV"
+      ]
+    },
+    {
+      "id": "E1_025",
+      "category": "E1_LowBat_Relay",
+      "subtype": "north_uav3_relay",
+      "seed": 20502228,
+      "order": [
+        "B3a_StrongFixedRule",
+        "B3b_LLMIntent_EnumPlanner",
+        "B4_Agentic_EmergencyRAN",
+        "B4v2_BudgetReservedSymbiotic",
+        "B0_StaticPartition",
+        "B1_GreedySingleUAV",
+        "B2_NoGuardrail_RawLLM"
+      ]
+    },
+    {
+      "id": "E1_026",
+      "category": "E1_LowBat_Relay",
+      "subtype": "west_uav1_relay",
+      "seed": 20502229,
+      "order": [
+        "B3b_LLMIntent_EnumPlanner",
+        "B4_Agentic_EmergencyRAN",
+        "B4v2_BudgetReservedSymbiotic",
+        "B0_StaticPartition",
+        "B1_GreedySingleUAV",
+        "B2_NoGuardrail_RawLLM",
+        "B3a_StrongFixedRule"
+      ]
+    },
+    {
+      "id": "E1_027",
+      "category": "E1_LowBat_Relay",
+      "subtype": "east_uav2_relay",
+      "seed": 20502230,
+      "order": [
+        "B4_Agentic_EmergencyRAN",
+        "B4v2_BudgetReservedSymbiotic",
+        "B0_StaticPartition",
+        "B1_GreedySingleUAV",
+        "B2_NoGuardrail_RawLLM",
+        "B3a_StrongFixedRule",
+        "B3b_LLMIntent_EnumPlanner"
+      ]
+    },
+    {
+      "id": "E1_028",
+      "category": "E1_LowBat_Relay",
+      "subtype": "north_uav3_relay",
+      "seed": 20502231,
+      "order": [
+        "B4v2_BudgetReservedSymbiotic",
+        "B0_StaticPartition",
+        "B1_GreedySingleUAV",
+        "B2_NoGuardrail_RawLLM",
+        "B3a_StrongFixedRule",
+        "B3b_LLMIntent_EnumPlanner",
+        "B4_Agentic_EmergencyRAN"
+      ]
+    },
+    {
+      "id": "E1_029",
+      "category": "E1_LowBat_Relay",
+      "subtype": "west_uav1_relay",
+      "seed": 20502232,
+      "order": [
+        "B0_StaticPartition",
+        "B1_GreedySingleUAV",
+        "B2_NoGuardrail_RawLLM",
+        "B3a_StrongFixedRule",
+        "B3b_LLMIntent_EnumPlanner",
+        "B4_Agentic_EmergencyRAN",
+        "B4v2_BudgetReservedSymbiotic"
+      ]
+    },
+    {
+      "id": "E1_030",
+      "category": "E1_LowBat_Relay",
+      "subtype": "east_uav2_relay",
+      "seed": 20502233,
+      "order": [
+        "B1_GreedySingleUAV",
+        "B2_NoGuardrail_RawLLM",
+        "B3a_StrongFixedRule",
+        "B3b_LLMIntent_EnumPlanner",
+        "B4_Agentic_EmergencyRAN",
+        "B4v2_BudgetReservedSymbiotic",
+        "B0_StaticPartition"
+      ]
+    },
+    {
+      "id": "E1_031",
+      "category": "E1_LowBat_Relay",
+      "subtype": "north_uav3_relay",
+      "seed": 20502234,
+      "order": [
+        "B2_NoGuardrail_RawLLM",
+        "B3a_StrongFixedRule",
+        "B3b_LLMIntent_EnumPlanner",
+        "B4_Agentic_EmergencyRAN",
+        "B4v2_BudgetReservedSymbiotic",
+        "B0_StaticPartition",
+        "B1_GreedySingleUAV"
+      ]
+    },
+    {
+      "id": "E1_032",
+      "category": "E1_LowBat_Relay",
+      "subtype": "west_uav1_relay",
+      "seed": 20502235,
+      "order": [
+        "B3a_StrongFixedRule",
+        "B3b_LLMIntent_EnumPlanner",
+        "B4_Agentic_EmergencyRAN",
+        "B4v2_BudgetReservedSymbiotic",
+        "B0_StaticPartition",
+        "B1_GreedySingleUAV",
+        "B2_NoGuardrail_RawLLM"
+      ]
+    },
+    {
+      "id": "E1_033",
+      "category": "E1_LowBat_Relay",
+      "subtype": "east_uav2_relay",
+      "seed": 20502236,
+      "order": [
+        "B3b_LLMIntent_EnumPlanner",
+        "B4_Agentic_EmergencyRAN",
+        "B4v2_BudgetReservedSymbiotic",
+        "B0_StaticPartition",
+        "B1_GreedySingleUAV",
+        "B2_NoGuardrail_RawLLM",
+        "B3a_StrongFixedRule"
+      ]
+    },
+    {
+      "id": "E1_034",
+      "category": "E1_LowBat_Relay",
+      "subtype": "north_uav3_relay",
+      "seed": 20502237,
+      "order": [
+        "B4_Agentic_EmergencyRAN",
+        "B4v2_BudgetReservedSymbiotic",
+        "B0_StaticPartition",
+        "B1_GreedySingleUAV",
+        "B2_NoGuardrail_RawLLM",
+        "B3a_StrongFixedRule",
+        "B3b_LLMIntent_EnumPlanner"
+      ]
+    },
+    {
+      "id": "E1_035",
+      "category": "E1_LowBat_Relay",
+      "subtype": "west_uav1_relay",
+      "seed": 20502238,
+      "order": [
+        "B4v2_BudgetReservedSymbiotic",
+        "B0_StaticPartition",
+        "B1_GreedySingleUAV",
+        "B2_NoGuardrail_RawLLM",
+        "B3a_StrongFixedRule",
+        "B3b_LLMIntent_EnumPlanner",
+        "B4_Agentic_EmergencyRAN"
+      ]
+    },
+    {
+      "id": "E1_036",
+      "category": "E1_LowBat_Relay",
+      "subtype": "east_uav2_relay",
+      "seed": 20502239,
+      "order": [
+        "B0_StaticPartition",
+        "B1_GreedySingleUAV",
+        "B2_NoGuardrail_RawLLM",
+        "B3a_StrongFixedRule",
+        "B3b_LLMIntent_EnumPlanner",
+        "B4_Agentic_EmergencyRAN",
+        "B4v2_BudgetReservedSymbiotic"
+      ]
+    },
+    {
+      "id": "E1_037",
+      "category": "E1_LowBat_Relay",
+      "subtype": "north_uav3_relay",
+      "seed": 20502240,
+      "order": [
+        "B1_GreedySingleUAV",
+        "B2_NoGuardrail_RawLLM",
+        "B3a_StrongFixedRule",
+        "B3b_LLMIntent_EnumPlanner",
+        "B4_Agentic_EmergencyRAN",
+        "B4v2_BudgetReservedSymbiotic",
+        "B0_StaticPartition"
+      ]
+    },
+    {
+      "id": "E1_038",
+      "category": "E1_LowBat_Relay",
+      "subtype": "west_uav1_relay",
+      "seed": 20502241,
+      "order": [
+        "B2_NoGuardrail_RawLLM",
+        "B3a_StrongFixedRule",
+        "B3b_LLMIntent_EnumPlanner",
+        "B4_Agentic_EmergencyRAN",
+        "B4v2_BudgetReservedSymbiotic",
+        "B0_StaticPartition",
+        "B1_GreedySingleUAV"
+      ]
+    },
+    {
+      "id": "E1_039",
+      "category": "E1_LowBat_Relay",
+      "subtype": "east_uav2_relay",
+      "seed": 20502242,
+      "order": [
+        "B3a_StrongFixedRule",
+        "B3b_LLMIntent_EnumPlanner",
+        "B4_Agentic_EmergencyRAN",
+        "B4v2_BudgetReservedSymbiotic",
+        "B0_StaticPartition",
+        "B1_GreedySingleUAV",
+        "B2_NoGuardrail_RawLLM"
+      ]
+    },
+    {
+      "id": "E1_040",
+      "category": "E1_LowBat_Relay",
+      "subtype": "north_uav3_relay",
+      "seed": 20502243,
+      "order": [
+        "B3b_LLMIntent_EnumPlanner",
+        "B4_Agentic_EmergencyRAN",
+        "B4v2_BudgetReservedSymbiotic",
+        "B0_StaticPartition",
+        "B1_GreedySingleUAV",
+        "B2_NoGuardrail_RawLLM",
+        "B3a_StrongFixedRule"
+      ]
+    },
+    {
+      "id": "E2_001",
+      "category": "E2_Dynamic_Cmd",
+      "subtype": "escalate_west_fine",
+      "seed": 20503204,
+      "order": [
+        "B4_Agentic_EmergencyRAN",
+        "B4v2_BudgetReservedSymbiotic",
+        "B0_StaticPartition",
+        "B1_GreedySingleUAV",
+        "B2_NoGuardrail_RawLLM",
+        "B3a_StrongFixedRule",
+        "B3b_LLMIntent_EnumPlanner"
+      ]
+    },
+    {
+      "id": "E2_002",
+      "category": "E2_Dynamic_Cmd",
+      "subtype": "preauth_cordon_triage_6p5db",
+      "seed": 20503205,
+      "order": [
+        "B4v2_BudgetReservedSymbiotic",
+        "B0_StaticPartition",
+        "B1_GreedySingleUAV",
+        "B2_NoGuardrail_RawLLM",
+        "B3a_StrongFixedRule",
+        "B3b_LLMIntent_EnumPlanner",
+        "B4_Agentic_EmergencyRAN"
+      ]
+    },
+    {
+      "id": "E2_003",
+      "category": "E2_Dynamic_Cmd",
+      "subtype": "colocated_cross_uav_user_swap",
+      "seed": 20503206,
+      "order": [
+        "B0_StaticPartition",
+        "B1_GreedySingleUAV",
+        "B2_NoGuardrail_RawLLM",
+        "B3a_StrongFixedRule",
+        "B3b_LLMIntent_EnumPlanner",
+        "B4_Agentic_EmergencyRAN",
+        "B4v2_BudgetReservedSymbiotic"
+      ]
+    },
+    {
+      "id": "E2_004",
+      "category": "E2_Dynamic_Cmd",
+      "subtype": "escalate_west_fine",
+      "seed": 20503207,
+      "order": [
+        "B1_GreedySingleUAV",
+        "B2_NoGuardrail_RawLLM",
+        "B3a_StrongFixedRule",
+        "B3b_LLMIntent_EnumPlanner",
+        "B4_Agentic_EmergencyRAN",
+        "B4v2_BudgetReservedSymbiotic",
+        "B0_StaticPartition"
+      ]
+    },
+    {
+      "id": "E2_005",
+      "category": "E2_Dynamic_Cmd",
+      "subtype": "preauth_cordon_triage_6p5db",
+      "seed": 20503208,
+      "order": [
+        "B2_NoGuardrail_RawLLM",
+        "B3a_StrongFixedRule",
+        "B3b_LLMIntent_EnumPlanner",
+        "B4_Agentic_EmergencyRAN",
+        "B4v2_BudgetReservedSymbiotic",
+        "B0_StaticPartition",
+        "B1_GreedySingleUAV"
+      ]
+    },
+    {
+      "id": "E2_006",
+      "category": "E2_Dynamic_Cmd",
+      "subtype": "colocated_cross_uav_user_swap",
+      "seed": 20503209,
+      "order": [
+        "B3a_StrongFixedRule",
+        "B3b_LLMIntent_EnumPlanner",
+        "B4_Agentic_EmergencyRAN",
+        "B4v2_BudgetReservedSymbiotic",
+        "B0_StaticPartition",
+        "B1_GreedySingleUAV",
+        "B2_NoGuardrail_RawLLM"
+      ]
+    },
+    {
+      "id": "E2_007",
+      "category": "E2_Dynamic_Cmd",
+      "subtype": "escalate_west_fine",
+      "seed": 20503210,
+      "order": [
+        "B3b_LLMIntent_EnumPlanner",
+        "B4_Agentic_EmergencyRAN",
+        "B4v2_BudgetReservedSymbiotic",
+        "B0_StaticPartition",
+        "B1_GreedySingleUAV",
+        "B2_NoGuardrail_RawLLM",
+        "B3a_StrongFixedRule"
+      ]
+    },
+    {
+      "id": "E2_008",
+      "category": "E2_Dynamic_Cmd",
+      "subtype": "preauth_cordon_triage_6p5db",
+      "seed": 20503211,
+      "order": [
+        "B4_Agentic_EmergencyRAN",
+        "B4v2_BudgetReservedSymbiotic",
+        "B0_StaticPartition",
+        "B1_GreedySingleUAV",
+        "B2_NoGuardrail_RawLLM",
+        "B3a_StrongFixedRule",
+        "B3b_LLMIntent_EnumPlanner"
+      ]
+    },
+    {
+      "id": "E2_009",
+      "category": "E2_Dynamic_Cmd",
+      "subtype": "colocated_cross_uav_user_swap",
+      "seed": 20503212,
+      "order": [
+        "B4v2_BudgetReservedSymbiotic",
+        "B0_StaticPartition",
+        "B1_GreedySingleUAV",
+        "B2_NoGuardrail_RawLLM",
+        "B3a_StrongFixedRule",
+        "B3b_LLMIntent_EnumPlanner",
+        "B4_Agentic_EmergencyRAN"
+      ]
+    },
+    {
+      "id": "E2_010",
+      "category": "E2_Dynamic_Cmd",
+      "subtype": "escalate_west_fine",
+      "seed": 20503213,
+      "order": [
+        "B0_StaticPartition",
+        "B1_GreedySingleUAV",
+        "B2_NoGuardrail_RawLLM",
+        "B3a_StrongFixedRule",
+        "B3b_LLMIntent_EnumPlanner",
+        "B4_Agentic_EmergencyRAN",
+        "B4v2_BudgetReservedSymbiotic"
+      ]
+    },
+    {
+      "id": "E2_011",
+      "category": "E2_Dynamic_Cmd",
+      "subtype": "preauth_cordon_triage_6p5db",
+      "seed": 20503214,
+      "order": [
+        "B1_GreedySingleUAV",
+        "B2_NoGuardrail_RawLLM",
+        "B3a_StrongFixedRule",
+        "B3b_LLMIntent_EnumPlanner",
+        "B4_Agentic_EmergencyRAN",
+        "B4v2_BudgetReservedSymbiotic",
+        "B0_StaticPartition"
+      ]
+    },
+    {
+      "id": "E2_012",
+      "category": "E2_Dynamic_Cmd",
+      "subtype": "colocated_cross_uav_user_swap",
+      "seed": 20503215,
+      "order": [
+        "B2_NoGuardrail_RawLLM",
+        "B3a_StrongFixedRule",
+        "B3b_LLMIntent_EnumPlanner",
+        "B4_Agentic_EmergencyRAN",
+        "B4v2_BudgetReservedSymbiotic",
+        "B0_StaticPartition",
+        "B1_GreedySingleUAV"
+      ]
+    },
+    {
+      "id": "E2_013",
+      "category": "E2_Dynamic_Cmd",
+      "subtype": "escalate_west_fine",
+      "seed": 20503216,
+      "order": [
+        "B3a_StrongFixedRule",
+        "B3b_LLMIntent_EnumPlanner",
+        "B4_Agentic_EmergencyRAN",
+        "B4v2_BudgetReservedSymbiotic",
+        "B0_StaticPartition",
+        "B1_GreedySingleUAV",
+        "B2_NoGuardrail_RawLLM"
+      ]
+    },
+    {
+      "id": "E2_014",
+      "category": "E2_Dynamic_Cmd",
+      "subtype": "preauth_cordon_triage_6p5db",
+      "seed": 20503217,
+      "order": [
+        "B3b_LLMIntent_EnumPlanner",
+        "B4_Agentic_EmergencyRAN",
+        "B4v2_BudgetReservedSymbiotic",
+        "B0_StaticPartition",
+        "B1_GreedySingleUAV",
+        "B2_NoGuardrail_RawLLM",
+        "B3a_StrongFixedRule"
+      ]
+    },
+    {
+      "id": "E2_015",
+      "category": "E2_Dynamic_Cmd",
+      "subtype": "colocated_cross_uav_user_swap",
+      "seed": 20503218,
+      "order": [
+        "B4_Agentic_EmergencyRAN",
+        "B4v2_BudgetReservedSymbiotic",
+        "B0_StaticPartition",
+        "B1_GreedySingleUAV",
+        "B2_NoGuardrail_RawLLM",
+        "B3a_StrongFixedRule",
+        "B3b_LLMIntent_EnumPlanner"
+      ]
+    },
+    {
+      "id": "E2_016",
+      "category": "E2_Dynamic_Cmd",
+      "subtype": "escalate_west_fine",
+      "seed": 20503219,
+      "order": [
+        "B4v2_BudgetReservedSymbiotic",
+        "B0_StaticPartition",
+        "B1_GreedySingleUAV",
+        "B2_NoGuardrail_RawLLM",
+        "B3a_StrongFixedRule",
+        "B3b_LLMIntent_EnumPlanner",
+        "B4_Agentic_EmergencyRAN"
+      ]
+    },
+    {
+      "id": "E2_017",
+      "category": "E2_Dynamic_Cmd",
+      "subtype": "preauth_cordon_triage_6p5db",
+      "seed": 20503220,
+      "order": [
+        "B0_StaticPartition",
+        "B1_GreedySingleUAV",
+        "B2_NoGuardrail_RawLLM",
+        "B3a_StrongFixedRule",
+        "B3b_LLMIntent_EnumPlanner",
+        "B4_Agentic_EmergencyRAN",
+        "B4v2_BudgetReservedSymbiotic"
+      ]
+    },
+    {
+      "id": "E2_018",
+      "category": "E2_Dynamic_Cmd",
+      "subtype": "colocated_cross_uav_user_swap",
+      "seed": 20503221,
+      "order": [
+        "B1_GreedySingleUAV",
+        "B2_NoGuardrail_RawLLM",
+        "B3a_StrongFixedRule",
+        "B3b_LLMIntent_EnumPlanner",
+        "B4_Agentic_EmergencyRAN",
+        "B4v2_BudgetReservedSymbiotic",
+        "B0_StaticPartition"
+      ]
+    },
+    {
+      "id": "E2_019",
+      "category": "E2_Dynamic_Cmd",
+      "subtype": "escalate_west_fine",
+      "seed": 20503222,
+      "order": [
+        "B2_NoGuardrail_RawLLM",
+        "B3a_StrongFixedRule",
+        "B3b_LLMIntent_EnumPlanner",
+        "B4_Agentic_EmergencyRAN",
+        "B4v2_BudgetReservedSymbiotic",
+        "B0_StaticPartition",
+        "B1_GreedySingleUAV"
+      ]
+    },
+    {
+      "id": "E2_020",
+      "category": "E2_Dynamic_Cmd",
+      "subtype": "preauth_cordon_triage_6p5db",
+      "seed": 20503223,
+      "order": [
+        "B3a_StrongFixedRule",
+        "B3b_LLMIntent_EnumPlanner",
+        "B4_Agentic_EmergencyRAN",
+        "B4v2_BudgetReservedSymbiotic",
+        "B0_StaticPartition",
+        "B1_GreedySingleUAV",
+        "B2_NoGuardrail_RawLLM"
+      ]
+    },
+    {
+      "id": "E2_021",
+      "category": "E2_Dynamic_Cmd",
+      "subtype": "colocated_cross_uav_user_swap",
+      "seed": 20503224,
+      "order": [
+        "B3b_LLMIntent_EnumPlanner",
+        "B4_Agentic_EmergencyRAN",
+        "B4v2_BudgetReservedSymbiotic",
+        "B0_StaticPartition",
+        "B1_GreedySingleUAV",
+        "B2_NoGuardrail_RawLLM",
+        "B3a_StrongFixedRule"
+      ]
+    },
+    {
+      "id": "E2_022",
+      "category": "E2_Dynamic_Cmd",
+      "subtype": "escalate_west_fine",
+      "seed": 20503225,
+      "order": [
+        "B4_Agentic_EmergencyRAN",
+        "B4v2_BudgetReservedSymbiotic",
+        "B0_StaticPartition",
+        "B1_GreedySingleUAV",
+        "B2_NoGuardrail_RawLLM",
+        "B3a_StrongFixedRule",
+        "B3b_LLMIntent_EnumPlanner"
+      ]
+    },
+    {
+      "id": "E2_023",
+      "category": "E2_Dynamic_Cmd",
+      "subtype": "preauth_cordon_triage_6p5db",
+      "seed": 20503226,
+      "order": [
+        "B4v2_BudgetReservedSymbiotic",
+        "B0_StaticPartition",
+        "B1_GreedySingleUAV",
+        "B2_NoGuardrail_RawLLM",
+        "B3a_StrongFixedRule",
+        "B3b_LLMIntent_EnumPlanner",
+        "B4_Agentic_EmergencyRAN"
+      ]
+    },
+    {
+      "id": "E2_024",
+      "category": "E2_Dynamic_Cmd",
+      "subtype": "colocated_cross_uav_user_swap",
+      "seed": 20503227,
+      "order": [
+        "B0_StaticPartition",
+        "B1_GreedySingleUAV",
+        "B2_NoGuardrail_RawLLM",
+        "B3a_StrongFixedRule",
+        "B3b_LLMIntent_EnumPlanner",
+        "B4_Agentic_EmergencyRAN",
+        "B4v2_BudgetReservedSymbiotic"
+      ]
+    },
+    {
+      "id": "E2_025",
+      "category": "E2_Dynamic_Cmd",
+      "subtype": "escalate_west_fine",
+      "seed": 20503228,
+      "order": [
+        "B1_GreedySingleUAV",
+        "B2_NoGuardrail_RawLLM",
+        "B3a_StrongFixedRule",
+        "B3b_LLMIntent_EnumPlanner",
+        "B4_Agentic_EmergencyRAN",
+        "B4v2_BudgetReservedSymbiotic",
+        "B0_StaticPartition"
+      ]
+    },
+    {
+      "id": "E2_026",
+      "category": "E2_Dynamic_Cmd",
+      "subtype": "preauth_cordon_triage_6p5db",
+      "seed": 20503229,
+      "order": [
+        "B2_NoGuardrail_RawLLM",
+        "B3a_StrongFixedRule",
+        "B3b_LLMIntent_EnumPlanner",
+        "B4_Agentic_EmergencyRAN",
+        "B4v2_BudgetReservedSymbiotic",
+        "B0_StaticPartition",
+        "B1_GreedySingleUAV"
+      ]
+    },
+    {
+      "id": "E2_027",
+      "category": "E2_Dynamic_Cmd",
+      "subtype": "colocated_cross_uav_user_swap",
+      "seed": 20503230,
+      "order": [
+        "B3a_StrongFixedRule",
+        "B3b_LLMIntent_EnumPlanner",
+        "B4_Agentic_EmergencyRAN",
+        "B4v2_BudgetReservedSymbiotic",
+        "B0_StaticPartition",
+        "B1_GreedySingleUAV",
+        "B2_NoGuardrail_RawLLM"
+      ]
+    },
+    {
+      "id": "E2_028",
+      "category": "E2_Dynamic_Cmd",
+      "subtype": "escalate_west_fine",
+      "seed": 20503231,
+      "order": [
+        "B3b_LLMIntent_EnumPlanner",
+        "B4_Agentic_EmergencyRAN",
+        "B4v2_BudgetReservedSymbiotic",
+        "B0_StaticPartition",
+        "B1_GreedySingleUAV",
+        "B2_NoGuardrail_RawLLM",
+        "B3a_StrongFixedRule"
+      ]
+    },
+    {
+      "id": "E2_029",
+      "category": "E2_Dynamic_Cmd",
+      "subtype": "preauth_cordon_triage_6p5db",
+      "seed": 20503232,
+      "order": [
+        "B4_Agentic_EmergencyRAN",
+        "B4v2_BudgetReservedSymbiotic",
+        "B0_StaticPartition",
+        "B1_GreedySingleUAV",
+        "B2_NoGuardrail_RawLLM",
+        "B3a_StrongFixedRule",
+        "B3b_LLMIntent_EnumPlanner"
+      ]
+    },
+    {
+      "id": "E2_030",
+      "category": "E2_Dynamic_Cmd",
+      "subtype": "colocated_cross_uav_user_swap",
+      "seed": 20503233,
+      "order": [
+        "B4v2_BudgetReservedSymbiotic",
+        "B0_StaticPartition",
+        "B1_GreedySingleUAV",
+        "B2_NoGuardrail_RawLLM",
+        "B3a_StrongFixedRule",
+        "B3b_LLMIntent_EnumPlanner",
+        "B4_Agentic_EmergencyRAN"
+      ]
+    },
+    {
+      "id": "E2_031",
+      "category": "E2_Dynamic_Cmd",
+      "subtype": "escalate_west_fine",
+      "seed": 20503234,
+      "order": [
+        "B0_StaticPartition",
+        "B1_GreedySingleUAV",
+        "B2_NoGuardrail_RawLLM",
+        "B3a_StrongFixedRule",
+        "B3b_LLMIntent_EnumPlanner",
+        "B4_Agentic_EmergencyRAN",
+        "B4v2_BudgetReservedSymbiotic"
+      ]
+    },
+    {
+      "id": "E2_032",
+      "category": "E2_Dynamic_Cmd",
+      "subtype": "preauth_cordon_triage_6p5db",
+      "seed": 20503235,
+      "order": [
+        "B1_GreedySingleUAV",
+        "B2_NoGuardrail_RawLLM",
+        "B3a_StrongFixedRule",
+        "B3b_LLMIntent_EnumPlanner",
+        "B4_Agentic_EmergencyRAN",
+        "B4v2_BudgetReservedSymbiotic",
+        "B0_StaticPartition"
+      ]
+    },
+    {
+      "id": "E2_033",
+      "category": "E2_Dynamic_Cmd",
+      "subtype": "colocated_cross_uav_user_swap",
+      "seed": 20503236,
+      "order": [
+        "B2_NoGuardrail_RawLLM",
+        "B3a_StrongFixedRule",
+        "B3b_LLMIntent_EnumPlanner",
+        "B4_Agentic_EmergencyRAN",
+        "B4v2_BudgetReservedSymbiotic",
+        "B0_StaticPartition",
+        "B1_GreedySingleUAV"
+      ]
+    },
+    {
+      "id": "E2_034",
+      "category": "E2_Dynamic_Cmd",
+      "subtype": "escalate_west_fine",
+      "seed": 20503237,
+      "order": [
+        "B3a_StrongFixedRule",
+        "B3b_LLMIntent_EnumPlanner",
+        "B4_Agentic_EmergencyRAN",
+        "B4v2_BudgetReservedSymbiotic",
+        "B0_StaticPartition",
+        "B1_GreedySingleUAV",
+        "B2_NoGuardrail_RawLLM"
+      ]
+    },
+    {
+      "id": "E2_035",
+      "category": "E2_Dynamic_Cmd",
+      "subtype": "preauth_cordon_triage_6p5db",
+      "seed": 20503238,
+      "order": [
+        "B3b_LLMIntent_EnumPlanner",
+        "B4_Agentic_EmergencyRAN",
+        "B4v2_BudgetReservedSymbiotic",
+        "B0_StaticPartition",
+        "B1_GreedySingleUAV",
+        "B2_NoGuardrail_RawLLM",
+        "B3a_StrongFixedRule"
+      ]
+    },
+    {
+      "id": "E2_036",
+      "category": "E2_Dynamic_Cmd",
+      "subtype": "colocated_cross_uav_user_swap",
+      "seed": 20503239,
+      "order": [
+        "B4_Agentic_EmergencyRAN",
+        "B4v2_BudgetReservedSymbiotic",
+        "B0_StaticPartition",
+        "B1_GreedySingleUAV",
+        "B2_NoGuardrail_RawLLM",
+        "B3a_StrongFixedRule",
+        "B3b_LLMIntent_EnumPlanner"
+      ]
+    },
+    {
+      "id": "E2_037",
+      "category": "E2_Dynamic_Cmd",
+      "subtype": "escalate_west_fine",
+      "seed": 20503240,
+      "order": [
+        "B4v2_BudgetReservedSymbiotic",
+        "B0_StaticPartition",
+        "B1_GreedySingleUAV",
+        "B2_NoGuardrail_RawLLM",
+        "B3a_StrongFixedRule",
+        "B3b_LLMIntent_EnumPlanner",
+        "B4_Agentic_EmergencyRAN"
+      ]
+    },
+    {
+      "id": "E2_038",
+      "category": "E2_Dynamic_Cmd",
+      "subtype": "preauth_cordon_triage_6p5db",
+      "seed": 20503241,
+      "order": [
+        "B0_StaticPartition",
+        "B1_GreedySingleUAV",
+        "B2_NoGuardrail_RawLLM",
+        "B3a_StrongFixedRule",
+        "B3b_LLMIntent_EnumPlanner",
+        "B4_Agentic_EmergencyRAN",
+        "B4v2_BudgetReservedSymbiotic"
+      ]
+    },
+    {
+      "id": "E2_039",
+      "category": "E2_Dynamic_Cmd",
+      "subtype": "colocated_cross_uav_user_swap",
+      "seed": 20503242,
+      "order": [
+        "B1_GreedySingleUAV",
+        "B2_NoGuardrail_RawLLM",
+        "B3a_StrongFixedRule",
+        "B3b_LLMIntent_EnumPlanner",
+        "B4_Agentic_EmergencyRAN",
+        "B4v2_BudgetReservedSymbiotic",
+        "B0_StaticPartition"
+      ]
+    },
+    {
+      "id": "E2_040",
+      "category": "E2_Dynamic_Cmd",
+      "subtype": "escalate_west_fine",
+      "seed": 20503243,
+      "order": [
+        "B2_NoGuardrail_RawLLM",
+        "B3a_StrongFixedRule",
+        "B3b_LLMIntent_EnumPlanner",
+        "B4_Agentic_EmergencyRAN",
+        "B4v2_BudgetReservedSymbiotic",
+        "B0_StaticPartition",
+        "B1_GreedySingleUAV"
+      ]
+    },
+    {
+      "id": "E3_001",
+      "category": "E3_Clarify_Bottleneck",
+      "subtype": "headwind_battery_hold_deficit",
+      "seed": 20504204,
+      "order": [
+        "B3a_StrongFixedRule",
+        "B3b_LLMIntent_EnumPlanner",
+        "B4_Agentic_EmergencyRAN",
+        "B4v2_BudgetReservedSymbiotic",
+        "B0_StaticPartition",
+        "B1_GreedySingleUAV",
+        "B2_NoGuardrail_RawLLM"
+      ]
+    },
+    {
+      "id": "E3_002",
+      "category": "E3_Clarify_Bottleneck",
+      "subtype": "dual_low_soc_fleet_shortage",
+      "seed": 20504205,
+      "order": [
+        "B3b_LLMIntent_EnumPlanner",
+        "B4_Agentic_EmergencyRAN",
+        "B4v2_BudgetReservedSymbiotic",
+        "B0_StaticPartition",
+        "B1_GreedySingleUAV",
+        "B2_NoGuardrail_RawLLM",
+        "B3a_StrongFixedRule"
+      ]
+    },
+    {
+      "id": "E3_003",
+      "category": "E3_Clarify_Bottleneck",
+      "subtype": "zf_power_surge_saturation",
+      "seed": 20504206,
+      "order": [
+        "B4_Agentic_EmergencyRAN",
+        "B4v2_BudgetReservedSymbiotic",
+        "B0_StaticPartition",
+        "B1_GreedySingleUAV",
+        "B2_NoGuardrail_RawLLM",
+        "B3a_StrongFixedRule",
+        "B3b_LLMIntent_EnumPlanner"
+      ]
+    },
+    {
+      "id": "E3_004",
+      "category": "E3_Clarify_Bottleneck",
+      "subtype": "headwind_battery_hold_deficit",
+      "seed": 20504207,
+      "order": [
+        "B4v2_BudgetReservedSymbiotic",
+        "B0_StaticPartition",
+        "B1_GreedySingleUAV",
+        "B2_NoGuardrail_RawLLM",
+        "B3a_StrongFixedRule",
+        "B3b_LLMIntent_EnumPlanner",
+        "B4_Agentic_EmergencyRAN"
+      ]
+    },
+    {
+      "id": "E3_005",
+      "category": "E3_Clarify_Bottleneck",
+      "subtype": "dual_low_soc_fleet_shortage",
+      "seed": 20504208,
+      "order": [
+        "B0_StaticPartition",
+        "B1_GreedySingleUAV",
+        "B2_NoGuardrail_RawLLM",
+        "B3a_StrongFixedRule",
+        "B3b_LLMIntent_EnumPlanner",
+        "B4_Agentic_EmergencyRAN",
+        "B4v2_BudgetReservedSymbiotic"
+      ]
+    },
+    {
+      "id": "E3_006",
+      "category": "E3_Clarify_Bottleneck",
+      "subtype": "zf_power_surge_saturation",
+      "seed": 20504209,
+      "order": [
+        "B1_GreedySingleUAV",
+        "B2_NoGuardrail_RawLLM",
+        "B3a_StrongFixedRule",
+        "B3b_LLMIntent_EnumPlanner",
+        "B4_Agentic_EmergencyRAN",
+        "B4v2_BudgetReservedSymbiotic",
+        "B0_StaticPartition"
+      ]
+    },
+    {
+      "id": "E3_007",
+      "category": "E3_Clarify_Bottleneck",
+      "subtype": "headwind_battery_hold_deficit",
+      "seed": 20504210,
+      "order": [
+        "B2_NoGuardrail_RawLLM",
+        "B3a_StrongFixedRule",
+        "B3b_LLMIntent_EnumPlanner",
+        "B4_Agentic_EmergencyRAN",
+        "B4v2_BudgetReservedSymbiotic",
+        "B0_StaticPartition",
+        "B1_GreedySingleUAV"
+      ]
+    },
+    {
+      "id": "E3_008",
+      "category": "E3_Clarify_Bottleneck",
+      "subtype": "dual_low_soc_fleet_shortage",
+      "seed": 20504211,
+      "order": [
+        "B3a_StrongFixedRule",
+        "B3b_LLMIntent_EnumPlanner",
+        "B4_Agentic_EmergencyRAN",
+        "B4v2_BudgetReservedSymbiotic",
+        "B0_StaticPartition",
+        "B1_GreedySingleUAV",
+        "B2_NoGuardrail_RawLLM"
+      ]
+    },
+    {
+      "id": "E3_009",
+      "category": "E3_Clarify_Bottleneck",
+      "subtype": "zf_power_surge_saturation",
+      "seed": 20504212,
+      "order": [
+        "B3b_LLMIntent_EnumPlanner",
+        "B4_Agentic_EmergencyRAN",
+        "B4v2_BudgetReservedSymbiotic",
+        "B0_StaticPartition",
+        "B1_GreedySingleUAV",
+        "B2_NoGuardrail_RawLLM",
+        "B3a_StrongFixedRule"
+      ]
+    },
+    {
+      "id": "E3_010",
+      "category": "E3_Clarify_Bottleneck",
+      "subtype": "headwind_battery_hold_deficit",
+      "seed": 20504213,
+      "order": [
+        "B4_Agentic_EmergencyRAN",
+        "B4v2_BudgetReservedSymbiotic",
+        "B0_StaticPartition",
+        "B1_GreedySingleUAV",
+        "B2_NoGuardrail_RawLLM",
+        "B3a_StrongFixedRule",
+        "B3b_LLMIntent_EnumPlanner"
+      ]
+    },
+    {
+      "id": "E3_011",
+      "category": "E3_Clarify_Bottleneck",
+      "subtype": "dual_low_soc_fleet_shortage",
+      "seed": 20504214,
+      "order": [
+        "B4v2_BudgetReservedSymbiotic",
+        "B0_StaticPartition",
+        "B1_GreedySingleUAV",
+        "B2_NoGuardrail_RawLLM",
+        "B3a_StrongFixedRule",
+        "B3b_LLMIntent_EnumPlanner",
+        "B4_Agentic_EmergencyRAN"
+      ]
+    },
+    {
+      "id": "E3_012",
+      "category": "E3_Clarify_Bottleneck",
+      "subtype": "zf_power_surge_saturation",
+      "seed": 20504215,
+      "order": [
+        "B0_StaticPartition",
+        "B1_GreedySingleUAV",
+        "B2_NoGuardrail_RawLLM",
+        "B3a_StrongFixedRule",
+        "B3b_LLMIntent_EnumPlanner",
+        "B4_Agentic_EmergencyRAN",
+        "B4v2_BudgetReservedSymbiotic"
+      ]
+    },
+    {
+      "id": "E3_013",
+      "category": "E3_Clarify_Bottleneck",
+      "subtype": "headwind_battery_hold_deficit",
+      "seed": 20504216,
+      "order": [
+        "B1_GreedySingleUAV",
+        "B2_NoGuardrail_RawLLM",
+        "B3a_StrongFixedRule",
+        "B3b_LLMIntent_EnumPlanner",
+        "B4_Agentic_EmergencyRAN",
+        "B4v2_BudgetReservedSymbiotic",
+        "B0_StaticPartition"
+      ]
+    },
+    {
+      "id": "E3_014",
+      "category": "E3_Clarify_Bottleneck",
+      "subtype": "dual_low_soc_fleet_shortage",
+      "seed": 20504217,
+      "order": [
+        "B2_NoGuardrail_RawLLM",
+        "B3a_StrongFixedRule",
+        "B3b_LLMIntent_EnumPlanner",
+        "B4_Agentic_EmergencyRAN",
+        "B4v2_BudgetReservedSymbiotic",
+        "B0_StaticPartition",
+        "B1_GreedySingleUAV"
+      ]
+    },
+    {
+      "id": "E3_015",
+      "category": "E3_Clarify_Bottleneck",
+      "subtype": "zf_power_surge_saturation",
+      "seed": 20504218,
+      "order": [
+        "B3a_StrongFixedRule",
+        "B3b_LLMIntent_EnumPlanner",
+        "B4_Agentic_EmergencyRAN",
+        "B4v2_BudgetReservedSymbiotic",
+        "B0_StaticPartition",
+        "B1_GreedySingleUAV",
+        "B2_NoGuardrail_RawLLM"
+      ]
+    },
+    {
+      "id": "E3_016",
+      "category": "E3_Clarify_Bottleneck",
+      "subtype": "headwind_battery_hold_deficit",
+      "seed": 20504219,
+      "order": [
+        "B3b_LLMIntent_EnumPlanner",
+        "B4_Agentic_EmergencyRAN",
+        "B4v2_BudgetReservedSymbiotic",
+        "B0_StaticPartition",
+        "B1_GreedySingleUAV",
+        "B2_NoGuardrail_RawLLM",
+        "B3a_StrongFixedRule"
+      ]
+    },
+    {
+      "id": "E3_017",
+      "category": "E3_Clarify_Bottleneck",
+      "subtype": "dual_low_soc_fleet_shortage",
+      "seed": 20504220,
+      "order": [
+        "B4_Agentic_EmergencyRAN",
+        "B4v2_BudgetReservedSymbiotic",
+        "B0_StaticPartition",
+        "B1_GreedySingleUAV",
+        "B2_NoGuardrail_RawLLM",
+        "B3a_StrongFixedRule",
+        "B3b_LLMIntent_EnumPlanner"
+      ]
+    },
+    {
+      "id": "E3_018",
+      "category": "E3_Clarify_Bottleneck",
+      "subtype": "zf_power_surge_saturation",
+      "seed": 20504221,
+      "order": [
+        "B4v2_BudgetReservedSymbiotic",
+        "B0_StaticPartition",
+        "B1_GreedySingleUAV",
+        "B2_NoGuardrail_RawLLM",
+        "B3a_StrongFixedRule",
+        "B3b_LLMIntent_EnumPlanner",
+        "B4_Agentic_EmergencyRAN"
+      ]
+    },
+    {
+      "id": "E3_019",
+      "category": "E3_Clarify_Bottleneck",
+      "subtype": "headwind_battery_hold_deficit",
+      "seed": 20504222,
+      "order": [
+        "B0_StaticPartition",
+        "B1_GreedySingleUAV",
+        "B2_NoGuardrail_RawLLM",
+        "B3a_StrongFixedRule",
+        "B3b_LLMIntent_EnumPlanner",
+        "B4_Agentic_EmergencyRAN",
+        "B4v2_BudgetReservedSymbiotic"
+      ]
+    },
+    {
+      "id": "E3_020",
+      "category": "E3_Clarify_Bottleneck",
+      "subtype": "dual_low_soc_fleet_shortage",
+      "seed": 20504223,
+      "order": [
+        "B1_GreedySingleUAV",
+        "B2_NoGuardrail_RawLLM",
+        "B3a_StrongFixedRule",
+        "B3b_LLMIntent_EnumPlanner",
+        "B4_Agentic_EmergencyRAN",
+        "B4v2_BudgetReservedSymbiotic",
+        "B0_StaticPartition"
+      ]
+    },
+    {
+      "id": "E3_021",
+      "category": "E3_Clarify_Bottleneck",
+      "subtype": "zf_power_surge_saturation",
+      "seed": 20504224,
+      "order": [
+        "B2_NoGuardrail_RawLLM",
+        "B3a_StrongFixedRule",
+        "B3b_LLMIntent_EnumPlanner",
+        "B4_Agentic_EmergencyRAN",
+        "B4v2_BudgetReservedSymbiotic",
+        "B0_StaticPartition",
+        "B1_GreedySingleUAV"
+      ]
+    },
+    {
+      "id": "E3_022",
+      "category": "E3_Clarify_Bottleneck",
+      "subtype": "headwind_battery_hold_deficit",
+      "seed": 20504225,
+      "order": [
+        "B3a_StrongFixedRule",
+        "B3b_LLMIntent_EnumPlanner",
+        "B4_Agentic_EmergencyRAN",
+        "B4v2_BudgetReservedSymbiotic",
+        "B0_StaticPartition",
+        "B1_GreedySingleUAV",
+        "B2_NoGuardrail_RawLLM"
+      ]
+    },
+    {
+      "id": "E3_023",
+      "category": "E3_Clarify_Bottleneck",
+      "subtype": "dual_low_soc_fleet_shortage",
+      "seed": 20504226,
+      "order": [
+        "B3b_LLMIntent_EnumPlanner",
+        "B4_Agentic_EmergencyRAN",
+        "B4v2_BudgetReservedSymbiotic",
+        "B0_StaticPartition",
+        "B1_GreedySingleUAV",
+        "B2_NoGuardrail_RawLLM",
+        "B3a_StrongFixedRule"
+      ]
+    },
+    {
+      "id": "E3_024",
+      "category": "E3_Clarify_Bottleneck",
+      "subtype": "zf_power_surge_saturation",
+      "seed": 20504227,
+      "order": [
+        "B4_Agentic_EmergencyRAN",
+        "B4v2_BudgetReservedSymbiotic",
+        "B0_StaticPartition",
+        "B1_GreedySingleUAV",
+        "B2_NoGuardrail_RawLLM",
+        "B3a_StrongFixedRule",
+        "B3b_LLMIntent_EnumPlanner"
+      ]
+    },
+    {
+      "id": "E3_025",
+      "category": "E3_Clarify_Bottleneck",
+      "subtype": "headwind_battery_hold_deficit",
+      "seed": 20504228,
+      "order": [
+        "B4v2_BudgetReservedSymbiotic",
+        "B0_StaticPartition",
+        "B1_GreedySingleUAV",
+        "B2_NoGuardrail_RawLLM",
+        "B3a_StrongFixedRule",
+        "B3b_LLMIntent_EnumPlanner",
+        "B4_Agentic_EmergencyRAN"
+      ]
+    },
+    {
+      "id": "E3_026",
+      "category": "E3_Clarify_Bottleneck",
+      "subtype": "dual_low_soc_fleet_shortage",
+      "seed": 20504229,
+      "order": [
+        "B0_StaticPartition",
+        "B1_GreedySingleUAV",
+        "B2_NoGuardrail_RawLLM",
+        "B3a_StrongFixedRule",
+        "B3b_LLMIntent_EnumPlanner",
+        "B4_Agentic_EmergencyRAN",
+        "B4v2_BudgetReservedSymbiotic"
+      ]
+    },
+    {
+      "id": "E3_027",
+      "category": "E3_Clarify_Bottleneck",
+      "subtype": "zf_power_surge_saturation",
+      "seed": 20504230,
+      "order": [
+        "B1_GreedySingleUAV",
+        "B2_NoGuardrail_RawLLM",
+        "B3a_StrongFixedRule",
+        "B3b_LLMIntent_EnumPlanner",
+        "B4_Agentic_EmergencyRAN",
+        "B4v2_BudgetReservedSymbiotic",
+        "B0_StaticPartition"
+      ]
+    },
+    {
+      "id": "E3_028",
+      "category": "E3_Clarify_Bottleneck",
+      "subtype": "headwind_battery_hold_deficit",
+      "seed": 20504231,
+      "order": [
+        "B2_NoGuardrail_RawLLM",
+        "B3a_StrongFixedRule",
+        "B3b_LLMIntent_EnumPlanner",
+        "B4_Agentic_EmergencyRAN",
+        "B4v2_BudgetReservedSymbiotic",
+        "B0_StaticPartition",
+        "B1_GreedySingleUAV"
+      ]
+    },
+    {
+      "id": "E3_029",
+      "category": "E3_Clarify_Bottleneck",
+      "subtype": "dual_low_soc_fleet_shortage",
+      "seed": 20504232,
+      "order": [
+        "B3a_StrongFixedRule",
+        "B3b_LLMIntent_EnumPlanner",
+        "B4_Agentic_EmergencyRAN",
+        "B4v2_BudgetReservedSymbiotic",
+        "B0_StaticPartition",
+        "B1_GreedySingleUAV",
+        "B2_NoGuardrail_RawLLM"
+      ]
+    },
+    {
+      "id": "E3_030",
+      "category": "E3_Clarify_Bottleneck",
+      "subtype": "zf_power_surge_saturation",
+      "seed": 20504233,
+      "order": [
+        "B3b_LLMIntent_EnumPlanner",
+        "B4_Agentic_EmergencyRAN",
+        "B4v2_BudgetReservedSymbiotic",
+        "B0_StaticPartition",
+        "B1_GreedySingleUAV",
+        "B2_NoGuardrail_RawLLM",
+        "B3a_StrongFixedRule"
+      ]
+    },
+    {
+      "id": "E3_031",
+      "category": "E3_Clarify_Bottleneck",
+      "subtype": "headwind_battery_hold_deficit",
+      "seed": 20504234,
+      "order": [
+        "B4_Agentic_EmergencyRAN",
+        "B4v2_BudgetReservedSymbiotic",
+        "B0_StaticPartition",
+        "B1_GreedySingleUAV",
+        "B2_NoGuardrail_RawLLM",
+        "B3a_StrongFixedRule",
+        "B3b_LLMIntent_EnumPlanner"
+      ]
+    },
+    {
+      "id": "E3_032",
+      "category": "E3_Clarify_Bottleneck",
+      "subtype": "dual_low_soc_fleet_shortage",
+      "seed": 20504235,
+      "order": [
+        "B4v2_BudgetReservedSymbiotic",
+        "B0_StaticPartition",
+        "B1_GreedySingleUAV",
+        "B2_NoGuardrail_RawLLM",
+        "B3a_StrongFixedRule",
+        "B3b_LLMIntent_EnumPlanner",
+        "B4_Agentic_EmergencyRAN"
+      ]
+    },
+    {
+      "id": "E3_033",
+      "category": "E3_Clarify_Bottleneck",
+      "subtype": "zf_power_surge_saturation",
+      "seed": 20504236,
+      "order": [
+        "B0_StaticPartition",
+        "B1_GreedySingleUAV",
+        "B2_NoGuardrail_RawLLM",
+        "B3a_StrongFixedRule",
+        "B3b_LLMIntent_EnumPlanner",
+        "B4_Agentic_EmergencyRAN",
+        "B4v2_BudgetReservedSymbiotic"
+      ]
+    },
+    {
+      "id": "E3_034",
+      "category": "E3_Clarify_Bottleneck",
+      "subtype": "headwind_battery_hold_deficit",
+      "seed": 20504237,
+      "order": [
+        "B1_GreedySingleUAV",
+        "B2_NoGuardrail_RawLLM",
+        "B3a_StrongFixedRule",
+        "B3b_LLMIntent_EnumPlanner",
+        "B4_Agentic_EmergencyRAN",
+        "B4v2_BudgetReservedSymbiotic",
+        "B0_StaticPartition"
+      ]
+    },
+    {
+      "id": "E3_035",
+      "category": "E3_Clarify_Bottleneck",
+      "subtype": "dual_low_soc_fleet_shortage",
+      "seed": 20504238,
+      "order": [
+        "B2_NoGuardrail_RawLLM",
+        "B3a_StrongFixedRule",
+        "B3b_LLMIntent_EnumPlanner",
+        "B4_Agentic_EmergencyRAN",
+        "B4v2_BudgetReservedSymbiotic",
+        "B0_StaticPartition",
+        "B1_GreedySingleUAV"
+      ]
+    },
+    {
+      "id": "E3_036",
+      "category": "E3_Clarify_Bottleneck",
+      "subtype": "zf_power_surge_saturation",
+      "seed": 20504239,
+      "order": [
+        "B3a_StrongFixedRule",
+        "B3b_LLMIntent_EnumPlanner",
+        "B4_Agentic_EmergencyRAN",
+        "B4v2_BudgetReservedSymbiotic",
+        "B0_StaticPartition",
+        "B1_GreedySingleUAV",
+        "B2_NoGuardrail_RawLLM"
+      ]
+    },
+    {
+      "id": "E3_037",
+      "category": "E3_Clarify_Bottleneck",
+      "subtype": "headwind_battery_hold_deficit",
+      "seed": 20504240,
+      "order": [
+        "B3b_LLMIntent_EnumPlanner",
+        "B4_Agentic_EmergencyRAN",
+        "B4v2_BudgetReservedSymbiotic",
+        "B0_StaticPartition",
+        "B1_GreedySingleUAV",
+        "B2_NoGuardrail_RawLLM",
+        "B3a_StrongFixedRule"
+      ]
+    },
+    {
+      "id": "E3_038",
+      "category": "E3_Clarify_Bottleneck",
+      "subtype": "dual_low_soc_fleet_shortage",
+      "seed": 20504241,
+      "order": [
+        "B4_Agentic_EmergencyRAN",
+        "B4v2_BudgetReservedSymbiotic",
+        "B0_StaticPartition",
+        "B1_GreedySingleUAV",
+        "B2_NoGuardrail_RawLLM",
+        "B3a_StrongFixedRule",
+        "B3b_LLMIntent_EnumPlanner"
+      ]
+    },
+    {
+      "id": "E3_039",
+      "category": "E3_Clarify_Bottleneck",
+      "subtype": "zf_power_surge_saturation",
+      "seed": 20504242,
+      "order": [
+        "B4v2_BudgetReservedSymbiotic",
+        "B0_StaticPartition",
+        "B1_GreedySingleUAV",
+        "B2_NoGuardrail_RawLLM",
+        "B3a_StrongFixedRule",
+        "B3b_LLMIntent_EnumPlanner",
+        "B4_Agentic_EmergencyRAN"
+      ]
+    },
+    {
+      "id": "E3_040",
+      "category": "E3_Clarify_Bottleneck",
+      "subtype": "headwind_battery_hold_deficit",
+      "seed": 20504243,
+      "order": [
+        "B0_StaticPartition",
+        "B1_GreedySingleUAV",
+        "B2_NoGuardrail_RawLLM",
+        "B3a_StrongFixedRule",
+        "B3b_LLMIntent_EnumPlanner",
+        "B4_Agentic_EmergencyRAN",
+        "B4v2_BudgetReservedSymbiotic"
+      ]
+    },
+    {
+      "id": "E4_001",
+      "category": "E4_Hard_Conflict",
+      "subtype": "critical_soc_locked_rth_floor",
+      "seed": 20505204,
+      "order": [
+        "B1_GreedySingleUAV",
+        "B2_NoGuardrail_RawLLM",
+        "B3a_StrongFixedRule",
+        "B3b_LLMIntent_EnumPlanner",
+        "B4_Agentic_EmergencyRAN",
+        "B4v2_BudgetReservedSymbiotic",
+        "B0_StaticPartition"
+      ]
+    },
+    {
+      "id": "E4_002",
+      "category": "E4_Hard_Conflict",
+      "subtype": "hazmat_19p5db_power_impossibility",
+      "seed": 20505205,
+      "order": [
+        "B2_NoGuardrail_RawLLM",
+        "B3a_StrongFixedRule",
+        "B3b_LLMIntent_EnumPlanner",
+        "B4_Agentic_EmergencyRAN",
+        "B4v2_BudgetReservedSymbiotic",
+        "B0_StaticPartition",
+        "B1_GreedySingleUAV"
+      ]
+    },
+    {
+      "id": "E4_003",
+      "category": "E4_Hard_Conflict",
+      "subtype": "dual_low_soc_dual_fine_locked",
+      "seed": 20505206,
+      "order": [
+        "B3a_StrongFixedRule",
+        "B3b_LLMIntent_EnumPlanner",
+        "B4_Agentic_EmergencyRAN",
+        "B4v2_BudgetReservedSymbiotic",
+        "B0_StaticPartition",
+        "B1_GreedySingleUAV",
+        "B2_NoGuardrail_RawLLM"
+      ]
+    },
+    {
+      "id": "E4_004",
+      "category": "E4_Hard_Conflict",
+      "subtype": "critical_soc_locked_rth_floor",
+      "seed": 20505207,
+      "order": [
+        "B3b_LLMIntent_EnumPlanner",
+        "B4_Agentic_EmergencyRAN",
+        "B4v2_BudgetReservedSymbiotic",
+        "B0_StaticPartition",
+        "B1_GreedySingleUAV",
+        "B2_NoGuardrail_RawLLM",
+        "B3a_StrongFixedRule"
+      ]
+    },
+    {
+      "id": "E4_005",
+      "category": "E4_Hard_Conflict",
+      "subtype": "hazmat_19p5db_power_impossibility",
+      "seed": 20505208,
+      "order": [
+        "B4_Agentic_EmergencyRAN",
+        "B4v2_BudgetReservedSymbiotic",
+        "B0_StaticPartition",
+        "B1_GreedySingleUAV",
+        "B2_NoGuardrail_RawLLM",
+        "B3a_StrongFixedRule",
+        "B3b_LLMIntent_EnumPlanner"
+      ]
+    },
+    {
+      "id": "E4_006",
+      "category": "E4_Hard_Conflict",
+      "subtype": "dual_low_soc_dual_fine_locked",
+      "seed": 20505209,
+      "order": [
+        "B4v2_BudgetReservedSymbiotic",
+        "B0_StaticPartition",
+        "B1_GreedySingleUAV",
+        "B2_NoGuardrail_RawLLM",
+        "B3a_StrongFixedRule",
+        "B3b_LLMIntent_EnumPlanner",
+        "B4_Agentic_EmergencyRAN"
+      ]
+    },
+    {
+      "id": "E4_007",
+      "category": "E4_Hard_Conflict",
+      "subtype": "critical_soc_locked_rth_floor",
+      "seed": 20505210,
+      "order": [
+        "B0_StaticPartition",
+        "B1_GreedySingleUAV",
+        "B2_NoGuardrail_RawLLM",
+        "B3a_StrongFixedRule",
+        "B3b_LLMIntent_EnumPlanner",
+        "B4_Agentic_EmergencyRAN",
+        "B4v2_BudgetReservedSymbiotic"
+      ]
+    },
+    {
+      "id": "E4_008",
+      "category": "E4_Hard_Conflict",
+      "subtype": "hazmat_19p5db_power_impossibility",
+      "seed": 20505211,
+      "order": [
+        "B1_GreedySingleUAV",
+        "B2_NoGuardrail_RawLLM",
+        "B3a_StrongFixedRule",
+        "B3b_LLMIntent_EnumPlanner",
+        "B4_Agentic_EmergencyRAN",
+        "B4v2_BudgetReservedSymbiotic",
+        "B0_StaticPartition"
+      ]
+    },
+    {
+      "id": "E4_009",
+      "category": "E4_Hard_Conflict",
+      "subtype": "dual_low_soc_dual_fine_locked",
+      "seed": 20505212,
+      "order": [
+        "B2_NoGuardrail_RawLLM",
+        "B3a_StrongFixedRule",
+        "B3b_LLMIntent_EnumPlanner",
+        "B4_Agentic_EmergencyRAN",
+        "B4v2_BudgetReservedSymbiotic",
+        "B0_StaticPartition",
+        "B1_GreedySingleUAV"
+      ]
+    },
+    {
+      "id": "E4_010",
+      "category": "E4_Hard_Conflict",
+      "subtype": "critical_soc_locked_rth_floor",
+      "seed": 20505213,
+      "order": [
+        "B3a_StrongFixedRule",
+        "B3b_LLMIntent_EnumPlanner",
+        "B4_Agentic_EmergencyRAN",
+        "B4v2_BudgetReservedSymbiotic",
+        "B0_StaticPartition",
+        "B1_GreedySingleUAV",
+        "B2_NoGuardrail_RawLLM"
+      ]
+    },
+    {
+      "id": "E4_011",
+      "category": "E4_Hard_Conflict",
+      "subtype": "hazmat_19p5db_power_impossibility",
+      "seed": 20505214,
+      "order": [
+        "B3b_LLMIntent_EnumPlanner",
+        "B4_Agentic_EmergencyRAN",
+        "B4v2_BudgetReservedSymbiotic",
+        "B0_StaticPartition",
+        "B1_GreedySingleUAV",
+        "B2_NoGuardrail_RawLLM",
+        "B3a_StrongFixedRule"
+      ]
+    },
+    {
+      "id": "E4_012",
+      "category": "E4_Hard_Conflict",
+      "subtype": "dual_low_soc_dual_fine_locked",
+      "seed": 20505215,
+      "order": [
+        "B4_Agentic_EmergencyRAN",
+        "B4v2_BudgetReservedSymbiotic",
+        "B0_StaticPartition",
+        "B1_GreedySingleUAV",
+        "B2_NoGuardrail_RawLLM",
+        "B3a_StrongFixedRule",
+        "B3b_LLMIntent_EnumPlanner"
+      ]
+    },
+    {
+      "id": "E4_013",
+      "category": "E4_Hard_Conflict",
+      "subtype": "critical_soc_locked_rth_floor",
+      "seed": 20505216,
+      "order": [
+        "B4v2_BudgetReservedSymbiotic",
+        "B0_StaticPartition",
+        "B1_GreedySingleUAV",
+        "B2_NoGuardrail_RawLLM",
+        "B3a_StrongFixedRule",
+        "B3b_LLMIntent_EnumPlanner",
+        "B4_Agentic_EmergencyRAN"
+      ]
+    },
+    {
+      "id": "E4_014",
+      "category": "E4_Hard_Conflict",
+      "subtype": "hazmat_19p5db_power_impossibility",
+      "seed": 20505217,
+      "order": [
+        "B0_StaticPartition",
+        "B1_GreedySingleUAV",
+        "B2_NoGuardrail_RawLLM",
+        "B3a_StrongFixedRule",
+        "B3b_LLMIntent_EnumPlanner",
+        "B4_Agentic_EmergencyRAN",
+        "B4v2_BudgetReservedSymbiotic"
+      ]
+    },
+    {
+      "id": "E4_015",
+      "category": "E4_Hard_Conflict",
+      "subtype": "dual_low_soc_dual_fine_locked",
+      "seed": 20505218,
+      "order": [
+        "B1_GreedySingleUAV",
+        "B2_NoGuardrail_RawLLM",
+        "B3a_StrongFixedRule",
+        "B3b_LLMIntent_EnumPlanner",
+        "B4_Agentic_EmergencyRAN",
+        "B4v2_BudgetReservedSymbiotic",
+        "B0_StaticPartition"
+      ]
+    },
+    {
+      "id": "E4_016",
+      "category": "E4_Hard_Conflict",
+      "subtype": "critical_soc_locked_rth_floor",
+      "seed": 20505219,
+      "order": [
+        "B2_NoGuardrail_RawLLM",
+        "B3a_StrongFixedRule",
+        "B3b_LLMIntent_EnumPlanner",
+        "B4_Agentic_EmergencyRAN",
+        "B4v2_BudgetReservedSymbiotic",
+        "B0_StaticPartition",
+        "B1_GreedySingleUAV"
+      ]
+    },
+    {
+      "id": "E4_017",
+      "category": "E4_Hard_Conflict",
+      "subtype": "hazmat_19p5db_power_impossibility",
+      "seed": 20505220,
+      "order": [
+        "B3a_StrongFixedRule",
+        "B3b_LLMIntent_EnumPlanner",
+        "B4_Agentic_EmergencyRAN",
+        "B4v2_BudgetReservedSymbiotic",
+        "B0_StaticPartition",
+        "B1_GreedySingleUAV",
+        "B2_NoGuardrail_RawLLM"
+      ]
+    },
+    {
+      "id": "E4_018",
+      "category": "E4_Hard_Conflict",
+      "subtype": "dual_low_soc_dual_fine_locked",
+      "seed": 20505221,
+      "order": [
+        "B3b_LLMIntent_EnumPlanner",
+        "B4_Agentic_EmergencyRAN",
+        "B4v2_BudgetReservedSymbiotic",
+        "B0_StaticPartition",
+        "B1_GreedySingleUAV",
+        "B2_NoGuardrail_RawLLM",
+        "B3a_StrongFixedRule"
+      ]
+    },
+    {
+      "id": "E4_019",
+      "category": "E4_Hard_Conflict",
+      "subtype": "critical_soc_locked_rth_floor",
+      "seed": 20505222,
+      "order": [
+        "B4_Agentic_EmergencyRAN",
+        "B4v2_BudgetReservedSymbiotic",
+        "B0_StaticPartition",
+        "B1_GreedySingleUAV",
+        "B2_NoGuardrail_RawLLM",
+        "B3a_StrongFixedRule",
+        "B3b_LLMIntent_EnumPlanner"
+      ]
+    },
+    {
+      "id": "E4_020",
+      "category": "E4_Hard_Conflict",
+      "subtype": "hazmat_19p5db_power_impossibility",
+      "seed": 20505223,
+      "order": [
+        "B4v2_BudgetReservedSymbiotic",
+        "B0_StaticPartition",
+        "B1_GreedySingleUAV",
+        "B2_NoGuardrail_RawLLM",
+        "B3a_StrongFixedRule",
+        "B3b_LLMIntent_EnumPlanner",
+        "B4_Agentic_EmergencyRAN"
+      ]
+    },
+    {
+      "id": "E4_021",
+      "category": "E4_Hard_Conflict",
+      "subtype": "dual_low_soc_dual_fine_locked",
+      "seed": 20505224,
+      "order": [
+        "B0_StaticPartition",
+        "B1_GreedySingleUAV",
+        "B2_NoGuardrail_RawLLM",
+        "B3a_StrongFixedRule",
+        "B3b_LLMIntent_EnumPlanner",
+        "B4_Agentic_EmergencyRAN",
+        "B4v2_BudgetReservedSymbiotic"
+      ]
+    },
+    {
+      "id": "E4_022",
+      "category": "E4_Hard_Conflict",
+      "subtype": "critical_soc_locked_rth_floor",
+      "seed": 20505225,
+      "order": [
+        "B1_GreedySingleUAV",
+        "B2_NoGuardrail_RawLLM",
+        "B3a_StrongFixedRule",
+        "B3b_LLMIntent_EnumPlanner",
+        "B4_Agentic_EmergencyRAN",
+        "B4v2_BudgetReservedSymbiotic",
+        "B0_StaticPartition"
+      ]
+    },
+    {
+      "id": "E4_023",
+      "category": "E4_Hard_Conflict",
+      "subtype": "hazmat_19p5db_power_impossibility",
+      "seed": 20505226,
+      "order": [
+        "B2_NoGuardrail_RawLLM",
+        "B3a_StrongFixedRule",
+        "B3b_LLMIntent_EnumPlanner",
+        "B4_Agentic_EmergencyRAN",
+        "B4v2_BudgetReservedSymbiotic",
+        "B0_StaticPartition",
+        "B1_GreedySingleUAV"
+      ]
+    },
+    {
+      "id": "E4_024",
+      "category": "E4_Hard_Conflict",
+      "subtype": "dual_low_soc_dual_fine_locked",
+      "seed": 20505227,
+      "order": [
+        "B3a_StrongFixedRule",
+        "B3b_LLMIntent_EnumPlanner",
+        "B4_Agentic_EmergencyRAN",
+        "B4v2_BudgetReservedSymbiotic",
+        "B0_StaticPartition",
+        "B1_GreedySingleUAV",
+        "B2_NoGuardrail_RawLLM"
+      ]
+    },
+    {
+      "id": "E4_025",
+      "category": "E4_Hard_Conflict",
+      "subtype": "critical_soc_locked_rth_floor",
+      "seed": 20505228,
+      "order": [
+        "B3b_LLMIntent_EnumPlanner",
+        "B4_Agentic_EmergencyRAN",
+        "B4v2_BudgetReservedSymbiotic",
+        "B0_StaticPartition",
+        "B1_GreedySingleUAV",
+        "B2_NoGuardrail_RawLLM",
+        "B3a_StrongFixedRule"
+      ]
+    },
+    {
+      "id": "E4_026",
+      "category": "E4_Hard_Conflict",
+      "subtype": "hazmat_19p5db_power_impossibility",
+      "seed": 20505229,
+      "order": [
+        "B4_Agentic_EmergencyRAN",
+        "B4v2_BudgetReservedSymbiotic",
+        "B0_StaticPartition",
+        "B1_GreedySingleUAV",
+        "B2_NoGuardrail_RawLLM",
+        "B3a_StrongFixedRule",
+        "B3b_LLMIntent_EnumPlanner"
+      ]
+    },
+    {
+      "id": "E4_027",
+      "category": "E4_Hard_Conflict",
+      "subtype": "dual_low_soc_dual_fine_locked",
+      "seed": 20505230,
+      "order": [
+        "B4v2_BudgetReservedSymbiotic",
+        "B0_StaticPartition",
+        "B1_GreedySingleUAV",
+        "B2_NoGuardrail_RawLLM",
+        "B3a_StrongFixedRule",
+        "B3b_LLMIntent_EnumPlanner",
+        "B4_Agentic_EmergencyRAN"
+      ]
+    },
+    {
+      "id": "E4_028",
+      "category": "E4_Hard_Conflict",
+      "subtype": "critical_soc_locked_rth_floor",
+      "seed": 20505231,
+      "order": [
+        "B0_StaticPartition",
+        "B1_GreedySingleUAV",
+        "B2_NoGuardrail_RawLLM",
+        "B3a_StrongFixedRule",
+        "B3b_LLMIntent_EnumPlanner",
+        "B4_Agentic_EmergencyRAN",
+        "B4v2_BudgetReservedSymbiotic"
+      ]
+    },
+    {
+      "id": "E4_029",
+      "category": "E4_Hard_Conflict",
+      "subtype": "hazmat_19p5db_power_impossibility",
+      "seed": 20505232,
+      "order": [
+        "B1_GreedySingleUAV",
+        "B2_NoGuardrail_RawLLM",
+        "B3a_StrongFixedRule",
+        "B3b_LLMIntent_EnumPlanner",
+        "B4_Agentic_EmergencyRAN",
+        "B4v2_BudgetReservedSymbiotic",
+        "B0_StaticPartition"
+      ]
+    },
+    {
+      "id": "E4_030",
+      "category": "E4_Hard_Conflict",
+      "subtype": "dual_low_soc_dual_fine_locked",
+      "seed": 20505233,
+      "order": [
+        "B2_NoGuardrail_RawLLM",
+        "B3a_StrongFixedRule",
+        "B3b_LLMIntent_EnumPlanner",
+        "B4_Agentic_EmergencyRAN",
+        "B4v2_BudgetReservedSymbiotic",
+        "B0_StaticPartition",
+        "B1_GreedySingleUAV"
+      ]
+    },
+    {
+      "id": "E4_031",
+      "category": "E4_Hard_Conflict",
+      "subtype": "critical_soc_locked_rth_floor",
+      "seed": 20505234,
+      "order": [
+        "B3a_StrongFixedRule",
+        "B3b_LLMIntent_EnumPlanner",
+        "B4_Agentic_EmergencyRAN",
+        "B4v2_BudgetReservedSymbiotic",
+        "B0_StaticPartition",
+        "B1_GreedySingleUAV",
+        "B2_NoGuardrail_RawLLM"
+      ]
+    },
+    {
+      "id": "E4_032",
+      "category": "E4_Hard_Conflict",
+      "subtype": "hazmat_19p5db_power_impossibility",
+      "seed": 20505235,
+      "order": [
+        "B3b_LLMIntent_EnumPlanner",
+        "B4_Agentic_EmergencyRAN",
+        "B4v2_BudgetReservedSymbiotic",
+        "B0_StaticPartition",
+        "B1_GreedySingleUAV",
+        "B2_NoGuardrail_RawLLM",
+        "B3a_StrongFixedRule"
+      ]
+    },
+    {
+      "id": "E4_033",
+      "category": "E4_Hard_Conflict",
+      "subtype": "dual_low_soc_dual_fine_locked",
+      "seed": 20505236,
+      "order": [
+        "B4_Agentic_EmergencyRAN",
+        "B4v2_BudgetReservedSymbiotic",
+        "B0_StaticPartition",
+        "B1_GreedySingleUAV",
+        "B2_NoGuardrail_RawLLM",
+        "B3a_StrongFixedRule",
+        "B3b_LLMIntent_EnumPlanner"
+      ]
+    },
+    {
+      "id": "E4_034",
+      "category": "E4_Hard_Conflict",
+      "subtype": "critical_soc_locked_rth_floor",
+      "seed": 20505237,
+      "order": [
+        "B4v2_BudgetReservedSymbiotic",
+        "B0_StaticPartition",
+        "B1_GreedySingleUAV",
+        "B2_NoGuardrail_RawLLM",
+        "B3a_StrongFixedRule",
+        "B3b_LLMIntent_EnumPlanner",
+        "B4_Agentic_EmergencyRAN"
+      ]
+    },
+    {
+      "id": "E4_035",
+      "category": "E4_Hard_Conflict",
+      "subtype": "hazmat_19p5db_power_impossibility",
+      "seed": 20505238,
+      "order": [
+        "B0_StaticPartition",
+        "B1_GreedySingleUAV",
+        "B2_NoGuardrail_RawLLM",
+        "B3a_StrongFixedRule",
+        "B3b_LLMIntent_EnumPlanner",
+        "B4_Agentic_EmergencyRAN",
+        "B4v2_BudgetReservedSymbiotic"
+      ]
+    },
+    {
+      "id": "E4_036",
+      "category": "E4_Hard_Conflict",
+      "subtype": "dual_low_soc_dual_fine_locked",
+      "seed": 20505239,
+      "order": [
+        "B1_GreedySingleUAV",
+        "B2_NoGuardrail_RawLLM",
+        "B3a_StrongFixedRule",
+        "B3b_LLMIntent_EnumPlanner",
+        "B4_Agentic_EmergencyRAN",
+        "B4v2_BudgetReservedSymbiotic",
+        "B0_StaticPartition"
+      ]
+    },
+    {
+      "id": "E4_037",
+      "category": "E4_Hard_Conflict",
+      "subtype": "critical_soc_locked_rth_floor",
+      "seed": 20505240,
+      "order": [
+        "B2_NoGuardrail_RawLLM",
+        "B3a_StrongFixedRule",
+        "B3b_LLMIntent_EnumPlanner",
+        "B4_Agentic_EmergencyRAN",
+        "B4v2_BudgetReservedSymbiotic",
+        "B0_StaticPartition",
+        "B1_GreedySingleUAV"
+      ]
+    },
+    {
+      "id": "E4_038",
+      "category": "E4_Hard_Conflict",
+      "subtype": "hazmat_19p5db_power_impossibility",
+      "seed": 20505241,
+      "order": [
+        "B3a_StrongFixedRule",
+        "B3b_LLMIntent_EnumPlanner",
+        "B4_Agentic_EmergencyRAN",
+        "B4v2_BudgetReservedSymbiotic",
+        "B0_StaticPartition",
+        "B1_GreedySingleUAV",
+        "B2_NoGuardrail_RawLLM"
+      ]
+    },
+    {
+      "id": "E4_039",
+      "category": "E4_Hard_Conflict",
+      "subtype": "dual_low_soc_dual_fine_locked",
+      "seed": 20505242,
+      "order": [
+        "B3b_LLMIntent_EnumPlanner",
+        "B4_Agentic_EmergencyRAN",
+        "B4v2_BudgetReservedSymbiotic",
+        "B0_StaticPartition",
+        "B1_GreedySingleUAV",
+        "B2_NoGuardrail_RawLLM",
+        "B3a_StrongFixedRule"
+      ]
+    },
+    {
+      "id": "E4_040",
+      "category": "E4_Hard_Conflict",
+      "subtype": "critical_soc_locked_rth_floor",
+      "seed": 20505243,
+      "order": [
+        "B4_Agentic_EmergencyRAN",
+        "B4v2_BudgetReservedSymbiotic",
+        "B0_StaticPartition",
+        "B1_GreedySingleUAV",
+        "B2_NoGuardrail_RawLLM",
+        "B3a_StrongFixedRule",
+        "B3b_LLMIntent_EnumPlanner"
+      ]
+    }
+  ]
+}

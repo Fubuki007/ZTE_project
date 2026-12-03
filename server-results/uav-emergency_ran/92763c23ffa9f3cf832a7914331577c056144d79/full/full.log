@@ -1,0 +1,1133 @@
+[Stage 0] Certifying 160 held-out incidents on single worker...
+[Stage 0] All 160/160 held-out certificates & guardrail checks PASSED.
+[01/1120] E1_001 (east_uav2_relay) | B0_StaticPartition           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[02/1120] E1_001 (east_uav2_relay) | B1_GreedySingleUAV           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[03/1120] E1_001 (east_uav2_relay) | B2_NoGuardrail_RawLLM        | serv_ok=False | T1= 0 T3=0 | plan=3.32s
+[04/1120] E1_001 (east_uav2_relay) | B3a_StrongFixedRule          | serv_ok=True | T1=12 T3=0 | plan=0.35s
+[05/1120] E1_001 (east_uav2_relay) | B3b_LLMIntent_EnumPlanner    | serv_ok=True | T1= 8 T3=0 | plan=4.26s
+[06/1120] E1_001 (east_uav2_relay) | B4_Agentic_EmergencyRAN      | serv_ok=True | T1= 2 T3=0 | plan=16.03s
+[07/1120] E1_001 (east_uav2_relay) | B4v2_BudgetReservedSymbiotic | serv_ok=True | T1= 8 T3=0 | plan=2.94s
+[08/1120] E1_002 (west_uav1_relay) | B1_GreedySingleUAV           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[09/1120] E1_002 (west_uav1_relay) | B2_NoGuardrail_RawLLM        | serv_ok=False | T1= 0 T3=0 | plan=4.54s
+[10/1120] E1_002 (west_uav1_relay) | B3a_StrongFixedRule          | serv_ok=True | T1=12 T3=0 | plan=0.73s
+[11/1120] E1_002 (west_uav1_relay) | B3b_LLMIntent_EnumPlanner    | serv_ok=True | T1= 8 T3=0 | plan=5.85s
+[12/1120] E1_002 (west_uav1_relay) | B4_Agentic_EmergencyRAN      | serv_ok=True | T1= 2 T3=0 | plan=21.07s
+[13/1120] E1_002 (west_uav1_relay) | B4v2_BudgetReservedSymbiotic | serv_ok=True | T1= 8 T3=0 | plan=10.26s
+[14/1120] E1_002 (west_uav1_relay) | B0_StaticPartition           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[15/1120] E1_003 (east_uav2_relay) | B2_NoGuardrail_RawLLM        | serv_ok=False | T1= 0 T3=0 | plan=2.68s
+[16/1120] E1_003 (east_uav2_relay) | B3a_StrongFixedRule          | serv_ok=True | T1=12 T3=0 | plan=0.26s
+[17/1120] E1_003 (east_uav2_relay) | B3b_LLMIntent_EnumPlanner    | serv_ok=True | T1= 8 T3=0 | plan=2.62s
+[18/1120] E1_003 (east_uav2_relay) | B4_Agentic_EmergencyRAN      | serv_ok=True | T1= 2 T3=0 | plan=20.23s
+[19/1120] E1_003 (east_uav2_relay) | B4v2_BudgetReservedSymbiotic | serv_ok=True | T1= 8 T3=0 | plan=2.48s
+[20/1120] E1_003 (east_uav2_relay) | B0_StaticPartition           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[21/1120] E1_003 (east_uav2_relay) | B1_GreedySingleUAV           | serv_ok=False | T1= 0 T3=0 | plan=0.00s
+[22/1120] E1_004 (north_uav3_relay) | B3a_StrongFixedRule          | serv_ok=True | T1=12 T3=0 | plan=0.25s
+[23/1120] E1_004 (north_uav3_relay) | B3b_LLMIntent_EnumPlanner    | serv_ok=True | T1= 8 T3=0 | plan=4.85s
+[24/1120] E1_004 (north_uav3_relay) | B4_Agentic_EmergencyRAN      | serv_ok=True | T1= 2 T3=0 | plan=13.88s
+[25/1120] E1_004 (north_uav3_relay) | B4v2_BudgetReservedSymbiotic | serv_ok=True | T1= 8 T3=0 | plan=2.55s
+[26/1120] E1_004 (north_uav3_relay) | B0_StaticPartition           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[27/1120] E1_004 (north_uav3_relay) | B1_GreedySingleUAV           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[28/1120] E1_004 (north_uav3_relay) | B2_NoGuardrail_RawLLM        | serv_ok=False | T1= 0 T3=0 | plan=4.45s
+[29/1120] E1_005 (west_uav1_relay) | B3b_LLMIntent_EnumPlanner    | serv_ok=True | T1= 8 T3=0 | plan=5.42s
+[30/1120] E1_005 (west_uav1_relay) | B4_Agentic_EmergencyRAN      | serv_ok=True | T1= 2 T3=0 | plan=17.89s
+[31/1120] E1_005 (west_uav1_relay) | B4v2_BudgetReservedSymbiotic | serv_ok=True | T1= 8 T3=0 | plan=5.78s
+[32/1120] E1_005 (west_uav1_relay) | B0_StaticPartition           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[33/1120] E1_005 (west_uav1_relay) | B1_GreedySingleUAV           | serv_ok=False | T1= 0 T3=0 | plan=0.00s
+[34/1120] E1_005 (west_uav1_relay) | B2_NoGuardrail_RawLLM        | serv_ok=False | T1= 0 T3=0 | plan=7.03s
+[35/1120] E1_005 (west_uav1_relay) | B3a_StrongFixedRule          | serv_ok=True | T1=12 T3=0 | plan=0.61s
+[36/1120] E1_006 (east_uav2_relay) | B4_Agentic_EmergencyRAN      | serv_ok=True | T1= 2 T3=0 | plan=14.83s
+[37/1120] E1_006 (east_uav2_relay) | B4v2_BudgetReservedSymbiotic | serv_ok=True | T1= 8 T3=0 | plan=22.86s
+[38/1120] E1_006 (east_uav2_relay) | B0_StaticPartition           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[39/1120] E1_006 (east_uav2_relay) | B1_GreedySingleUAV           | serv_ok=False | T1= 0 T3=0 | plan=0.00s
+[40/1120] E1_006 (east_uav2_relay) | B2_NoGuardrail_RawLLM        | serv_ok=False | T1= 0 T3=0 | plan=6.86s
+[41/1120] E1_006 (east_uav2_relay) | B3a_StrongFixedRule          | serv_ok=True | T1=12 T3=0 | plan=0.25s
+[42/1120] E1_006 (east_uav2_relay) | B3b_LLMIntent_EnumPlanner    | serv_ok=True | T1= 8 T3=0 | plan=5.97s
+[43/1120] E1_007 (north_uav3_relay) | B4v2_BudgetReservedSymbiotic | serv_ok=True | T1= 8 T3=0 | plan=3.38s
+[44/1120] E1_007 (north_uav3_relay) | B0_StaticPartition           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[45/1120] E1_007 (north_uav3_relay) | B1_GreedySingleUAV           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[46/1120] E1_007 (north_uav3_relay) | B2_NoGuardrail_RawLLM        | serv_ok=False | T1= 0 T3=0 | plan=5.50s
+[47/1120] E1_007 (north_uav3_relay) | B3a_StrongFixedRule          | serv_ok=True | T1=12 T3=0 | plan=0.35s
+[48/1120] E1_007 (north_uav3_relay) | B3b_LLMIntent_EnumPlanner    | serv_ok=True | T1= 8 T3=0 | plan=5.67s
+[49/1120] E1_007 (north_uav3_relay) | B4_Agentic_EmergencyRAN      | serv_ok=True | T1= 2 T3=0 | plan=39.27s
+[50/1120] E1_008 (west_uav1_relay) | B0_StaticPartition           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[51/1120] E1_008 (west_uav1_relay) | B1_GreedySingleUAV           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[52/1120] E1_008 (west_uav1_relay) | B2_NoGuardrail_RawLLM        | serv_ok=False | T1= 0 T3=0 | plan=7.17s
+[53/1120] E1_008 (west_uav1_relay) | B3a_StrongFixedRule          | serv_ok=True | T1=12 T3=0 | plan=0.62s
+[54/1120] E1_008 (west_uav1_relay) | B3b_LLMIntent_EnumPlanner    | serv_ok=True | T1= 8 T3=0 | plan=3.19s
+[55/1120] E1_008 (west_uav1_relay) | B4_Agentic_EmergencyRAN      | serv_ok=True | T1= 2 T3=0 | plan=22.47s
+[56/1120] E1_008 (west_uav1_relay) | B4v2_BudgetReservedSymbiotic | serv_ok=True | T1= 8 T3=0 | plan=3.08s
+[57/1120] E1_009 (east_uav2_relay) | B1_GreedySingleUAV           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[58/1120] E1_009 (east_uav2_relay) | B2_NoGuardrail_RawLLM        | serv_ok=False | T1= 0 T3=0 | plan=2.73s
+[59/1120] E1_009 (east_uav2_relay) | B3a_StrongFixedRule          | serv_ok=True | T1=12 T3=0 | plan=0.26s
+[60/1120] E1_009 (east_uav2_relay) | B3b_LLMIntent_EnumPlanner    | serv_ok=True | T1= 8 T3=0 | plan=6.86s
+[61/1120] E1_009 (east_uav2_relay) | B4_Agentic_EmergencyRAN      | serv_ok=True | T1= 2 T3=0 | plan=31.63s
+[62/1120] E1_009 (east_uav2_relay) | B4v2_BudgetReservedSymbiotic | serv_ok=True | T1= 8 T3=0 | plan=3.34s
+[63/1120] E1_009 (east_uav2_relay) | B0_StaticPartition           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[64/1120] E1_010 (north_uav3_relay) | B2_NoGuardrail_RawLLM        | serv_ok=False | T1= 0 T3=0 | plan=4.75s
+[65/1120] E1_010 (north_uav3_relay) | B3a_StrongFixedRule          | serv_ok=True | T1=12 T3=0 | plan=0.34s
+[66/1120] E1_010 (north_uav3_relay) | B3b_LLMIntent_EnumPlanner    | serv_ok=True | T1= 8 T3=0 | plan=2.91s
+[67/1120] E1_010 (north_uav3_relay) | B4_Agentic_EmergencyRAN      | serv_ok=True | T1= 2 T3=0 | plan=19.16s
+[68/1120] E1_010 (north_uav3_relay) | B4v2_BudgetReservedSymbiotic | serv_ok=True | T1= 8 T3=0 | plan=4.59s
+[69/1120] E1_010 (north_uav3_relay) | B0_StaticPartition           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[70/1120] E1_010 (north_uav3_relay) | B1_GreedySingleUAV           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[71/1120] E1_011 (west_uav1_relay) | B3a_StrongFixedRule          | serv_ok=True | T1=12 T3=0 | plan=0.76s
+[72/1120] E1_011 (west_uav1_relay) | B3b_LLMIntent_EnumPlanner    | serv_ok=True | T1= 8 T3=0 | plan=4.52s
+[73/1120] E1_011 (west_uav1_relay) | B4_Agentic_EmergencyRAN      | serv_ok=True | T1= 2 T3=0 | plan=19.95s
+[74/1120] E1_011 (west_uav1_relay) | B4v2_BudgetReservedSymbiotic | serv_ok=True | T1= 8 T3=0 | plan=4.31s
+[75/1120] E1_011 (west_uav1_relay) | B0_StaticPartition           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[76/1120] E1_011 (west_uav1_relay) | B1_GreedySingleUAV           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[77/1120] E1_011 (west_uav1_relay) | B2_NoGuardrail_RawLLM        | serv_ok=False | T1= 0 T3=0 | plan=6.14s
+[78/1120] E1_012 (east_uav2_relay) | B3b_LLMIntent_EnumPlanner    | serv_ok=True | T1= 8 T3=0 | plan=21.83s
+[79/1120] E1_012 (east_uav2_relay) | B4_Agentic_EmergencyRAN      | serv_ok=True | T1= 2 T3=0 | plan=16.95s
+[80/1120] E1_012 (east_uav2_relay) | B4v2_BudgetReservedSymbiotic | serv_ok=True | T1= 8 T3=0 | plan=2.37s
+[81/1120] E1_012 (east_uav2_relay) | B0_StaticPartition           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[82/1120] E1_012 (east_uav2_relay) | B1_GreedySingleUAV           | serv_ok=False | T1= 0 T3=0 | plan=0.00s
+[83/1120] E1_012 (east_uav2_relay) | B2_NoGuardrail_RawLLM        | serv_ok=False | T1= 0 T3=0 | plan=16.02s
+[84/1120] E1_012 (east_uav2_relay) | B3a_StrongFixedRule          | serv_ok=True | T1=12 T3=0 | plan=0.31s
+[85/1120] E1_013 (north_uav3_relay) | B4_Agentic_EmergencyRAN      | serv_ok=True | T1= 2 T3=0 | plan=10.90s
+[86/1120] E1_013 (north_uav3_relay) | B4v2_BudgetReservedSymbiotic | serv_ok=True | T1= 8 T3=0 | plan=3.31s
+[87/1120] E1_013 (north_uav3_relay) | B0_StaticPartition           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[88/1120] E1_013 (north_uav3_relay) | B1_GreedySingleUAV           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[89/1120] E1_013 (north_uav3_relay) | B2_NoGuardrail_RawLLM        | serv_ok=False | T1= 0 T3=0 | plan=3.47s
+[90/1120] E1_013 (north_uav3_relay) | B3a_StrongFixedRule          | serv_ok=True | T1=12 T3=0 | plan=0.29s
+[91/1120] E1_013 (north_uav3_relay) | B3b_LLMIntent_EnumPlanner    | serv_ok=True | T1= 8 T3=0 | plan=10.67s
+[92/1120] E1_014 (west_uav1_relay) | B4v2_BudgetReservedSymbiotic | serv_ok=True | T1= 8 T3=0 | plan=2.90s
+[93/1120] E1_014 (west_uav1_relay) | B0_StaticPartition           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[94/1120] E1_014 (west_uav1_relay) | B1_GreedySingleUAV           | serv_ok=False | T1= 0 T3=0 | plan=0.00s
+[95/1120] E1_014 (west_uav1_relay) | B2_NoGuardrail_RawLLM        | serv_ok=False | T1= 0 T3=0 | plan=4.09s
+[96/1120] E1_014 (west_uav1_relay) | B3a_StrongFixedRule          | serv_ok=True | T1=12 T3=0 | plan=0.74s
+[97/1120] E1_014 (west_uav1_relay) | B3b_LLMIntent_EnumPlanner    | serv_ok=True | T1= 8 T3=0 | plan=5.38s
+[98/1120] E1_014 (west_uav1_relay) | B4_Agentic_EmergencyRAN      | serv_ok=True | T1= 2 T3=0 | plan=28.50s
+[99/1120] E1_015 (east_uav2_relay) | B0_StaticPartition           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[100/1120] E1_015 (east_uav2_relay) | B1_GreedySingleUAV           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[101/1120] E1_015 (east_uav2_relay) | B2_NoGuardrail_RawLLM        | serv_ok=False | T1= 0 T3=0 | plan=3.66s
+[102/1120] E1_015 (east_uav2_relay) | B3a_StrongFixedRule          | serv_ok=True | T1=12 T3=0 | plan=0.40s
+[103/1120] E1_015 (east_uav2_relay) | B3b_LLMIntent_EnumPlanner    | serv_ok=True | T1= 8 T3=0 | plan=3.51s
+[104/1120] E1_015 (east_uav2_relay) | B4_Agentic_EmergencyRAN      | serv_ok=False | T1= 5 T3=1 | plan=150.17s
+[105/1120] E1_015 (east_uav2_relay) | B4v2_BudgetReservedSymbiotic | serv_ok=True | T1= 8 T3=0 | plan=3.19s
+[106/1120] E1_016 (north_uav3_relay) | B1_GreedySingleUAV           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[107/1120] E1_016 (north_uav3_relay) | B2_NoGuardrail_RawLLM        | serv_ok=False | T1= 0 T3=0 | plan=4.04s
+[108/1120] E1_016 (north_uav3_relay) | B3a_StrongFixedRule          | serv_ok=True | T1=12 T3=0 | plan=0.30s
+[109/1120] E1_016 (north_uav3_relay) | B3b_LLMIntent_EnumPlanner    | serv_ok=True | T1= 8 T3=0 | plan=22.85s
+[110/1120] E1_016 (north_uav3_relay) | B4_Agentic_EmergencyRAN      | serv_ok=True | T1= 2 T3=0 | plan=45.82s
+[111/1120] E1_016 (north_uav3_relay) | B4v2_BudgetReservedSymbiotic | serv_ok=True | T1= 8 T3=0 | plan=2.63s
+[112/1120] E1_016 (north_uav3_relay) | B0_StaticPartition           | serv_ok=False | T1= 0 T3=0 | plan=0.00s
+[113/1120] E1_017 (west_uav1_relay) | B2_NoGuardrail_RawLLM        | serv_ok=False | T1= 0 T3=0 | plan=4.85s
+[114/1120] E1_017 (west_uav1_relay) | B3a_StrongFixedRule          | serv_ok=True | T1=12 T3=0 | plan=0.60s
+[115/1120] E1_017 (west_uav1_relay) | B3b_LLMIntent_EnumPlanner    | serv_ok=True | T1= 8 T3=0 | plan=4.20s
+[116/1120] E1_017 (west_uav1_relay) | B4_Agentic_EmergencyRAN      | serv_ok=True | T1= 2 T3=0 | plan=19.60s
+[117/1120] E1_017 (west_uav1_relay) | B4v2_BudgetReservedSymbiotic | serv_ok=True | T1= 8 T3=0 | plan=9.97s
+[118/1120] E1_017 (west_uav1_relay) | B0_StaticPartition           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[119/1120] E1_017 (west_uav1_relay) | B1_GreedySingleUAV           | serv_ok=False | T1= 0 T3=0 | plan=0.00s
+[120/1120] E1_018 (east_uav2_relay) | B3a_StrongFixedRule          | serv_ok=True | T1=12 T3=0 | plan=0.25s
+[121/1120] E1_018 (east_uav2_relay) | B3b_LLMIntent_EnumPlanner    | serv_ok=True | T1= 8 T3=0 | plan=5.63s
+[122/1120] E1_018 (east_uav2_relay) | B4_Agentic_EmergencyRAN      | serv_ok=False | T1= 1 T3=0 | plan=58.18s
+[123/1120] E1_018 (east_uav2_relay) | B4v2_BudgetReservedSymbiotic | serv_ok=True | T1= 8 T3=0 | plan=2.41s
+[124/1120] E1_018 (east_uav2_relay) | B0_StaticPartition           | serv_ok=False | T1= 0 T3=0 | plan=0.00s
+[125/1120] E1_018 (east_uav2_relay) | B1_GreedySingleUAV           | serv_ok=False | T1= 0 T3=0 | plan=0.00s
+[126/1120] E1_018 (east_uav2_relay) | B2_NoGuardrail_RawLLM        | serv_ok=False | T1= 0 T3=0 | plan=5.95s
+[127/1120] E1_019 (north_uav3_relay) | B3b_LLMIntent_EnumPlanner    | serv_ok=True | T1= 8 T3=0 | plan=3.59s
+[128/1120] E1_019 (north_uav3_relay) | B4_Agentic_EmergencyRAN      | serv_ok=True | T1= 2 T3=0 | plan=15.32s
+[129/1120] E1_019 (north_uav3_relay) | B4v2_BudgetReservedSymbiotic | serv_ok=True | T1= 8 T3=0 | plan=4.41s
+[130/1120] E1_019 (north_uav3_relay) | B0_StaticPartition           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[131/1120] E1_019 (north_uav3_relay) | B1_GreedySingleUAV           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[132/1120] E1_019 (north_uav3_relay) | B2_NoGuardrail_RawLLM        | serv_ok=False | T1= 0 T3=0 | plan=4.56s
+[133/1120] E1_019 (north_uav3_relay) | B3a_StrongFixedRule          | serv_ok=True | T1=12 T3=0 | plan=0.28s
+[134/1120] E1_020 (west_uav1_relay) | B4_Agentic_EmergencyRAN      | serv_ok=True | T1= 2 T3=0 | plan=15.36s
+[135/1120] E1_020 (west_uav1_relay) | B4v2_BudgetReservedSymbiotic | serv_ok=True | T1= 8 T3=0 | plan=4.43s
+[136/1120] E1_020 (west_uav1_relay) | B0_StaticPartition           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[137/1120] E1_020 (west_uav1_relay) | B1_GreedySingleUAV           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[138/1120] E1_020 (west_uav1_relay) | B2_NoGuardrail_RawLLM        | serv_ok=False | T1= 0 T3=0 | plan=4.75s
+[139/1120] E1_020 (west_uav1_relay) | B3a_StrongFixedRule          | serv_ok=True | T1=12 T3=0 | plan=0.61s
+[140/1120] E1_020 (west_uav1_relay) | B3b_LLMIntent_EnumPlanner    | serv_ok=True | T1= 8 T3=0 | plan=4.14s
+[141/1120] E1_021 (east_uav2_relay) | B4v2_BudgetReservedSymbiotic | serv_ok=True | T1= 8 T3=0 | plan=2.28s
+[142/1120] E1_021 (east_uav2_relay) | B0_StaticPartition           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[143/1120] E1_021 (east_uav2_relay) | B1_GreedySingleUAV           | serv_ok=False | T1= 0 T3=0 | plan=0.00s
+[144/1120] E1_021 (east_uav2_relay) | B2_NoGuardrail_RawLLM        | serv_ok=False | T1= 0 T3=0 | plan=6.25s
+[145/1120] E1_021 (east_uav2_relay) | B3a_StrongFixedRule          | serv_ok=True | T1=12 T3=0 | plan=0.28s
+[146/1120] E1_021 (east_uav2_relay) | B3b_LLMIntent_EnumPlanner    | serv_ok=True | T1= 8 T3=0 | plan=4.23s
+[147/1120] E1_021 (east_uav2_relay) | B4_Agentic_EmergencyRAN      | serv_ok=True | T1= 2 T3=0 | plan=19.52s
+[148/1120] E1_022 (north_uav3_relay) | B0_StaticPartition           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[149/1120] E1_022 (north_uav3_relay) | B1_GreedySingleUAV           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[150/1120] E1_022 (north_uav3_relay) | B2_NoGuardrail_RawLLM        | serv_ok=False | T1= 0 T3=0 | plan=3.75s
+[151/1120] E1_022 (north_uav3_relay) | B3a_StrongFixedRule          | serv_ok=True | T1=12 T3=0 | plan=0.27s
+[152/1120] E1_022 (north_uav3_relay) | B3b_LLMIntent_EnumPlanner    | serv_ok=True | T1= 8 T3=0 | plan=3.67s
+[153/1120] E1_022 (north_uav3_relay) | B4_Agentic_EmergencyRAN      | serv_ok=True | T1= 2 T3=0 | plan=34.24s
+[154/1120] E1_022 (north_uav3_relay) | B4v2_BudgetReservedSymbiotic | serv_ok=True | T1= 8 T3=0 | plan=3.73s
+[155/1120] E1_023 (west_uav1_relay) | B1_GreedySingleUAV           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[156/1120] E1_023 (west_uav1_relay) | B2_NoGuardrail_RawLLM        | serv_ok=False | T1= 0 T3=0 | plan=6.79s
+[157/1120] E1_023 (west_uav1_relay) | B3a_StrongFixedRule          | serv_ok=True | T1=12 T3=0 | plan=0.72s
+[158/1120] E1_023 (west_uav1_relay) | B3b_LLMIntent_EnumPlanner    | serv_ok=True | T1= 8 T3=0 | plan=27.65s
+[159/1120] E1_023 (west_uav1_relay) | B4_Agentic_EmergencyRAN      | serv_ok=False | T1= 2 T3=0 | plan=51.06s
+[160/1120] E1_023 (west_uav1_relay) | B4v2_BudgetReservedSymbiotic | serv_ok=True | T1= 8 T3=0 | plan=3.22s
+[161/1120] E1_023 (west_uav1_relay) | B0_StaticPartition           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[162/1120] E1_024 (east_uav2_relay) | B2_NoGuardrail_RawLLM        | serv_ok=False | T1= 0 T3=0 | plan=8.24s
+[163/1120] E1_024 (east_uav2_relay) | B3a_StrongFixedRule          | serv_ok=True | T1=12 T3=0 | plan=0.28s
+[164/1120] E1_024 (east_uav2_relay) | B3b_LLMIntent_EnumPlanner    | serv_ok=True | T1= 8 T3=0 | plan=3.62s
+[165/1120] E1_024 (east_uav2_relay) | B4_Agentic_EmergencyRAN      | serv_ok=True | T1= 2 T3=0 | plan=20.64s
+[166/1120] E1_024 (east_uav2_relay) | B4v2_BudgetReservedSymbiotic | serv_ok=True | T1= 8 T3=0 | plan=3.14s
+[167/1120] E1_024 (east_uav2_relay) | B0_StaticPartition           | serv_ok=False | T1= 0 T3=0 | plan=0.00s
+[168/1120] E1_024 (east_uav2_relay) | B1_GreedySingleUAV           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[169/1120] E1_025 (north_uav3_relay) | B3a_StrongFixedRule          | serv_ok=True | T1=12 T3=0 | plan=0.25s
+[170/1120] E1_025 (north_uav3_relay) | B3b_LLMIntent_EnumPlanner    | serv_ok=True | T1= 8 T3=0 | plan=3.74s
+[171/1120] E1_025 (north_uav3_relay) | B4_Agentic_EmergencyRAN      | serv_ok=True | T1= 2 T3=0 | plan=25.39s
+[172/1120] E1_025 (north_uav3_relay) | B4v2_BudgetReservedSymbiotic | serv_ok=True | T1= 8 T3=0 | plan=3.39s
+[173/1120] E1_025 (north_uav3_relay) | B0_StaticPartition           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[174/1120] E1_025 (north_uav3_relay) | B1_GreedySingleUAV           | serv_ok=False | T1= 0 T3=0 | plan=0.00s
+[175/1120] E1_025 (north_uav3_relay) | B2_NoGuardrail_RawLLM        | serv_ok=False | T1= 0 T3=0 | plan=3.67s
+[176/1120] E1_026 (west_uav1_relay) | B3b_LLMIntent_EnumPlanner    | serv_ok=True | T1= 8 T3=0 | plan=7.60s
+[177/1120] E1_026 (west_uav1_relay) | B4_Agentic_EmergencyRAN      | serv_ok=True | T1= 2 T3=0 | plan=17.37s
+[178/1120] E1_026 (west_uav1_relay) | B4v2_BudgetReservedSymbiotic | serv_ok=True | T1= 8 T3=0 | plan=2.65s
+[179/1120] E1_026 (west_uav1_relay) | B0_StaticPartition           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[180/1120] E1_026 (west_uav1_relay) | B1_GreedySingleUAV           | serv_ok=False | T1= 0 T3=0 | plan=0.00s
+[181/1120] E1_026 (west_uav1_relay) | B2_NoGuardrail_RawLLM        | serv_ok=False | T1= 0 T3=0 | plan=6.43s
+[182/1120] E1_026 (west_uav1_relay) | B3a_StrongFixedRule          | serv_ok=True | T1=12 T3=0 | plan=0.59s
+[183/1120] E1_027 (east_uav2_relay) | B4_Agentic_EmergencyRAN      | serv_ok=True | T1= 2 T3=0 | plan=30.99s
+[184/1120] E1_027 (east_uav2_relay) | B4v2_BudgetReservedSymbiotic | serv_ok=True | T1= 8 T3=0 | plan=2.86s
+[185/1120] E1_027 (east_uav2_relay) | B0_StaticPartition           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[186/1120] E1_027 (east_uav2_relay) | B1_GreedySingleUAV           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[187/1120] E1_027 (east_uav2_relay) | B2_NoGuardrail_RawLLM        | serv_ok=False | T1= 0 T3=0 | plan=5.10s
+[188/1120] E1_027 (east_uav2_relay) | B3a_StrongFixedRule          | serv_ok=True | T1=12 T3=0 | plan=0.25s
+[189/1120] E1_027 (east_uav2_relay) | B3b_LLMIntent_EnumPlanner    | serv_ok=True | T1= 8 T3=0 | plan=2.81s
+[190/1120] E1_028 (north_uav3_relay) | B4v2_BudgetReservedSymbiotic | serv_ok=True | T1= 8 T3=0 | plan=2.11s
+[191/1120] E1_028 (north_uav3_relay) | B0_StaticPartition           | serv_ok=False | T1= 0 T3=0 | plan=0.00s
+[192/1120] E1_028 (north_uav3_relay) | B1_GreedySingleUAV           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[193/1120] E1_028 (north_uav3_relay) | B2_NoGuardrail_RawLLM        | serv_ok=False | T1= 0 T3=0 | plan=6.70s
+[194/1120] E1_028 (north_uav3_relay) | B3a_StrongFixedRule          | serv_ok=True | T1=12 T3=0 | plan=0.26s
+[195/1120] E1_028 (north_uav3_relay) | B3b_LLMIntent_EnumPlanner    | serv_ok=True | T1= 8 T3=0 | plan=4.07s
+[196/1120] E1_028 (north_uav3_relay) | B4_Agentic_EmergencyRAN      | serv_ok=True | T1= 2 T3=0 | plan=16.83s
+[197/1120] E1_029 (west_uav1_relay) | B0_StaticPartition           | serv_ok=False | T1= 0 T3=0 | plan=0.00s
+[198/1120] E1_029 (west_uav1_relay) | B1_GreedySingleUAV           | serv_ok=False | T1= 0 T3=0 | plan=0.00s
+[199/1120] E1_029 (west_uav1_relay) | B2_NoGuardrail_RawLLM        | serv_ok=False | T1= 0 T3=0 | plan=4.69s
+[200/1120] E1_029 (west_uav1_relay) | B3a_StrongFixedRule          | serv_ok=True | T1=12 T3=0 | plan=0.82s
+[201/1120] E1_029 (west_uav1_relay) | B3b_LLMIntent_EnumPlanner    | serv_ok=True | T1= 8 T3=0 | plan=5.45s
+[202/1120] E1_029 (west_uav1_relay) | B4_Agentic_EmergencyRAN      | serv_ok=True | T1= 2 T3=0 | plan=28.37s
+[203/1120] E1_029 (west_uav1_relay) | B4v2_BudgetReservedSymbiotic | serv_ok=True | T1= 8 T3=0 | plan=4.05s
+[204/1120] E1_030 (east_uav2_relay) | B1_GreedySingleUAV           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[205/1120] E1_030 (east_uav2_relay) | B2_NoGuardrail_RawLLM        | serv_ok=False | T1= 0 T3=0 | plan=4.25s
+[206/1120] E1_030 (east_uav2_relay) | B3a_StrongFixedRule          | serv_ok=True | T1=12 T3=0 | plan=0.36s
+[207/1120] E1_030 (east_uav2_relay) | B3b_LLMIntent_EnumPlanner    | serv_ok=True | T1= 8 T3=0 | plan=3.82s
+[208/1120] E1_030 (east_uav2_relay) | B4_Agentic_EmergencyRAN      | serv_ok=True | T1= 2 T3=0 | plan=15.87s
+[209/1120] E1_030 (east_uav2_relay) | B4v2_BudgetReservedSymbiotic | serv_ok=True | T1= 8 T3=0 | plan=2.91s
+[210/1120] E1_030 (east_uav2_relay) | B0_StaticPartition           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[211/1120] E1_031 (north_uav3_relay) | B2_NoGuardrail_RawLLM        | serv_ok=False | T1= 0 T3=0 | plan=7.01s
+[212/1120] E1_031 (north_uav3_relay) | B3a_StrongFixedRule          | serv_ok=True | T1=12 T3=0 | plan=0.32s
+[213/1120] E1_031 (north_uav3_relay) | B3b_LLMIntent_EnumPlanner    | serv_ok=True | T1= 8 T3=0 | plan=3.12s
+[214/1120] E1_031 (north_uav3_relay) | B4_Agentic_EmergencyRAN      | serv_ok=True | T1= 2 T3=0 | plan=41.09s
+[215/1120] E1_031 (north_uav3_relay) | B4v2_BudgetReservedSymbiotic | serv_ok=True | T1= 8 T3=0 | plan=3.00s
+[216/1120] E1_031 (north_uav3_relay) | B0_StaticPartition           | serv_ok=False | T1= 0 T3=0 | plan=0.00s
+[217/1120] E1_031 (north_uav3_relay) | B1_GreedySingleUAV           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[218/1120] E1_032 (west_uav1_relay) | B3a_StrongFixedRule          | serv_ok=True | T1=12 T3=0 | plan=0.69s
+[219/1120] E1_032 (west_uav1_relay) | B3b_LLMIntent_EnumPlanner    | serv_ok=True | T1= 8 T3=0 | plan=3.29s
+[220/1120] E1_032 (west_uav1_relay) | B4_Agentic_EmergencyRAN      | serv_ok=True | T1= 2 T3=0 | plan=26.18s
+[221/1120] E1_032 (west_uav1_relay) | B4v2_BudgetReservedSymbiotic | serv_ok=True | T1= 8 T3=0 | plan=3.80s
+[222/1120] E1_032 (west_uav1_relay) | B0_StaticPartition           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[223/1120] E1_032 (west_uav1_relay) | B1_GreedySingleUAV           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[224/1120] E1_032 (west_uav1_relay) | B2_NoGuardrail_RawLLM        | serv_ok=False | T1= 0 T3=0 | plan=5.55s
+[225/1120] E1_033 (east_uav2_relay) | B3b_LLMIntent_EnumPlanner    | serv_ok=True | T1= 8 T3=0 | plan=4.38s
+[226/1120] E1_033 (east_uav2_relay) | B4_Agentic_EmergencyRAN      | serv_ok=True | T1= 2 T3=0 | plan=25.63s
+[227/1120] E1_033 (east_uav2_relay) | B4v2_BudgetReservedSymbiotic | serv_ok=True | T1= 8 T3=0 | plan=1.93s
+[228/1120] E1_033 (east_uav2_relay) | B0_StaticPartition           | serv_ok=False | T1= 0 T3=0 | plan=0.00s
+[229/1120] E1_033 (east_uav2_relay) | B1_GreedySingleUAV           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[230/1120] E1_033 (east_uav2_relay) | B2_NoGuardrail_RawLLM        | serv_ok=False | T1= 0 T3=0 | plan=3.08s
+[231/1120] E1_033 (east_uav2_relay) | B3a_StrongFixedRule          | serv_ok=True | T1=12 T3=0 | plan=0.29s
+[232/1120] E1_034 (north_uav3_relay) | B4_Agentic_EmergencyRAN      | serv_ok=False | T1= 2 T3=0 | plan=60.16s
+[233/1120] E1_034 (north_uav3_relay) | B4v2_BudgetReservedSymbiotic | serv_ok=True | T1= 8 T3=0 | plan=2.58s
+[234/1120] E1_034 (north_uav3_relay) | B0_StaticPartition           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[235/1120] E1_034 (north_uav3_relay) | B1_GreedySingleUAV           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[236/1120] E1_034 (north_uav3_relay) | B2_NoGuardrail_RawLLM        | serv_ok=False | T1= 0 T3=0 | plan=4.36s
+[237/1120] E1_034 (north_uav3_relay) | B3a_StrongFixedRule          | serv_ok=True | T1=12 T3=0 | plan=0.42s
+[238/1120] E1_034 (north_uav3_relay) | B3b_LLMIntent_EnumPlanner    | serv_ok=True | T1= 8 T3=0 | plan=3.01s
+[239/1120] E1_035 (west_uav1_relay) | B4v2_BudgetReservedSymbiotic | serv_ok=True | T1= 8 T3=0 | plan=3.21s
+[240/1120] E1_035 (west_uav1_relay) | B0_StaticPartition           | serv_ok=False | T1= 0 T3=0 | plan=0.00s
+[241/1120] E1_035 (west_uav1_relay) | B1_GreedySingleUAV           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[242/1120] E1_035 (west_uav1_relay) | B2_NoGuardrail_RawLLM        | serv_ok=False | T1= 0 T3=0 | plan=6.17s
+[243/1120] E1_035 (west_uav1_relay) | B3a_StrongFixedRule          | serv_ok=True | T1=12 T3=0 | plan=1.02s
+[244/1120] E1_035 (west_uav1_relay) | B3b_LLMIntent_EnumPlanner    | serv_ok=True | T1= 8 T3=0 | plan=48.11s
+[245/1120] E1_035 (west_uav1_relay) | B4_Agentic_EmergencyRAN      | serv_ok=True | T1= 2 T3=0 | plan=12.85s
+[246/1120] E1_036 (east_uav2_relay) | B0_StaticPartition           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[247/1120] E1_036 (east_uav2_relay) | B1_GreedySingleUAV           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[248/1120] E1_036 (east_uav2_relay) | B2_NoGuardrail_RawLLM        | serv_ok=False | T1= 0 T3=0 | plan=2.98s
+[249/1120] E1_036 (east_uav2_relay) | B3a_StrongFixedRule          | serv_ok=True | T1=12 T3=0 | plan=0.31s
+[250/1120] E1_036 (east_uav2_relay) | B3b_LLMIntent_EnumPlanner    | serv_ok=True | T1= 8 T3=0 | plan=4.54s
+[251/1120] E1_036 (east_uav2_relay) | B4_Agentic_EmergencyRAN      | serv_ok=True | T1= 2 T3=0 | plan=23.78s
+[252/1120] E1_036 (east_uav2_relay) | B4v2_BudgetReservedSymbiotic | serv_ok=True | T1= 8 T3=0 | plan=3.48s
+[253/1120] E1_037 (north_uav3_relay) | B1_GreedySingleUAV           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[254/1120] E1_037 (north_uav3_relay) | B2_NoGuardrail_RawLLM        | serv_ok=False | T1= 0 T3=0 | plan=7.49s
+[255/1120] E1_037 (north_uav3_relay) | B3a_StrongFixedRule          | serv_ok=True | T1=12 T3=0 | plan=0.55s
+[256/1120] E1_037 (north_uav3_relay) | B3b_LLMIntent_EnumPlanner    | serv_ok=True | T1= 8 T3=0 | plan=6.01s
+[257/1120] E1_037 (north_uav3_relay) | B4_Agentic_EmergencyRAN      | serv_ok=True | T1= 2 T3=0 | plan=17.24s
+[258/1120] E1_037 (north_uav3_relay) | B4v2_BudgetReservedSymbiotic | serv_ok=True | T1= 8 T3=0 | plan=2.93s
+[259/1120] E1_037 (north_uav3_relay) | B0_StaticPartition           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[260/1120] E1_038 (west_uav1_relay) | B2_NoGuardrail_RawLLM        | serv_ok=False | T1= 0 T3=0 | plan=17.53s
+[261/1120] E1_038 (west_uav1_relay) | B3a_StrongFixedRule          | serv_ok=True | T1=12 T3=0 | plan=2.47s
+[262/1120] E1_038 (west_uav1_relay) | B3b_LLMIntent_EnumPlanner    | serv_ok=True | T1= 8 T3=0 | plan=15.15s
+[263/1120] E1_038 (west_uav1_relay) | B4_Agentic_EmergencyRAN      | serv_ok=True | T1= 2 T3=0 | plan=14.65s
+[264/1120] E1_038 (west_uav1_relay) | B4v2_BudgetReservedSymbiotic | serv_ok=True | T1= 8 T3=0 | plan=3.94s
+[265/1120] E1_038 (west_uav1_relay) | B0_StaticPartition           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[266/1120] E1_038 (west_uav1_relay) | B1_GreedySingleUAV           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[267/1120] E1_039 (east_uav2_relay) | B3a_StrongFixedRule          | serv_ok=True | T1=12 T3=0 | plan=0.28s
+[268/1120] E1_039 (east_uav2_relay) | B3b_LLMIntent_EnumPlanner    | serv_ok=True | T1= 8 T3=0 | plan=3.73s
+[269/1120] E1_039 (east_uav2_relay) | B4_Agentic_EmergencyRAN      | serv_ok=True | T1= 2 T3=0 | plan=15.85s
+[270/1120] E1_039 (east_uav2_relay) | B4v2_BudgetReservedSymbiotic | serv_ok=True | T1= 8 T3=0 | plan=3.69s
+[271/1120] E1_039 (east_uav2_relay) | B0_StaticPartition           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[272/1120] E1_039 (east_uav2_relay) | B1_GreedySingleUAV           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[273/1120] E1_039 (east_uav2_relay) | B2_NoGuardrail_RawLLM        | serv_ok=False | T1= 0 T3=0 | plan=5.83s
+[274/1120] E1_040 (north_uav3_relay) | B3b_LLMIntent_EnumPlanner    | serv_ok=True | T1= 8 T3=0 | plan=5.15s
+[275/1120] E1_040 (north_uav3_relay) | B4_Agentic_EmergencyRAN      | serv_ok=True | T1= 2 T3=0 | plan=21.19s
+[276/1120] E1_040 (north_uav3_relay) | B4v2_BudgetReservedSymbiotic | serv_ok=True | T1= 8 T3=0 | plan=3.04s
+[277/1120] E1_040 (north_uav3_relay) | B0_StaticPartition           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[278/1120] E1_040 (north_uav3_relay) | B1_GreedySingleUAV           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[279/1120] E1_040 (north_uav3_relay) | B2_NoGuardrail_RawLLM        | serv_ok=False | T1= 0 T3=0 | plan=3.58s
+[280/1120] E1_040 (north_uav3_relay) | B3a_StrongFixedRule          | serv_ok=True | T1=12 T3=0 | plan=0.32s
+[281/1120] E2_001 (escalate_west_fine) | B4_Agentic_EmergencyRAN      | serv_ok=True | T1= 3 T3=0 | plan=29.37s
+[282/1120] E2_001 (escalate_west_fine) | B4v2_BudgetReservedSymbiotic | serv_ok=True | T1= 8 T3=0 | plan=4.12s
+[283/1120] E2_001 (escalate_west_fine) | B0_StaticPartition           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[284/1120] E2_001 (escalate_west_fine) | B1_GreedySingleUAV           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[285/1120] E2_001 (escalate_west_fine) | B2_NoGuardrail_RawLLM        | serv_ok=False | T1= 0 T3=0 | plan=4.16s
+[286/1120] E2_001 (escalate_west_fine) | B3a_StrongFixedRule          | serv_ok=False | T1=12 T3=0 | plan=0.34s
+[287/1120] E2_001 (escalate_west_fine) | B3b_LLMIntent_EnumPlanner    | serv_ok=True | T1= 8 T3=0 | plan=4.88s
+[288/1120] E2_002 (preauth_cordon_triage_6p5db) | B4v2_BudgetReservedSymbiotic | serv_ok=True | T1= 8 T3=0 | plan=3.00s
+[289/1120] E2_002 (preauth_cordon_triage_6p5db) | B0_StaticPartition           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[290/1120] E2_002 (preauth_cordon_triage_6p5db) | B1_GreedySingleUAV           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[291/1120] E2_002 (preauth_cordon_triage_6p5db) | B2_NoGuardrail_RawLLM        | serv_ok=False | T1= 0 T3=0 | plan=4.59s
+[292/1120] E2_002 (preauth_cordon_triage_6p5db) | B3a_StrongFixedRule          | serv_ok=False | T1=24 T3=0 | plan=0.52s
+[293/1120] E2_002 (preauth_cordon_triage_6p5db) | B3b_LLMIntent_EnumPlanner    | serv_ok=False | T1=16 T3=1 | plan=54.37s
+[294/1120] E2_002 (preauth_cordon_triage_6p5db) | B4_Agentic_EmergencyRAN      | serv_ok=True | T1= 2 T3=0 | plan=31.88s
+[295/1120] E2_003 (colocated_cross_uav_user_swap) | B0_StaticPartition           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[296/1120] E2_003 (colocated_cross_uav_user_swap) | B1_GreedySingleUAV           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[297/1120] E2_003 (colocated_cross_uav_user_swap) | B2_NoGuardrail_RawLLM        | serv_ok=False | T1= 0 T3=0 | plan=10.48s
+[298/1120] E2_003 (colocated_cross_uav_user_swap) | B3a_StrongFixedRule          | serv_ok=True | T1=12 T3=0 | plan=0.33s
+[299/1120] E2_003 (colocated_cross_uav_user_swap) | B3b_LLMIntent_EnumPlanner    | serv_ok=True | T1= 8 T3=0 | plan=3.89s
+[300/1120] E2_003 (colocated_cross_uav_user_swap) | B4_Agentic_EmergencyRAN      | serv_ok=True | T1= 2 T3=0 | plan=32.56s
+[301/1120] E2_003 (colocated_cross_uav_user_swap) | B4v2_BudgetReservedSymbiotic | serv_ok=True | T1= 8 T3=0 | plan=23.40s
+[302/1120] E2_004 (escalate_west_fine) | B1_GreedySingleUAV           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[303/1120] E2_004 (escalate_west_fine) | B2_NoGuardrail_RawLLM        | serv_ok=False | T1= 0 T3=0 | plan=5.13s
+[304/1120] E2_004 (escalate_west_fine) | B3a_StrongFixedRule          | serv_ok=False | T1=12 T3=0 | plan=0.73s
+[305/1120] E2_004 (escalate_west_fine) | B3b_LLMIntent_EnumPlanner    | serv_ok=True | T1= 8 T3=0 | plan=4.54s
+[306/1120] E2_004 (escalate_west_fine) | B4_Agentic_EmergencyRAN      | serv_ok=False | T1= 2 T3=0 | plan=55.55s
+[307/1120] E2_004 (escalate_west_fine) | B4v2_BudgetReservedSymbiotic | serv_ok=True | T1= 8 T3=0 | plan=3.42s
+[308/1120] E2_004 (escalate_west_fine) | B0_StaticPartition           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[309/1120] E2_005 (preauth_cordon_triage_6p5db) | B2_NoGuardrail_RawLLM        | serv_ok=False | T1= 0 T3=0 | plan=3.16s
+[310/1120] E2_005 (preauth_cordon_triage_6p5db) | B3a_StrongFixedRule          | serv_ok=False | T1=24 T3=0 | plan=0.86s
+[311/1120] E2_005 (preauth_cordon_triage_6p5db) | B3b_LLMIntent_EnumPlanner    | serv_ok=True | T1= 8 T3=0 | plan=3.77s
+[312/1120] E2_005 (preauth_cordon_triage_6p5db) | B4_Agentic_EmergencyRAN      | serv_ok=True | T1= 2 T3=0 | plan=41.68s
+[313/1120] E2_005 (preauth_cordon_triage_6p5db) | B4v2_BudgetReservedSymbiotic | serv_ok=True | T1= 8 T3=0 | plan=2.44s
+[314/1120] E2_005 (preauth_cordon_triage_6p5db) | B0_StaticPartition           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[315/1120] E2_005 (preauth_cordon_triage_6p5db) | B1_GreedySingleUAV           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[316/1120] E2_006 (colocated_cross_uav_user_swap) | B3a_StrongFixedRule          | serv_ok=True | T1=12 T3=0 | plan=0.27s
+[317/1120] E2_006 (colocated_cross_uav_user_swap) | B3b_LLMIntent_EnumPlanner    | serv_ok=True | T1= 8 T3=0 | plan=4.30s
+[318/1120] E2_006 (colocated_cross_uav_user_swap) | B4_Agentic_EmergencyRAN      | serv_ok=True | T1= 2 T3=0 | plan=21.05s
+[319/1120] E2_006 (colocated_cross_uav_user_swap) | B4v2_BudgetReservedSymbiotic | serv_ok=True | T1= 8 T3=0 | plan=2.62s
+[320/1120] E2_006 (colocated_cross_uav_user_swap) | B0_StaticPartition           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[321/1120] E2_006 (colocated_cross_uav_user_swap) | B1_GreedySingleUAV           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[322/1120] E2_006 (colocated_cross_uav_user_swap) | B2_NoGuardrail_RawLLM        | serv_ok=False | T1= 0 T3=0 | plan=4.80s
+[323/1120] E2_007 (escalate_west_fine) | B3b_LLMIntent_EnumPlanner    | serv_ok=True | T1= 8 T3=0 | plan=5.14s
+[324/1120] E2_007 (escalate_west_fine) | B4_Agentic_EmergencyRAN      | serv_ok=False | T1= 3 T3=0 | plan=151.18s
+[325/1120] E2_007 (escalate_west_fine) | B4v2_BudgetReservedSymbiotic | serv_ok=False | T1=16 T3=1 | plan=74.78s
+[326/1120] E2_007 (escalate_west_fine) | B0_StaticPartition           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[327/1120] E2_007 (escalate_west_fine) | B1_GreedySingleUAV           | serv_ok=False | T1= 0 T3=0 | plan=0.00s
+[328/1120] E2_007 (escalate_west_fine) | B2_NoGuardrail_RawLLM        | serv_ok=False | T1= 0 T3=0 | plan=4.46s
+[329/1120] E2_007 (escalate_west_fine) | B3a_StrongFixedRule          | serv_ok=False | T1=12 T3=0 | plan=0.40s
+[330/1120] E2_008 (preauth_cordon_triage_6p5db) | B4_Agentic_EmergencyRAN      | serv_ok=True | T1= 2 T3=0 | plan=22.75s
+[331/1120] E2_008 (preauth_cordon_triage_6p5db) | B4v2_BudgetReservedSymbiotic | serv_ok=True | T1= 8 T3=0 | plan=2.29s
+[332/1120] E2_008 (preauth_cordon_triage_6p5db) | B0_StaticPartition           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[333/1120] E2_008 (preauth_cordon_triage_6p5db) | B1_GreedySingleUAV           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[334/1120] E2_008 (preauth_cordon_triage_6p5db) | B2_NoGuardrail_RawLLM        | serv_ok=False | T1= 0 T3=0 | plan=3.86s
+[335/1120] E2_008 (preauth_cordon_triage_6p5db) | B3a_StrongFixedRule          | serv_ok=False | T1=24 T3=0 | plan=0.49s
+[336/1120] E2_008 (preauth_cordon_triage_6p5db) | B3b_LLMIntent_EnumPlanner    | serv_ok=True | T1= 8 T3=0 | plan=3.02s
+[337/1120] E2_009 (colocated_cross_uav_user_swap) | B4v2_BudgetReservedSymbiotic | serv_ok=True | T1= 8 T3=0 | plan=3.12s
+[338/1120] E2_009 (colocated_cross_uav_user_swap) | B0_StaticPartition           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[339/1120] E2_009 (colocated_cross_uav_user_swap) | B1_GreedySingleUAV           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[340/1120] E2_009 (colocated_cross_uav_user_swap) | B2_NoGuardrail_RawLLM        | serv_ok=False | T1= 0 T3=0 | plan=5.17s
+[341/1120] E2_009 (colocated_cross_uav_user_swap) | B3a_StrongFixedRule          | serv_ok=True | T1=12 T3=0 | plan=0.35s
+[342/1120] E2_009 (colocated_cross_uav_user_swap) | B3b_LLMIntent_EnumPlanner    | serv_ok=True | T1= 8 T3=0 | plan=3.96s
+[343/1120] E2_009 (colocated_cross_uav_user_swap) | B4_Agentic_EmergencyRAN      | serv_ok=True | T1= 2 T3=0 | plan=44.73s
+[344/1120] E2_010 (escalate_west_fine) | B0_StaticPartition           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[345/1120] E2_010 (escalate_west_fine) | B1_GreedySingleUAV           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[346/1120] E2_010 (escalate_west_fine) | B2_NoGuardrail_RawLLM        | serv_ok=False | T1= 0 T3=0 | plan=15.02s
+[347/1120] E2_010 (escalate_west_fine) | B3a_StrongFixedRule          | serv_ok=False | T1=12 T3=0 | plan=0.38s
+[348/1120] E2_010 (escalate_west_fine) | B3b_LLMIntent_EnumPlanner    | serv_ok=True | T1= 8 T3=0 | plan=4.02s
+[349/1120] E2_010 (escalate_west_fine) | B4_Agentic_EmergencyRAN      | serv_ok=True | T1= 3 T3=0 | plan=22.35s
+[350/1120] E2_010 (escalate_west_fine) | B4v2_BudgetReservedSymbiotic | serv_ok=True | T1= 8 T3=0 | plan=2.66s
+[351/1120] E2_011 (preauth_cordon_triage_6p5db) | B1_GreedySingleUAV           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[352/1120] E2_011 (preauth_cordon_triage_6p5db) | B2_NoGuardrail_RawLLM        | serv_ok=False | T1= 0 T3=0 | plan=3.61s
+[353/1120] E2_011 (preauth_cordon_triage_6p5db) | B3a_StrongFixedRule          | serv_ok=False | T1=24 T3=0 | plan=0.81s
+[354/1120] E2_011 (preauth_cordon_triage_6p5db) | B3b_LLMIntent_EnumPlanner    | serv_ok=True | T1= 8 T3=0 | plan=3.43s
+[355/1120] E2_011 (preauth_cordon_triage_6p5db) | B4_Agentic_EmergencyRAN      | serv_ok=True | T1= 2 T3=0 | plan=14.22s
+[356/1120] E2_011 (preauth_cordon_triage_6p5db) | B4v2_BudgetReservedSymbiotic | serv_ok=True | T1= 8 T3=0 | plan=2.92s
+[357/1120] E2_011 (preauth_cordon_triage_6p5db) | B0_StaticPartition           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[358/1120] E2_012 (colocated_cross_uav_user_swap) | B2_NoGuardrail_RawLLM        | serv_ok=False | T1= 0 T3=0 | plan=3.97s
+[359/1120] E2_012 (colocated_cross_uav_user_swap) | B3a_StrongFixedRule          | serv_ok=True | T1=12 T3=0 | plan=0.29s
+[360/1120] E2_012 (colocated_cross_uav_user_swap) | B3b_LLMIntent_EnumPlanner    | serv_ok=True | T1= 8 T3=0 | plan=3.83s
+[361/1120] E2_012 (colocated_cross_uav_user_swap) | B4_Agentic_EmergencyRAN      | serv_ok=True | T1= 2 T3=0 | plan=34.88s
+[362/1120] E2_012 (colocated_cross_uav_user_swap) | B4v2_BudgetReservedSymbiotic | serv_ok=True | T1= 8 T3=0 | plan=4.88s
+[363/1120] E2_012 (colocated_cross_uav_user_swap) | B0_StaticPartition           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[364/1120] E2_012 (colocated_cross_uav_user_swap) | B1_GreedySingleUAV           | serv_ok=False | T1= 0 T3=0 | plan=0.03s
+[365/1120] E2_013 (escalate_west_fine) | B3a_StrongFixedRule          | serv_ok=False | T1=12 T3=0 | plan=0.79s
+[366/1120] E2_013 (escalate_west_fine) | B3b_LLMIntent_EnumPlanner    | serv_ok=True | T1= 8 T3=0 | plan=3.45s
+[367/1120] E2_013 (escalate_west_fine) | B4_Agentic_EmergencyRAN      | serv_ok=True | T1= 2 T3=0 | plan=36.82s
+[368/1120] E2_013 (escalate_west_fine) | B4v2_BudgetReservedSymbiotic | serv_ok=True | T1= 8 T3=0 | plan=3.45s
+[369/1120] E2_013 (escalate_west_fine) | B0_StaticPartition           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[370/1120] E2_013 (escalate_west_fine) | B1_GreedySingleUAV           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[371/1120] E2_013 (escalate_west_fine) | B2_NoGuardrail_RawLLM        | serv_ok=False | T1= 0 T3=0 | plan=3.92s
+[372/1120] E2_014 (preauth_cordon_triage_6p5db) | B3b_LLMIntent_EnumPlanner    | serv_ok=True | T1= 8 T3=0 | plan=30.81s
+[373/1120] E2_014 (preauth_cordon_triage_6p5db) | B4_Agentic_EmergencyRAN      | serv_ok=True | T1= 2 T3=0 | plan=17.04s
+[374/1120] E2_014 (preauth_cordon_triage_6p5db) | B4v2_BudgetReservedSymbiotic | serv_ok=True | T1= 8 T3=0 | plan=4.98s
+[375/1120] E2_014 (preauth_cordon_triage_6p5db) | B0_StaticPartition           | serv_ok=False | T1= 0 T3=0 | plan=0.00s
+[376/1120] E2_014 (preauth_cordon_triage_6p5db) | B1_GreedySingleUAV           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[377/1120] E2_014 (preauth_cordon_triage_6p5db) | B2_NoGuardrail_RawLLM        | serv_ok=False | T1= 0 T3=0 | plan=5.78s
+[378/1120] E2_014 (preauth_cordon_triage_6p5db) | B3a_StrongFixedRule          | serv_ok=False | T1=24 T3=0 | plan=0.42s
+[379/1120] E2_015 (colocated_cross_uav_user_swap) | B4_Agentic_EmergencyRAN      | serv_ok=True | T1= 2 T3=0 | plan=19.30s
+[380/1120] E2_015 (colocated_cross_uav_user_swap) | B4v2_BudgetReservedSymbiotic | serv_ok=True | T1= 8 T3=0 | plan=4.71s
+[381/1120] E2_015 (colocated_cross_uav_user_swap) | B0_StaticPartition           | serv_ok=False | T1= 0 T3=0 | plan=0.00s
+[382/1120] E2_015 (colocated_cross_uav_user_swap) | B1_GreedySingleUAV           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[383/1120] E2_015 (colocated_cross_uav_user_swap) | B2_NoGuardrail_RawLLM        | serv_ok=False | T1= 0 T3=0 | plan=5.97s
+[384/1120] E2_015 (colocated_cross_uav_user_swap) | B3a_StrongFixedRule          | serv_ok=True | T1=12 T3=0 | plan=0.28s
+[385/1120] E2_015 (colocated_cross_uav_user_swap) | B3b_LLMIntent_EnumPlanner    | serv_ok=True | T1= 8 T3=0 | plan=2.90s
+[386/1120] E2_016 (escalate_west_fine) | B4v2_BudgetReservedSymbiotic | serv_ok=True | T1= 8 T3=0 | plan=2.72s
+[387/1120] E2_016 (escalate_west_fine) | B0_StaticPartition           | serv_ok=False | T1= 0 T3=0 | plan=0.00s
+[388/1120] E2_016 (escalate_west_fine) | B1_GreedySingleUAV           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[389/1120] E2_016 (escalate_west_fine) | B2_NoGuardrail_RawLLM        | serv_ok=False | T1= 0 T3=0 | plan=5.38s
+[390/1120] E2_016 (escalate_west_fine) | B3a_StrongFixedRule          | serv_ok=False | T1=12 T3=0 | plan=0.31s
+[391/1120] E2_016 (escalate_west_fine) | B3b_LLMIntent_EnumPlanner    | serv_ok=True | T1= 8 T3=0 | plan=2.34s
+[392/1120] E2_016 (escalate_west_fine) | B4_Agentic_EmergencyRAN      | serv_ok=True | T1= 2 T3=0 | plan=45.51s
+[393/1120] E2_017 (preauth_cordon_triage_6p5db) | B0_StaticPartition           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[394/1120] E2_017 (preauth_cordon_triage_6p5db) | B1_GreedySingleUAV           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[395/1120] E2_017 (preauth_cordon_triage_6p5db) | B2_NoGuardrail_RawLLM        | serv_ok=False | T1= 0 T3=0 | plan=8.79s
+[396/1120] E2_017 (preauth_cordon_triage_6p5db) | B3a_StrongFixedRule          | serv_ok=False | T1=24 T3=0 | plan=0.45s
+[397/1120] E2_017 (preauth_cordon_triage_6p5db) | B3b_LLMIntent_EnumPlanner    | serv_ok=False | T1=16 T3=1 | plan=3.52s
+[398/1120] E2_017 (preauth_cordon_triage_6p5db) | B4_Agentic_EmergencyRAN      | serv_ok=True | T1= 6 T3=0 | plan=30.17s
+[399/1120] E2_017 (preauth_cordon_triage_6p5db) | B4v2_BudgetReservedSymbiotic | serv_ok=False | T1=16 T3=1 | plan=5.03s
+[400/1120] E2_018 (colocated_cross_uav_user_swap) | B1_GreedySingleUAV           | serv_ok=False | T1= 0 T3=0 | plan=0.00s
+[401/1120] E2_018 (colocated_cross_uav_user_swap) | B2_NoGuardrail_RawLLM        | serv_ok=False | T1= 0 T3=0 | plan=5.96s
+[402/1120] E2_018 (colocated_cross_uav_user_swap) | B3a_StrongFixedRule          | serv_ok=True | T1=12 T3=0 | plan=0.30s
+[403/1120] E2_018 (colocated_cross_uav_user_swap) | B3b_LLMIntent_EnumPlanner    | serv_ok=True | T1= 8 T3=0 | plan=6.66s
+[404/1120] E2_018 (colocated_cross_uav_user_swap) | B4_Agentic_EmergencyRAN      | serv_ok=True | T1= 2 T3=0 | plan=10.52s
+[405/1120] E2_018 (colocated_cross_uav_user_swap) | B4v2_BudgetReservedSymbiotic | serv_ok=True | T1= 8 T3=0 | plan=2.95s
+[406/1120] E2_018 (colocated_cross_uav_user_swap) | B0_StaticPartition           | serv_ok=False | T1= 0 T3=0 | plan=0.00s
+[407/1120] E2_019 (escalate_west_fine) | B2_NoGuardrail_RawLLM        | serv_ok=False | T1= 0 T3=0 | plan=4.88s
+[408/1120] E2_019 (escalate_west_fine) | B3a_StrongFixedRule          | serv_ok=False | T1=12 T3=0 | plan=0.38s
+[409/1120] E2_019 (escalate_west_fine) | B3b_LLMIntent_EnumPlanner    | serv_ok=True | T1= 8 T3=0 | plan=4.15s
+[410/1120] E2_019 (escalate_west_fine) | B4_Agentic_EmergencyRAN      | serv_ok=True | T1= 3 T3=0 | plan=22.17s
+[411/1120] E2_019 (escalate_west_fine) | B4v2_BudgetReservedSymbiotic | serv_ok=True | T1= 8 T3=0 | plan=2.30s
+[412/1120] E2_019 (escalate_west_fine) | B0_StaticPartition           | serv_ok=False | T1= 0 T3=0 | plan=0.00s
+[413/1120] E2_019 (escalate_west_fine) | B1_GreedySingleUAV           | serv_ok=False | T1= 0 T3=0 | plan=0.00s
+[414/1120] E2_020 (preauth_cordon_triage_6p5db) | B3a_StrongFixedRule          | serv_ok=False | T1=24 T3=0 | plan=0.46s
+[415/1120] E2_020 (preauth_cordon_triage_6p5db) | B3b_LLMIntent_EnumPlanner    | serv_ok=True | T1= 8 T3=0 | plan=4.02s
+[416/1120] E2_020 (preauth_cordon_triage_6p5db) | B4_Agentic_EmergencyRAN      | serv_ok=True | T1= 2 T3=0 | plan=16.47s
+[417/1120] E2_020 (preauth_cordon_triage_6p5db) | B4v2_BudgetReservedSymbiotic | serv_ok=True | T1= 8 T3=0 | plan=2.22s
+[418/1120] E2_020 (preauth_cordon_triage_6p5db) | B0_StaticPartition           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[419/1120] E2_020 (preauth_cordon_triage_6p5db) | B1_GreedySingleUAV           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[420/1120] E2_020 (preauth_cordon_triage_6p5db) | B2_NoGuardrail_RawLLM        | serv_ok=False | T1= 0 T3=0 | plan=5.25s
+[421/1120] E2_021 (colocated_cross_uav_user_swap) | B3b_LLMIntent_EnumPlanner    | serv_ok=True | T1= 8 T3=0 | plan=4.98s
+[422/1120] E2_021 (colocated_cross_uav_user_swap) | B4_Agentic_EmergencyRAN      | serv_ok=True | T1= 2 T3=0 | plan=10.92s
+[423/1120] E2_021 (colocated_cross_uav_user_swap) | B4v2_BudgetReservedSymbiotic | serv_ok=True | T1= 8 T3=0 | plan=4.07s
+[424/1120] E2_021 (colocated_cross_uav_user_swap) | B0_StaticPartition           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[425/1120] E2_021 (colocated_cross_uav_user_swap) | B1_GreedySingleUAV           | serv_ok=False | T1= 0 T3=0 | plan=0.00s
+[426/1120] E2_021 (colocated_cross_uav_user_swap) | B2_NoGuardrail_RawLLM        | serv_ok=False | T1= 0 T3=0 | plan=3.17s
+[427/1120] E2_021 (colocated_cross_uav_user_swap) | B3a_StrongFixedRule          | serv_ok=True | T1=12 T3=0 | plan=0.46s
+[428/1120] E2_022 (escalate_west_fine) | B4_Agentic_EmergencyRAN      | serv_ok=True | T1= 2 T3=0 | plan=14.97s
+[429/1120] E2_022 (escalate_west_fine) | B4v2_BudgetReservedSymbiotic | serv_ok=True | T1= 8 T3=0 | plan=3.34s
+[430/1120] E2_022 (escalate_west_fine) | B0_StaticPartition           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[431/1120] E2_022 (escalate_west_fine) | B1_GreedySingleUAV           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[432/1120] E2_022 (escalate_west_fine) | B2_NoGuardrail_RawLLM        | serv_ok=False | T1= 0 T3=0 | plan=4.60s
+[433/1120] E2_022 (escalate_west_fine) | B3a_StrongFixedRule          | serv_ok=False | T1=12 T3=0 | plan=0.37s
+[434/1120] E2_022 (escalate_west_fine) | B3b_LLMIntent_EnumPlanner    | serv_ok=True | T1= 8 T3=0 | plan=5.42s
+[435/1120] E2_023 (preauth_cordon_triage_6p5db) | B4v2_BudgetReservedSymbiotic | serv_ok=False | T1=16 T3=1 | plan=6.22s
+[436/1120] E2_023 (preauth_cordon_triage_6p5db) | B0_StaticPartition           | serv_ok=False | T1= 0 T3=0 | plan=0.00s
+[437/1120] E2_023 (preauth_cordon_triage_6p5db) | B1_GreedySingleUAV           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[438/1120] E2_023 (preauth_cordon_triage_6p5db) | B2_NoGuardrail_RawLLM        | serv_ok=False | T1= 0 T3=0 | plan=4.02s
+[439/1120] E2_023 (preauth_cordon_triage_6p5db) | B3a_StrongFixedRule          | serv_ok=False | T1=24 T3=0 | plan=0.37s
+[440/1120] E2_023 (preauth_cordon_triage_6p5db) | B3b_LLMIntent_EnumPlanner    | serv_ok=False | T1=16 T3=1 | plan=4.84s
+[441/1120] E2_023 (preauth_cordon_triage_6p5db) | B4_Agentic_EmergencyRAN      | serv_ok=True | T1= 6 T3=0 | plan=39.08s
+[442/1120] E2_024 (colocated_cross_uav_user_swap) | B0_StaticPartition           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[443/1120] E2_024 (colocated_cross_uav_user_swap) | B1_GreedySingleUAV           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[444/1120] E2_024 (colocated_cross_uav_user_swap) | B2_NoGuardrail_RawLLM        | serv_ok=False | T1= 0 T3=0 | plan=4.31s
+[445/1120] E2_024 (colocated_cross_uav_user_swap) | B3a_StrongFixedRule          | serv_ok=True | T1=12 T3=0 | plan=0.34s
+[446/1120] E2_024 (colocated_cross_uav_user_swap) | B3b_LLMIntent_EnumPlanner    | serv_ok=True | T1= 8 T3=0 | plan=8.19s
+[447/1120] E2_024 (colocated_cross_uav_user_swap) | B4_Agentic_EmergencyRAN      | serv_ok=True | T1= 2 T3=0 | plan=16.25s
+[448/1120] E2_024 (colocated_cross_uav_user_swap) | B4v2_BudgetReservedSymbiotic | serv_ok=True | T1= 8 T3=0 | plan=3.06s
+[449/1120] E2_025 (escalate_west_fine) | B1_GreedySingleUAV           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[450/1120] E2_025 (escalate_west_fine) | B2_NoGuardrail_RawLLM        | serv_ok=False | T1= 0 T3=0 | plan=4.11s
+[451/1120] E2_025 (escalate_west_fine) | B3a_StrongFixedRule          | serv_ok=False | T1=12 T3=0 | plan=0.36s
+[452/1120] E2_025 (escalate_west_fine) | B3b_LLMIntent_EnumPlanner    | serv_ok=True | T1= 8 T3=0 | plan=4.35s
+[453/1120] E2_025 (escalate_west_fine) | B4_Agentic_EmergencyRAN      | serv_ok=True | T1= 2 T3=0 | plan=18.84s
+[454/1120] E2_025 (escalate_west_fine) | B4v2_BudgetReservedSymbiotic | serv_ok=True | T1= 8 T3=0 | plan=3.20s
+[455/1120] E2_025 (escalate_west_fine) | B0_StaticPartition           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[456/1120] E2_026 (preauth_cordon_triage_6p5db) | B2_NoGuardrail_RawLLM        | serv_ok=False | T1= 0 T3=0 | plan=4.27s
+[457/1120] E2_026 (preauth_cordon_triage_6p5db) | B3a_StrongFixedRule          | serv_ok=False | T1=24 T3=0 | plan=0.47s
+[458/1120] E2_026 (preauth_cordon_triage_6p5db) | B3b_LLMIntent_EnumPlanner    | serv_ok=True | T1= 8 T3=0 | plan=4.54s
+[459/1120] E2_026 (preauth_cordon_triage_6p5db) | B4_Agentic_EmergencyRAN      | serv_ok=False | T1= 2 T3=0 | plan=52.85s
+[460/1120] E2_026 (preauth_cordon_triage_6p5db) | B4v2_BudgetReservedSymbiotic | serv_ok=True | T1= 8 T3=0 | plan=7.86s
+[461/1120] E2_026 (preauth_cordon_triage_6p5db) | B0_StaticPartition           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[462/1120] E2_026 (preauth_cordon_triage_6p5db) | B1_GreedySingleUAV           | serv_ok=False | T1= 0 T3=0 | plan=0.00s
+[463/1120] E2_027 (colocated_cross_uav_user_swap) | B3a_StrongFixedRule          | serv_ok=True | T1=12 T3=0 | plan=0.34s
+[464/1120] E2_027 (colocated_cross_uav_user_swap) | B3b_LLMIntent_EnumPlanner    | serv_ok=True | T1= 8 T3=0 | plan=2.67s
+[465/1120] E2_027 (colocated_cross_uav_user_swap) | B4_Agentic_EmergencyRAN      | serv_ok=True | T1= 2 T3=0 | plan=22.33s
+[466/1120] E2_027 (colocated_cross_uav_user_swap) | B4v2_BudgetReservedSymbiotic | serv_ok=True | T1= 8 T3=0 | plan=2.12s
+[467/1120] E2_027 (colocated_cross_uav_user_swap) | B0_StaticPartition           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[468/1120] E2_027 (colocated_cross_uav_user_swap) | B1_GreedySingleUAV           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[469/1120] E2_027 (colocated_cross_uav_user_swap) | B2_NoGuardrail_RawLLM        | serv_ok=False | T1= 0 T3=0 | plan=3.38s
+[470/1120] E2_028 (escalate_west_fine) | B3b_LLMIntent_EnumPlanner    | serv_ok=True | T1= 8 T3=0 | plan=3.31s
+[471/1120] E2_028 (escalate_west_fine) | B4_Agentic_EmergencyRAN      | serv_ok=True | T1= 2 T3=0 | plan=15.44s
+[472/1120] E2_028 (escalate_west_fine) | B4v2_BudgetReservedSymbiotic | serv_ok=True | T1= 8 T3=0 | plan=6.23s
+[473/1120] E2_028 (escalate_west_fine) | B0_StaticPartition           | serv_ok=False | T1= 0 T3=0 | plan=0.00s
+[474/1120] E2_028 (escalate_west_fine) | B1_GreedySingleUAV           | serv_ok=False | T1= 0 T3=0 | plan=0.00s
+[475/1120] E2_028 (escalate_west_fine) | B2_NoGuardrail_RawLLM        | serv_ok=False | T1= 0 T3=0 | plan=4.54s
+[476/1120] E2_028 (escalate_west_fine) | B3a_StrongFixedRule          | serv_ok=False | T1=12 T3=0 | plan=0.37s
+[477/1120] E2_029 (preauth_cordon_triage_6p5db) | B4_Agentic_EmergencyRAN      | serv_ok=True | T1= 2 T3=0 | plan=39.34s
+[478/1120] E2_029 (preauth_cordon_triage_6p5db) | B4v2_BudgetReservedSymbiotic | serv_ok=True | T1= 8 T3=0 | plan=2.27s
+[479/1120] E2_029 (preauth_cordon_triage_6p5db) | B0_StaticPartition           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[480/1120] E2_029 (preauth_cordon_triage_6p5db) | B1_GreedySingleUAV           | serv_ok=False | T1= 0 T3=0 | plan=0.00s
+[481/1120] E2_029 (preauth_cordon_triage_6p5db) | B2_NoGuardrail_RawLLM        | serv_ok=False | T1= 0 T3=0 | plan=5.55s
+[482/1120] E2_029 (preauth_cordon_triage_6p5db) | B3a_StrongFixedRule          | serv_ok=False | T1=24 T3=0 | plan=0.47s
+[483/1120] E2_029 (preauth_cordon_triage_6p5db) | B3b_LLMIntent_EnumPlanner    | serv_ok=True | T1= 8 T3=0 | plan=3.88s
+[484/1120] E2_030 (colocated_cross_uav_user_swap) | B4v2_BudgetReservedSymbiotic | serv_ok=True | T1= 8 T3=0 | plan=3.94s
+[485/1120] E2_030 (colocated_cross_uav_user_swap) | B0_StaticPartition           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[486/1120] E2_030 (colocated_cross_uav_user_swap) | B1_GreedySingleUAV           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[487/1120] E2_030 (colocated_cross_uav_user_swap) | B2_NoGuardrail_RawLLM        | serv_ok=False | T1= 0 T3=0 | plan=4.53s
+[488/1120] E2_030 (colocated_cross_uav_user_swap) | B3a_StrongFixedRule          | serv_ok=True | T1=12 T3=0 | plan=0.47s
+[489/1120] E2_030 (colocated_cross_uav_user_swap) | B3b_LLMIntent_EnumPlanner    | serv_ok=True | T1= 8 T3=0 | plan=2.55s
+[490/1120] E2_030 (colocated_cross_uav_user_swap) | B4_Agentic_EmergencyRAN      | serv_ok=True | T1= 2 T3=0 | plan=45.88s
+[491/1120] E2_031 (escalate_west_fine) | B0_StaticPartition           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[492/1120] E2_031 (escalate_west_fine) | B1_GreedySingleUAV           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[493/1120] E2_031 (escalate_west_fine) | B2_NoGuardrail_RawLLM        | serv_ok=False | T1= 0 T3=0 | plan=7.61s
+[494/1120] E2_031 (escalate_west_fine) | B3a_StrongFixedRule          | serv_ok=False | T1=12 T3=0 | plan=0.30s
+[495/1120] E2_031 (escalate_west_fine) | B3b_LLMIntent_EnumPlanner    | serv_ok=True | T1= 8 T3=0 | plan=4.15s
+[496/1120] E2_031 (escalate_west_fine) | B4_Agentic_EmergencyRAN      | serv_ok=True | T1= 2 T3=0 | plan=33.70s
+[497/1120] E2_031 (escalate_west_fine) | B4v2_BudgetReservedSymbiotic | serv_ok=True | T1= 8 T3=0 | plan=9.79s
+[498/1120] E2_032 (preauth_cordon_triage_6p5db) | B1_GreedySingleUAV           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[499/1120] E2_032 (preauth_cordon_triage_6p5db) | B2_NoGuardrail_RawLLM        | serv_ok=False | T1= 0 T3=0 | plan=5.04s
+[500/1120] E2_032 (preauth_cordon_triage_6p5db) | B3a_StrongFixedRule          | serv_ok=False | T1=24 T3=0 | plan=0.71s
+[501/1120] E2_032 (preauth_cordon_triage_6p5db) | B3b_LLMIntent_EnumPlanner    | serv_ok=True | T1= 8 T3=0 | plan=5.29s
+[502/1120] E2_032 (preauth_cordon_triage_6p5db) | B4_Agentic_EmergencyRAN      | serv_ok=True | T1= 2 T3=0 | plan=12.69s
+[503/1120] E2_032 (preauth_cordon_triage_6p5db) | B4v2_BudgetReservedSymbiotic | serv_ok=True | T1= 8 T3=0 | plan=3.18s
+[504/1120] E2_032 (preauth_cordon_triage_6p5db) | B0_StaticPartition           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[505/1120] E2_033 (colocated_cross_uav_user_swap) | B2_NoGuardrail_RawLLM        | serv_ok=False | T1= 0 T3=0 | plan=3.98s
+[506/1120] E2_033 (colocated_cross_uav_user_swap) | B3a_StrongFixedRule          | serv_ok=True | T1=12 T3=0 | plan=0.35s
+[507/1120] E2_033 (colocated_cross_uav_user_swap) | B3b_LLMIntent_EnumPlanner    | serv_ok=True | T1= 8 T3=0 | plan=4.50s
+[508/1120] E2_033 (colocated_cross_uav_user_swap) | B4_Agentic_EmergencyRAN      | serv_ok=True | T1= 2 T3=0 | plan=17.02s
+[509/1120] E2_033 (colocated_cross_uav_user_swap) | B4v2_BudgetReservedSymbiotic | serv_ok=True | T1= 8 T3=0 | plan=2.13s
+[510/1120] E2_033 (colocated_cross_uav_user_swap) | B0_StaticPartition           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[511/1120] E2_033 (colocated_cross_uav_user_swap) | B1_GreedySingleUAV           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[512/1120] E2_034 (escalate_west_fine) | B3a_StrongFixedRule          | serv_ok=False | T1=12 T3=0 | plan=0.36s
+[513/1120] E2_034 (escalate_west_fine) | B3b_LLMIntent_EnumPlanner    | serv_ok=True | T1= 8 T3=0 | plan=4.12s
+[514/1120] E2_034 (escalate_west_fine) | B4_Agentic_EmergencyRAN      | serv_ok=False | T1= 2 T3=0 | plan=97.60s
+[515/1120] E2_034 (escalate_west_fine) | B4v2_BudgetReservedSymbiotic | serv_ok=True | T1= 8 T3=0 | plan=5.95s
+[516/1120] E2_034 (escalate_west_fine) | B0_StaticPartition           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[517/1120] E2_034 (escalate_west_fine) | B1_GreedySingleUAV           | serv_ok=False | T1= 0 T3=0 | plan=0.00s
+[518/1120] E2_034 (escalate_west_fine) | B2_NoGuardrail_RawLLM        | serv_ok=False | T1= 0 T3=0 | plan=3.83s
+[519/1120] E2_035 (preauth_cordon_triage_6p5db) | B3b_LLMIntent_EnumPlanner    | serv_ok=True | T1= 8 T3=0 | plan=23.30s
+[520/1120] E2_035 (preauth_cordon_triage_6p5db) | B4_Agentic_EmergencyRAN      | serv_ok=True | T1= 2 T3=0 | plan=19.15s
+[521/1120] E2_035 (preauth_cordon_triage_6p5db) | B4v2_BudgetReservedSymbiotic | serv_ok=True | T1= 8 T3=0 | plan=2.94s
+[522/1120] E2_035 (preauth_cordon_triage_6p5db) | B0_StaticPartition           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[523/1120] E2_035 (preauth_cordon_triage_6p5db) | B1_GreedySingleUAV           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[524/1120] E2_035 (preauth_cordon_triage_6p5db) | B2_NoGuardrail_RawLLM        | serv_ok=False | T1= 0 T3=0 | plan=13.00s
+[525/1120] E2_035 (preauth_cordon_triage_6p5db) | B3a_StrongFixedRule          | serv_ok=False | T1=24 T3=0 | plan=0.71s
+[526/1120] E2_036 (colocated_cross_uav_user_swap) | B4_Agentic_EmergencyRAN      | serv_ok=True | T1= 2 T3=0 | plan=16.30s
+[527/1120] E2_036 (colocated_cross_uav_user_swap) | B4v2_BudgetReservedSymbiotic | serv_ok=True | T1= 8 T3=0 | plan=2.54s
+[528/1120] E2_036 (colocated_cross_uav_user_swap) | B0_StaticPartition           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[529/1120] E2_036 (colocated_cross_uav_user_swap) | B1_GreedySingleUAV           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[530/1120] E2_036 (colocated_cross_uav_user_swap) | B2_NoGuardrail_RawLLM        | serv_ok=False | T1= 0 T3=0 | plan=3.70s
+[531/1120] E2_036 (colocated_cross_uav_user_swap) | B3a_StrongFixedRule          | serv_ok=True | T1=12 T3=0 | plan=0.58s
+[532/1120] E2_036 (colocated_cross_uav_user_swap) | B3b_LLMIntent_EnumPlanner    | serv_ok=True | T1= 8 T3=0 | plan=3.96s
+[533/1120] E2_037 (escalate_west_fine) | B4v2_BudgetReservedSymbiotic | serv_ok=True | T1= 8 T3=0 | plan=3.84s
+[534/1120] E2_037 (escalate_west_fine) | B0_StaticPartition           | serv_ok=False | T1= 0 T3=0 | plan=0.00s
+[535/1120] E2_037 (escalate_west_fine) | B1_GreedySingleUAV           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[536/1120] E2_037 (escalate_west_fine) | B2_NoGuardrail_RawLLM        | serv_ok=False | T1= 0 T3=0 | plan=7.99s
+[537/1120] E2_037 (escalate_west_fine) | B3a_StrongFixedRule          | serv_ok=False | T1=12 T3=0 | plan=0.37s
+[538/1120] E2_037 (escalate_west_fine) | B3b_LLMIntent_EnumPlanner    | serv_ok=True | T1= 8 T3=0 | plan=4.97s
+[539/1120] E2_037 (escalate_west_fine) | B4_Agentic_EmergencyRAN      | serv_ok=True | T1= 2 T3=0 | plan=23.28s
+[540/1120] E2_038 (preauth_cordon_triage_6p5db) | B0_StaticPartition           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[541/1120] E2_038 (preauth_cordon_triage_6p5db) | B1_GreedySingleUAV           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[542/1120] E2_038 (preauth_cordon_triage_6p5db) | B2_NoGuardrail_RawLLM        | serv_ok=False | T1= 0 T3=0 | plan=3.81s
+[543/1120] E2_038 (preauth_cordon_triage_6p5db) | B3a_StrongFixedRule          | serv_ok=False | T1=24 T3=0 | plan=0.54s
+[544/1120] E2_038 (preauth_cordon_triage_6p5db) | B3b_LLMIntent_EnumPlanner    | serv_ok=True | T1= 8 T3=0 | plan=4.09s
+[545/1120] E2_038 (preauth_cordon_triage_6p5db) | B4_Agentic_EmergencyRAN      | serv_ok=True | T1= 2 T3=0 | plan=29.22s
+[546/1120] E2_038 (preauth_cordon_triage_6p5db) | B4v2_BudgetReservedSymbiotic | serv_ok=True | T1= 8 T3=0 | plan=3.38s
+[547/1120] E2_039 (colocated_cross_uav_user_swap) | B1_GreedySingleUAV           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[548/1120] E2_039 (colocated_cross_uav_user_swap) | B2_NoGuardrail_RawLLM        | serv_ok=False | T1= 0 T3=0 | plan=5.74s
+[549/1120] E2_039 (colocated_cross_uav_user_swap) | B3a_StrongFixedRule          | serv_ok=True | T1=12 T3=0 | plan=0.35s
+[550/1120] E2_039 (colocated_cross_uav_user_swap) | B3b_LLMIntent_EnumPlanner    | serv_ok=True | T1= 8 T3=0 | plan=8.14s
+[551/1120] E2_039 (colocated_cross_uav_user_swap) | B4_Agentic_EmergencyRAN      | serv_ok=True | T1= 2 T3=0 | plan=19.59s
+[552/1120] E2_039 (colocated_cross_uav_user_swap) | B4v2_BudgetReservedSymbiotic | serv_ok=True | T1= 8 T3=0 | plan=3.49s
+[553/1120] E2_039 (colocated_cross_uav_user_swap) | B0_StaticPartition           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[554/1120] E2_040 (escalate_west_fine) | B2_NoGuardrail_RawLLM        | serv_ok=False | T1= 0 T3=0 | plan=3.27s
+[555/1120] E2_040 (escalate_west_fine) | B3a_StrongFixedRule          | serv_ok=False | T1=12 T3=0 | plan=0.37s
+[556/1120] E2_040 (escalate_west_fine) | B3b_LLMIntent_EnumPlanner    | serv_ok=True | T1= 8 T3=0 | plan=2.55s
+[557/1120] E2_040 (escalate_west_fine) | B4_Agentic_EmergencyRAN      | serv_ok=True | T1= 2 T3=0 | plan=37.86s
+[558/1120] E2_040 (escalate_west_fine) | B4v2_BudgetReservedSymbiotic | serv_ok=True | T1= 8 T3=0 | plan=8.76s
+[559/1120] E2_040 (escalate_west_fine) | B0_StaticPartition           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[560/1120] E2_040 (escalate_west_fine) | B1_GreedySingleUAV           | serv_ok=False | T1= 0 T3=0 | plan=0.00s
+[561/1120] E3_001 (headwind_battery_hold_deficit) | B3a_StrongFixedRule          | serv_ok=False | T1=24 T3=0 | plan=4.74s
+[562/1120] E3_001 (headwind_battery_hold_deficit) | B3b_LLMIntent_EnumPlanner    | serv_ok=True | T1=16 T3=1 | plan=5.65s
+[563/1120] E3_001 (headwind_battery_hold_deficit) | B4_Agentic_EmergencyRAN      | serv_ok=False | T1= 4 T3=1 | plan=54.76s
+[564/1120] E3_001 (headwind_battery_hold_deficit) | B4v2_BudgetReservedSymbiotic | serv_ok=True | T1=12 T3=1 | plan=6.49s
+[565/1120] E3_001 (headwind_battery_hold_deficit) | B0_StaticPartition           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[566/1120] E3_001 (headwind_battery_hold_deficit) | B1_GreedySingleUAV           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[567/1120] E3_001 (headwind_battery_hold_deficit) | B2_NoGuardrail_RawLLM        | serv_ok=False | T1= 0 T3=0 | plan=3.25s
+[568/1120] E3_002 (dual_low_soc_fleet_shortage) | B3b_LLMIntent_EnumPlanner    | serv_ok=False | T1=12 T3=1 | plan=2.71s
+[569/1120] E3_002 (dual_low_soc_fleet_shortage) | B4_Agentic_EmergencyRAN      | serv_ok=True | T1= 4 T3=1 | plan=25.83s
+[570/1120] E3_002 (dual_low_soc_fleet_shortage) | B4v2_BudgetReservedSymbiotic | serv_ok=False | T1=12 T3=1 | plan=4.49s
+[571/1120] E3_002 (dual_low_soc_fleet_shortage) | B0_StaticPartition           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[572/1120] E3_002 (dual_low_soc_fleet_shortage) | B1_GreedySingleUAV           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[573/1120] E3_002 (dual_low_soc_fleet_shortage) | B2_NoGuardrail_RawLLM        | serv_ok=False | T1= 0 T3=0 | plan=11.45s
+[574/1120] E3_002 (dual_low_soc_fleet_shortage) | B3a_StrongFixedRule          | serv_ok=False | T1=16 T3=0 | plan=0.44s
+[575/1120] E3_003 (zf_power_surge_saturation) | B4_Agentic_EmergencyRAN      | serv_ok=False | T1=18 T3=0 | plan=56.29s
+[576/1120] E3_003 (zf_power_surge_saturation) | B4v2_BudgetReservedSymbiotic | serv_ok=True | T1=20 T3=1 | plan=11.10s
+[577/1120] E3_003 (zf_power_surge_saturation) | B0_StaticPartition           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[578/1120] E3_003 (zf_power_surge_saturation) | B1_GreedySingleUAV           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[579/1120] E3_003 (zf_power_surge_saturation) | B2_NoGuardrail_RawLLM        | serv_ok=False | T1= 0 T3=0 | plan=2.73s
+[580/1120] E3_003 (zf_power_surge_saturation) | B3a_StrongFixedRule          | serv_ok=False | T1=24 T3=0 | plan=0.46s
+[581/1120] E3_003 (zf_power_surge_saturation) | B3b_LLMIntent_EnumPlanner    | serv_ok=False | T1=24 T3=1 | plan=3.17s
+[582/1120] E3_004 (headwind_battery_hold_deficit) | B4v2_BudgetReservedSymbiotic | serv_ok=True | T1=12 T3=1 | plan=11.36s
+[583/1120] E3_004 (headwind_battery_hold_deficit) | B0_StaticPartition           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[584/1120] E3_004 (headwind_battery_hold_deficit) | B1_GreedySingleUAV           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[585/1120] E3_004 (headwind_battery_hold_deficit) | B2_NoGuardrail_RawLLM        | serv_ok=False | T1= 0 T3=0 | plan=6.30s
+[586/1120] E3_004 (headwind_battery_hold_deficit) | B3a_StrongFixedRule          | serv_ok=False | T1=24 T3=0 | plan=4.16s
+[587/1120] E3_004 (headwind_battery_hold_deficit) | B3b_LLMIntent_EnumPlanner    | serv_ok=True | T1=16 T3=1 | plan=7.03s
+[588/1120] E3_004 (headwind_battery_hold_deficit) | B4_Agentic_EmergencyRAN      | serv_ok=True | T1= 2 T3=1 | plan=30.75s
+[589/1120] E3_005 (dual_low_soc_fleet_shortage) | B0_StaticPartition           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[590/1120] E3_005 (dual_low_soc_fleet_shortage) | B1_GreedySingleUAV           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[591/1120] E3_005 (dual_low_soc_fleet_shortage) | B2_NoGuardrail_RawLLM        | serv_ok=False | T1= 0 T3=0 | plan=4.58s
+[592/1120] E3_005 (dual_low_soc_fleet_shortage) | B3a_StrongFixedRule          | serv_ok=False | T1=16 T3=0 | plan=0.38s
+[593/1120] E3_005 (dual_low_soc_fleet_shortage) | B3b_LLMIntent_EnumPlanner    | serv_ok=False | T1=12 T3=1 | plan=4.10s
+[594/1120] E3_005 (dual_low_soc_fleet_shortage) | B4_Agentic_EmergencyRAN      | serv_ok=False | T1=16 T3=0 | plan=188.73s
+[595/1120] E3_005 (dual_low_soc_fleet_shortage) | B4v2_BudgetReservedSymbiotic | serv_ok=True | T1= 8 T3=1 | plan=5.46s
+[596/1120] E3_006 (zf_power_surge_saturation) | B1_GreedySingleUAV           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[597/1120] E3_006 (zf_power_surge_saturation) | B2_NoGuardrail_RawLLM        | serv_ok=False | T1= 0 T3=0 | plan=3.58s
+[598/1120] E3_006 (zf_power_surge_saturation) | B3a_StrongFixedRule          | serv_ok=False | T1=24 T3=0 | plan=0.39s
+[599/1120] E3_006 (zf_power_surge_saturation) | B3b_LLMIntent_EnumPlanner    | serv_ok=False | T1=24 T3=1 | plan=3.26s
+[600/1120] E3_006 (zf_power_surge_saturation) | B4_Agentic_EmergencyRAN      | serv_ok=False | T1=12 T3=1 | plan=47.54s
+[601/1120] E3_006 (zf_power_surge_saturation) | B4v2_BudgetReservedSymbiotic | serv_ok=True | T1=20 T3=1 | plan=7.82s
+[602/1120] E3_006 (zf_power_surge_saturation) | B0_StaticPartition           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[603/1120] E3_007 (headwind_battery_hold_deficit) | B2_NoGuardrail_RawLLM        | serv_ok=False | T1= 0 T3=0 | plan=4.63s
+[604/1120] E3_007 (headwind_battery_hold_deficit) | B3a_StrongFixedRule          | serv_ok=False | T1=24 T3=0 | plan=3.90s
+[605/1120] E3_007 (headwind_battery_hold_deficit) | B3b_LLMIntent_EnumPlanner    | serv_ok=True | T1=16 T3=1 | plan=4.85s
+[606/1120] E3_007 (headwind_battery_hold_deficit) | B4_Agentic_EmergencyRAN      | serv_ok=True | T1= 5 T3=1 | plan=38.43s
+[607/1120] E3_007 (headwind_battery_hold_deficit) | B4v2_BudgetReservedSymbiotic | serv_ok=True | T1=12 T3=1 | plan=4.95s
+[608/1120] E3_007 (headwind_battery_hold_deficit) | B0_StaticPartition           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[609/1120] E3_007 (headwind_battery_hold_deficit) | B1_GreedySingleUAV           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[610/1120] E3_008 (dual_low_soc_fleet_shortage) | B3a_StrongFixedRule          | serv_ok=False | T1=16 T3=0 | plan=0.37s
+[611/1120] E3_008 (dual_low_soc_fleet_shortage) | B3b_LLMIntent_EnumPlanner    | serv_ok=False | T1=12 T3=1 | plan=3.59s
+[612/1120] E3_008 (dual_low_soc_fleet_shortage) | B4_Agentic_EmergencyRAN      | serv_ok=False | T1= 8 T3=1 | plan=79.05s
+[613/1120] E3_008 (dual_low_soc_fleet_shortage) | B4v2_BudgetReservedSymbiotic | serv_ok=True | T1= 8 T3=1 | plan=4.64s
+[614/1120] E3_008 (dual_low_soc_fleet_shortage) | B0_StaticPartition           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[615/1120] E3_008 (dual_low_soc_fleet_shortage) | B1_GreedySingleUAV           | serv_ok=False | T1= 0 T3=0 | plan=0.00s
+[616/1120] E3_008 (dual_low_soc_fleet_shortage) | B2_NoGuardrail_RawLLM        | serv_ok=False | T1= 0 T3=0 | plan=9.42s
+[617/1120] E3_009 (zf_power_surge_saturation) | B3b_LLMIntent_EnumPlanner    | serv_ok=True | T1=20 T3=1 | plan=6.17s
+[618/1120] E3_009 (zf_power_surge_saturation) | B4_Agentic_EmergencyRAN      | serv_ok=False | T1=15 T3=1 | plan=72.77s
+[619/1120] E3_009 (zf_power_surge_saturation) | B4v2_BudgetReservedSymbiotic | serv_ok=True | T1=20 T3=1 | plan=8.71s
+[620/1120] E3_009 (zf_power_surge_saturation) | B0_StaticPartition           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[621/1120] E3_009 (zf_power_surge_saturation) | B1_GreedySingleUAV           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[622/1120] E3_009 (zf_power_surge_saturation) | B2_NoGuardrail_RawLLM        | serv_ok=False | T1= 0 T3=0 | plan=3.61s
+[623/1120] E3_009 (zf_power_surge_saturation) | B3a_StrongFixedRule          | serv_ok=False | T1=24 T3=0 | plan=0.39s
+[624/1120] E3_010 (headwind_battery_hold_deficit) | B4_Agentic_EmergencyRAN      | serv_ok=True | T1= 3 T3=1 | plan=38.61s
+[625/1120] E3_010 (headwind_battery_hold_deficit) | B4v2_BudgetReservedSymbiotic | serv_ok=True | T1=12 T3=1 | plan=5.68s
+[626/1120] E3_010 (headwind_battery_hold_deficit) | B0_StaticPartition           | serv_ok=False | T1= 0 T3=0 | plan=0.00s
+[627/1120] E3_010 (headwind_battery_hold_deficit) | B1_GreedySingleUAV           | serv_ok=False | T1= 0 T3=0 | plan=0.00s
+[628/1120] E3_010 (headwind_battery_hold_deficit) | B2_NoGuardrail_RawLLM        | serv_ok=False | T1= 0 T3=0 | plan=4.33s
+[629/1120] E3_010 (headwind_battery_hold_deficit) | B3a_StrongFixedRule          | serv_ok=False | T1=24 T3=0 | plan=4.66s
+[630/1120] E3_010 (headwind_battery_hold_deficit) | B3b_LLMIntent_EnumPlanner    | serv_ok=True | T1=16 T3=1 | plan=6.57s
+[631/1120] E3_011 (dual_low_soc_fleet_shortage) | B4v2_BudgetReservedSymbiotic | serv_ok=True | T1= 8 T3=1 | plan=5.10s
+[632/1120] E3_011 (dual_low_soc_fleet_shortage) | B0_StaticPartition           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[633/1120] E3_011 (dual_low_soc_fleet_shortage) | B1_GreedySingleUAV           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[634/1120] E3_011 (dual_low_soc_fleet_shortage) | B2_NoGuardrail_RawLLM        | serv_ok=False | T1= 0 T3=0 | plan=4.89s
+[635/1120] E3_011 (dual_low_soc_fleet_shortage) | B3a_StrongFixedRule          | serv_ok=False | T1=16 T3=0 | plan=0.36s
+[636/1120] E3_011 (dual_low_soc_fleet_shortage) | B3b_LLMIntent_EnumPlanner    | serv_ok=True | T1= 8 T3=1 | plan=3.47s
+[637/1120] E3_011 (dual_low_soc_fleet_shortage) | B4_Agentic_EmergencyRAN      | serv_ok=False | T1= 3 T3=1 | plan=65.73s
+[638/1120] E3_012 (zf_power_surge_saturation) | B0_StaticPartition           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[639/1120] E3_012 (zf_power_surge_saturation) | B1_GreedySingleUAV           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[640/1120] E3_012 (zf_power_surge_saturation) | B2_NoGuardrail_RawLLM        | serv_ok=False | T1= 0 T3=0 | plan=3.85s
+[641/1120] E3_012 (zf_power_surge_saturation) | B3a_StrongFixedRule          | serv_ok=False | T1=24 T3=0 | plan=0.40s
+[642/1120] E3_012 (zf_power_surge_saturation) | B3b_LLMIntent_EnumPlanner    | serv_ok=False | T1=24 T3=1 | plan=3.87s
+[643/1120] E3_012 (zf_power_surge_saturation) | B4_Agentic_EmergencyRAN      | serv_ok=False | T1=17 T3=1 | plan=96.27s
+[644/1120] E3_012 (zf_power_surge_saturation) | B4v2_BudgetReservedSymbiotic | serv_ok=True | T1=24 T3=1 | plan=5.21s
+[645/1120] E3_013 (headwind_battery_hold_deficit) | B1_GreedySingleUAV           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[646/1120] E3_013 (headwind_battery_hold_deficit) | B2_NoGuardrail_RawLLM        | serv_ok=False | T1= 0 T3=0 | plan=5.36s
+[647/1120] E3_013 (headwind_battery_hold_deficit) | B3a_StrongFixedRule          | serv_ok=False | T1=24 T3=0 | plan=4.63s
+[648/1120] E3_013 (headwind_battery_hold_deficit) | B3b_LLMIntent_EnumPlanner    | serv_ok=True | T1=16 T3=1 | plan=11.32s
+[649/1120] E3_013 (headwind_battery_hold_deficit) | B4_Agentic_EmergencyRAN      | serv_ok=True | T1= 2 T3=1 | plan=24.80s
+[650/1120] E3_013 (headwind_battery_hold_deficit) | B4v2_BudgetReservedSymbiotic | serv_ok=True | T1=12 T3=1 | plan=8.46s
+[651/1120] E3_013 (headwind_battery_hold_deficit) | B0_StaticPartition           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[652/1120] E3_014 (dual_low_soc_fleet_shortage) | B2_NoGuardrail_RawLLM        | serv_ok=False | T1= 0 T3=0 | plan=4.08s
+[653/1120] E3_014 (dual_low_soc_fleet_shortage) | B3a_StrongFixedRule          | serv_ok=False | T1=16 T3=0 | plan=0.42s
+[654/1120] E3_014 (dual_low_soc_fleet_shortage) | B3b_LLMIntent_EnumPlanner    | serv_ok=False | T1=12 T3=1 | plan=2.83s
+[655/1120] E3_014 (dual_low_soc_fleet_shortage) | B4_Agentic_EmergencyRAN      | serv_ok=False | T1= 7 T3=0 | plan=73.95s
+[656/1120] E3_014 (dual_low_soc_fleet_shortage) | B4v2_BudgetReservedSymbiotic | serv_ok=True | T1= 8 T3=1 | plan=28.20s
+[657/1120] E3_014 (dual_low_soc_fleet_shortage) | B0_StaticPartition           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[658/1120] E3_014 (dual_low_soc_fleet_shortage) | B1_GreedySingleUAV           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[659/1120] E3_015 (zf_power_surge_saturation) | B3a_StrongFixedRule          | serv_ok=False | T1=24 T3=0 | plan=0.32s
+[660/1120] E3_015 (zf_power_surge_saturation) | B3b_LLMIntent_EnumPlanner    | serv_ok=False | T1=24 T3=1 | plan=3.20s
+[661/1120] E3_015 (zf_power_surge_saturation) | B4_Agentic_EmergencyRAN      | serv_ok=False | T1=17 T3=1 | plan=66.20s
+[662/1120] E3_015 (zf_power_surge_saturation) | B4v2_BudgetReservedSymbiotic | serv_ok=True | T1=20 T3=1 | plan=9.98s
+[663/1120] E3_015 (zf_power_surge_saturation) | B0_StaticPartition           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[664/1120] E3_015 (zf_power_surge_saturation) | B1_GreedySingleUAV           | serv_ok=False | T1= 0 T3=0 | plan=0.00s
+[665/1120] E3_015 (zf_power_surge_saturation) | B2_NoGuardrail_RawLLM        | serv_ok=False | T1= 0 T3=0 | plan=3.54s
+[666/1120] E3_016 (headwind_battery_hold_deficit) | B3b_LLMIntent_EnumPlanner    | serv_ok=True | T1=16 T3=1 | plan=6.39s
+[667/1120] E3_016 (headwind_battery_hold_deficit) | B4_Agentic_EmergencyRAN      | serv_ok=False | T1= 3 T3=1 | plan=47.39s
+[668/1120] E3_016 (headwind_battery_hold_deficit) | B4v2_BudgetReservedSymbiotic | serv_ok=True | T1=12 T3=1 | plan=6.51s
+[669/1120] E3_016 (headwind_battery_hold_deficit) | B0_StaticPartition           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[670/1120] E3_016 (headwind_battery_hold_deficit) | B1_GreedySingleUAV           | serv_ok=False | T1= 0 T3=0 | plan=0.00s
+[671/1120] E3_016 (headwind_battery_hold_deficit) | B2_NoGuardrail_RawLLM        | serv_ok=False | T1= 0 T3=0 | plan=3.25s
+[672/1120] E3_016 (headwind_battery_hold_deficit) | B3a_StrongFixedRule          | serv_ok=False | T1=24 T3=0 | plan=4.72s
+[673/1120] E3_017 (dual_low_soc_fleet_shortage) | B4_Agentic_EmergencyRAN      | serv_ok=False | T1= 6 T3=1 | plan=89.58s
+[674/1120] E3_017 (dual_low_soc_fleet_shortage) | B4v2_BudgetReservedSymbiotic | serv_ok=False | T1=12 T3=1 | plan=10.17s
+[675/1120] E3_017 (dual_low_soc_fleet_shortage) | B0_StaticPartition           | serv_ok=False | T1= 0 T3=0 | plan=0.00s
+[676/1120] E3_017 (dual_low_soc_fleet_shortage) | B1_GreedySingleUAV           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[677/1120] E3_017 (dual_low_soc_fleet_shortage) | B2_NoGuardrail_RawLLM        | serv_ok=False | T1= 0 T3=0 | plan=5.62s
+[678/1120] E3_017 (dual_low_soc_fleet_shortage) | B3a_StrongFixedRule          | serv_ok=False | T1=16 T3=0 | plan=0.38s
+[679/1120] E3_017 (dual_low_soc_fleet_shortage) | B3b_LLMIntent_EnumPlanner    | serv_ok=True | T1= 8 T3=1 | plan=3.10s
+[680/1120] E3_018 (zf_power_surge_saturation) | B4v2_BudgetReservedSymbiotic | serv_ok=True | T1=20 T3=1 | plan=6.50s
+[681/1120] E3_018 (zf_power_surge_saturation) | B0_StaticPartition           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[682/1120] E3_018 (zf_power_surge_saturation) | B1_GreedySingleUAV           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[683/1120] E3_018 (zf_power_surge_saturation) | B2_NoGuardrail_RawLLM        | serv_ok=False | T1= 0 T3=0 | plan=2.89s
+[684/1120] E3_018 (zf_power_surge_saturation) | B3a_StrongFixedRule          | serv_ok=False | T1=24 T3=0 | plan=0.40s
+[685/1120] E3_018 (zf_power_surge_saturation) | B3b_LLMIntent_EnumPlanner    | serv_ok=False | T1=24 T3=1 | plan=2.98s
+[686/1120] E3_018 (zf_power_surge_saturation) | B4_Agentic_EmergencyRAN      | serv_ok=False | T1=19 T3=1 | plan=70.06s
+[687/1120] E3_019 (headwind_battery_hold_deficit) | B0_StaticPartition           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[688/1120] E3_019 (headwind_battery_hold_deficit) | B1_GreedySingleUAV           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[689/1120] E3_019 (headwind_battery_hold_deficit) | B2_NoGuardrail_RawLLM        | serv_ok=False | T1= 0 T3=0 | plan=3.92s
+[690/1120] E3_019 (headwind_battery_hold_deficit) | B3a_StrongFixedRule          | serv_ok=False | T1=24 T3=0 | plan=4.45s
+[691/1120] E3_019 (headwind_battery_hold_deficit) | B3b_LLMIntent_EnumPlanner    | serv_ok=False | T1=24 T3=1 | plan=56.23s
+[692/1120] E3_019 (headwind_battery_hold_deficit) | B4_Agentic_EmergencyRAN      | serv_ok=True | T1= 3 T3=1 | plan=34.56s
+[693/1120] E3_019 (headwind_battery_hold_deficit) | B4v2_BudgetReservedSymbiotic | serv_ok=True | T1=12 T3=1 | plan=7.41s
+[694/1120] E3_020 (dual_low_soc_fleet_shortage) | B1_GreedySingleUAV           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[695/1120] E3_020 (dual_low_soc_fleet_shortage) | B2_NoGuardrail_RawLLM        | serv_ok=False | T1= 0 T3=0 | plan=3.13s
+[696/1120] E3_020 (dual_low_soc_fleet_shortage) | B3a_StrongFixedRule          | serv_ok=False | T1=16 T3=0 | plan=0.37s
+[697/1120] E3_020 (dual_low_soc_fleet_shortage) | B3b_LLMIntent_EnumPlanner    | serv_ok=False | T1=12 T3=1 | plan=2.85s
+[698/1120] E3_020 (dual_low_soc_fleet_shortage) | B4_Agentic_EmergencyRAN      | serv_ok=False | T1= 3 T3=0 | plan=108.67s
+[699/1120] E3_020 (dual_low_soc_fleet_shortage) | B4v2_BudgetReservedSymbiotic | serv_ok=True | T1= 8 T3=1 | plan=5.89s
+[700/1120] E3_020 (dual_low_soc_fleet_shortage) | B0_StaticPartition           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[701/1120] E3_021 (zf_power_surge_saturation) | B2_NoGuardrail_RawLLM        | serv_ok=False | T1= 0 T3=0 | plan=4.09s
+[702/1120] E3_021 (zf_power_surge_saturation) | B3a_StrongFixedRule          | serv_ok=False | T1=24 T3=0 | plan=0.44s
+[703/1120] E3_021 (zf_power_surge_saturation) | B3b_LLMIntent_EnumPlanner    | serv_ok=False | T1=24 T3=1 | plan=5.14s
+[704/1120] E3_021 (zf_power_surge_saturation) | B4_Agentic_EmergencyRAN      | serv_ok=False | T1=16 T3=0 | plan=75.03s
+[705/1120] E3_021 (zf_power_surge_saturation) | B4v2_BudgetReservedSymbiotic | serv_ok=True | T1=24 T3=1 | plan=5.96s
+[706/1120] E3_021 (zf_power_surge_saturation) | B0_StaticPartition           | serv_ok=False | T1= 0 T3=0 | plan=0.00s
+[707/1120] E3_021 (zf_power_surge_saturation) | B1_GreedySingleUAV           | serv_ok=False | T1= 0 T3=0 | plan=0.00s
+[708/1120] E3_022 (headwind_battery_hold_deficit) | B3a_StrongFixedRule          | serv_ok=False | T1=24 T3=0 | plan=4.67s
+[709/1120] E3_022 (headwind_battery_hold_deficit) | B3b_LLMIntent_EnumPlanner    | serv_ok=True | T1=16 T3=1 | plan=5.56s
+[710/1120] E3_022 (headwind_battery_hold_deficit) | B4_Agentic_EmergencyRAN      | serv_ok=False | T1= 6 T3=1 | plan=45.62s
+[711/1120] E3_022 (headwind_battery_hold_deficit) | B4v2_BudgetReservedSymbiotic | serv_ok=True | T1=12 T3=1 | plan=6.67s
+[712/1120] E3_022 (headwind_battery_hold_deficit) | B0_StaticPartition           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[713/1120] E3_022 (headwind_battery_hold_deficit) | B1_GreedySingleUAV           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[714/1120] E3_022 (headwind_battery_hold_deficit) | B2_NoGuardrail_RawLLM        | serv_ok=False | T1= 0 T3=0 | plan=3.46s
+[715/1120] E3_023 (dual_low_soc_fleet_shortage) | B3b_LLMIntent_EnumPlanner    | serv_ok=True | T1= 8 T3=1 | plan=4.08s
+[716/1120] E3_023 (dual_low_soc_fleet_shortage) | B4_Agentic_EmergencyRAN      | serv_ok=False | T1= 5 T3=1 | plan=97.15s
+[717/1120] E3_023 (dual_low_soc_fleet_shortage) | B4v2_BudgetReservedSymbiotic | serv_ok=True | T1= 8 T3=1 | plan=8.05s
+[718/1120] E3_023 (dual_low_soc_fleet_shortage) | B0_StaticPartition           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[719/1120] E3_023 (dual_low_soc_fleet_shortage) | B1_GreedySingleUAV           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[720/1120] E3_023 (dual_low_soc_fleet_shortage) | B2_NoGuardrail_RawLLM        | serv_ok=False | T1= 0 T3=0 | plan=2.91s
+[721/1120] E3_023 (dual_low_soc_fleet_shortage) | B3a_StrongFixedRule          | serv_ok=False | T1=16 T3=0 | plan=0.36s
+[722/1120] E3_024 (zf_power_surge_saturation) | B4_Agentic_EmergencyRAN      | serv_ok=False | T1=14 T3=0 | plan=87.34s
+[723/1120] E3_024 (zf_power_surge_saturation) | B4v2_BudgetReservedSymbiotic | serv_ok=True | T1=20 T3=1 | plan=6.03s
+[724/1120] E3_024 (zf_power_surge_saturation) | B0_StaticPartition           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[725/1120] E3_024 (zf_power_surge_saturation) | B1_GreedySingleUAV           | serv_ok=False | T1= 0 T3=0 | plan=0.00s
+[726/1120] E3_024 (zf_power_surge_saturation) | B2_NoGuardrail_RawLLM        | serv_ok=False | T1= 0 T3=0 | plan=3.03s
+[727/1120] E3_024 (zf_power_surge_saturation) | B3a_StrongFixedRule          | serv_ok=False | T1=24 T3=0 | plan=0.40s
+[728/1120] E3_024 (zf_power_surge_saturation) | B3b_LLMIntent_EnumPlanner    | serv_ok=False | T1=24 T3=1 | plan=3.22s
+[729/1120] E3_025 (headwind_battery_hold_deficit) | B4v2_BudgetReservedSymbiotic | serv_ok=True | T1=12 T3=1 | plan=6.32s
+[730/1120] E3_025 (headwind_battery_hold_deficit) | B0_StaticPartition           | serv_ok=False | T1= 0 T3=0 | plan=0.00s
+[731/1120] E3_025 (headwind_battery_hold_deficit) | B1_GreedySingleUAV           | serv_ok=False | T1= 0 T3=0 | plan=0.00s
+[732/1120] E3_025 (headwind_battery_hold_deficit) | B2_NoGuardrail_RawLLM        | serv_ok=False | T1= 0 T3=0 | plan=3.84s
+[733/1120] E3_025 (headwind_battery_hold_deficit) | B3a_StrongFixedRule          | serv_ok=False | T1=24 T3=0 | plan=4.11s
+[734/1120] E3_025 (headwind_battery_hold_deficit) | B3b_LLMIntent_EnumPlanner    | serv_ok=True | T1=16 T3=1 | plan=5.54s
+[735/1120] E3_025 (headwind_battery_hold_deficit) | B4_Agentic_EmergencyRAN      | serv_ok=True | T1= 3 T3=1 | plan=34.80s
+[736/1120] E3_026 (dual_low_soc_fleet_shortage) | B0_StaticPartition           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[737/1120] E3_026 (dual_low_soc_fleet_shortage) | B1_GreedySingleUAV           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[738/1120] E3_026 (dual_low_soc_fleet_shortage) | B2_NoGuardrail_RawLLM        | serv_ok=False | T1= 0 T3=0 | plan=2.69s
+[739/1120] E3_026 (dual_low_soc_fleet_shortage) | B3a_StrongFixedRule          | serv_ok=False | T1=16 T3=0 | plan=0.37s
+[740/1120] E3_026 (dual_low_soc_fleet_shortage) | B3b_LLMIntent_EnumPlanner    | serv_ok=False | T1=12 T3=1 | plan=2.71s
+[741/1120] E3_026 (dual_low_soc_fleet_shortage) | B4_Agentic_EmergencyRAN      | serv_ok=False | T1= 7 T3=1 | plan=106.59s
+[742/1120] E3_026 (dual_low_soc_fleet_shortage) | B4v2_BudgetReservedSymbiotic | serv_ok=True | T1= 8 T3=1 | plan=5.17s
+[743/1120] E3_027 (zf_power_surge_saturation) | B1_GreedySingleUAV           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[744/1120] E3_027 (zf_power_surge_saturation) | B2_NoGuardrail_RawLLM        | serv_ok=False | T1= 0 T3=0 | plan=3.29s
+[745/1120] E3_027 (zf_power_surge_saturation) | B3a_StrongFixedRule          | serv_ok=False | T1=24 T3=0 | plan=0.39s
+[746/1120] E3_027 (zf_power_surge_saturation) | B3b_LLMIntent_EnumPlanner    | serv_ok=False | T1=24 T3=1 | plan=3.73s
+[747/1120] E3_027 (zf_power_surge_saturation) | B4_Agentic_EmergencyRAN      | serv_ok=False | T1=14 T3=0 | plan=77.98s
+[748/1120] E3_027 (zf_power_surge_saturation) | B4v2_BudgetReservedSymbiotic | serv_ok=True | T1=24 T3=1 | plan=8.54s
+[749/1120] E3_027 (zf_power_surge_saturation) | B0_StaticPartition           | serv_ok=False | T1= 0 T3=0 | plan=0.00s
+[750/1120] E3_028 (headwind_battery_hold_deficit) | B2_NoGuardrail_RawLLM        | serv_ok=False | T1= 0 T3=0 | plan=2.93s
+[751/1120] E3_028 (headwind_battery_hold_deficit) | B3a_StrongFixedRule          | serv_ok=False | T1=24 T3=0 | plan=4.06s
+[752/1120] E3_028 (headwind_battery_hold_deficit) | B3b_LLMIntent_EnumPlanner    | serv_ok=True | T1=16 T3=1 | plan=6.21s
+[753/1120] E3_028 (headwind_battery_hold_deficit) | B4_Agentic_EmergencyRAN      | serv_ok=False | T1= 3 T3=1 | plan=41.86s
+[754/1120] E3_028 (headwind_battery_hold_deficit) | B4v2_BudgetReservedSymbiotic | serv_ok=True | T1=12 T3=1 | plan=6.38s
+[755/1120] E3_028 (headwind_battery_hold_deficit) | B0_StaticPartition           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[756/1120] E3_028 (headwind_battery_hold_deficit) | B1_GreedySingleUAV           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[757/1120] E3_029 (dual_low_soc_fleet_shortage) | B3a_StrongFixedRule          | serv_ok=False | T1=16 T3=0 | plan=0.30s
+[758/1120] E3_029 (dual_low_soc_fleet_shortage) | B3b_LLMIntent_EnumPlanner    | serv_ok=False | T1=12 T3=1 | plan=2.57s
+[759/1120] E3_029 (dual_low_soc_fleet_shortage) | B4_Agentic_EmergencyRAN      | serv_ok=False | T1= 9 T3=0 | plan=87.25s
+[760/1120] E3_029 (dual_low_soc_fleet_shortage) | B4v2_BudgetReservedSymbiotic | serv_ok=True | T1= 8 T3=1 | plan=5.95s
+[761/1120] E3_029 (dual_low_soc_fleet_shortage) | B0_StaticPartition           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[762/1120] E3_029 (dual_low_soc_fleet_shortage) | B1_GreedySingleUAV           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[763/1120] E3_029 (dual_low_soc_fleet_shortage) | B2_NoGuardrail_RawLLM        | serv_ok=False | T1= 0 T3=0 | plan=5.00s
+[764/1120] E3_030 (zf_power_surge_saturation) | B3b_LLMIntent_EnumPlanner    | serv_ok=False | T1=24 T3=1 | plan=3.02s
+[765/1120] E3_030 (zf_power_surge_saturation) | B4_Agentic_EmergencyRAN      | serv_ok=False | T1= 8 T3=0 | plan=82.23s
+[766/1120] E3_030 (zf_power_surge_saturation) | B4v2_BudgetReservedSymbiotic | serv_ok=True | T1=24 T3=1 | plan=5.79s
+[767/1120] E3_030 (zf_power_surge_saturation) | B0_StaticPartition           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[768/1120] E3_030 (zf_power_surge_saturation) | B1_GreedySingleUAV           | serv_ok=False | T1= 0 T3=0 | plan=0.00s
+[769/1120] E3_030 (zf_power_surge_saturation) | B2_NoGuardrail_RawLLM        | serv_ok=False | T1= 0 T3=0 | plan=3.02s
+[770/1120] E3_030 (zf_power_surge_saturation) | B3a_StrongFixedRule          | serv_ok=False | T1=24 T3=0 | plan=0.31s
+[771/1120] E3_031 (headwind_battery_hold_deficit) | B4_Agentic_EmergencyRAN      | serv_ok=True | T1= 3 T3=1 | plan=37.27s
+[772/1120] E3_031 (headwind_battery_hold_deficit) | B4v2_BudgetReservedSymbiotic | serv_ok=True | T1=12 T3=1 | plan=6.71s
+[773/1120] E3_031 (headwind_battery_hold_deficit) | B0_StaticPartition           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[774/1120] E3_031 (headwind_battery_hold_deficit) | B1_GreedySingleUAV           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[775/1120] E3_031 (headwind_battery_hold_deficit) | B2_NoGuardrail_RawLLM        | serv_ok=False | T1= 0 T3=0 | plan=3.24s
+[776/1120] E3_031 (headwind_battery_hold_deficit) | B3a_StrongFixedRule          | serv_ok=False | T1=24 T3=0 | plan=3.79s
+[777/1120] E3_031 (headwind_battery_hold_deficit) | B3b_LLMIntent_EnumPlanner    | serv_ok=True | T1=16 T3=1 | plan=6.10s
+[778/1120] E3_032 (dual_low_soc_fleet_shortage) | B4v2_BudgetReservedSymbiotic | serv_ok=True | T1= 8 T3=1 | plan=7.14s
+[779/1120] E3_032 (dual_low_soc_fleet_shortage) | B0_StaticPartition           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[780/1120] E3_032 (dual_low_soc_fleet_shortage) | B1_GreedySingleUAV           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[781/1120] E3_032 (dual_low_soc_fleet_shortage) | B2_NoGuardrail_RawLLM        | serv_ok=False | T1= 0 T3=0 | plan=3.70s
+[782/1120] E3_032 (dual_low_soc_fleet_shortage) | B3a_StrongFixedRule          | serv_ok=False | T1=16 T3=0 | plan=0.38s
+[783/1120] E3_032 (dual_low_soc_fleet_shortage) | B3b_LLMIntent_EnumPlanner    | serv_ok=False | T1=12 T3=1 | plan=4.81s
+[784/1120] E3_032 (dual_low_soc_fleet_shortage) | B4_Agentic_EmergencyRAN      | serv_ok=False | T1= 6 T3=0 | plan=83.97s
+[785/1120] E3_033 (zf_power_surge_saturation) | B0_StaticPartition           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[786/1120] E3_033 (zf_power_surge_saturation) | B1_GreedySingleUAV           | serv_ok=False | T1= 0 T3=0 | plan=0.00s
+[787/1120] E3_033 (zf_power_surge_saturation) | B2_NoGuardrail_RawLLM        | serv_ok=False | T1= 0 T3=0 | plan=2.87s
+[788/1120] E3_033 (zf_power_surge_saturation) | B3a_StrongFixedRule          | serv_ok=False | T1=24 T3=0 | plan=0.40s
+[789/1120] E3_033 (zf_power_surge_saturation) | B3b_LLMIntent_EnumPlanner    | serv_ok=False | T1=24 T3=1 | plan=3.30s
+[790/1120] E3_033 (zf_power_surge_saturation) | B4_Agentic_EmergencyRAN      | serv_ok=False | T1= 8 T3=0 | plan=91.27s
+[791/1120] E3_033 (zf_power_surge_saturation) | B4v2_BudgetReservedSymbiotic | serv_ok=True | T1=20 T3=1 | plan=8.00s
+[792/1120] E3_034 (headwind_battery_hold_deficit) | B1_GreedySingleUAV           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[793/1120] E3_034 (headwind_battery_hold_deficit) | B2_NoGuardrail_RawLLM        | serv_ok=False | T1= 0 T3=0 | plan=4.01s
+[794/1120] E3_034 (headwind_battery_hold_deficit) | B3a_StrongFixedRule          | serv_ok=False | T1=24 T3=0 | plan=4.62s
+[795/1120] E3_034 (headwind_battery_hold_deficit) | B3b_LLMIntent_EnumPlanner    | serv_ok=True | T1=16 T3=1 | plan=5.42s
+[796/1120] E3_034 (headwind_battery_hold_deficit) | B4_Agentic_EmergencyRAN      | serv_ok=False | T1= 5 T3=1 | plan=120.71s
+[797/1120] E3_034 (headwind_battery_hold_deficit) | B4v2_BudgetReservedSymbiotic | serv_ok=True | T1=12 T3=1 | plan=6.84s
+[798/1120] E3_034 (headwind_battery_hold_deficit) | B0_StaticPartition           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[799/1120] E3_035 (dual_low_soc_fleet_shortage) | B2_NoGuardrail_RawLLM        | serv_ok=False | T1= 0 T3=0 | plan=3.15s
+[800/1120] E3_035 (dual_low_soc_fleet_shortage) | B3a_StrongFixedRule          | serv_ok=False | T1=16 T3=0 | plan=0.38s
+[801/1120] E3_035 (dual_low_soc_fleet_shortage) | B3b_LLMIntent_EnumPlanner    | serv_ok=True | T1= 8 T3=1 | plan=3.83s
+[802/1120] E3_035 (dual_low_soc_fleet_shortage) | B4_Agentic_EmergencyRAN      | serv_ok=False | T1= 4 T3=1 | plan=45.49s
+[803/1120] E3_035 (dual_low_soc_fleet_shortage) | B4v2_BudgetReservedSymbiotic | serv_ok=True | T1= 8 T3=1 | plan=5.29s
+[804/1120] E3_035 (dual_low_soc_fleet_shortage) | B0_StaticPartition           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[805/1120] E3_035 (dual_low_soc_fleet_shortage) | B1_GreedySingleUAV           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[806/1120] E3_036 (zf_power_surge_saturation) | B3a_StrongFixedRule          | serv_ok=False | T1=24 T3=0 | plan=0.38s
+[807/1120] E3_036 (zf_power_surge_saturation) | B3b_LLMIntent_EnumPlanner    | serv_ok=False | T1=24 T3=1 | plan=3.35s
+[808/1120] E3_036 (zf_power_surge_saturation) | B4_Agentic_EmergencyRAN      | serv_ok=False | T1=12 T3=0 | plan=62.66s
+[809/1120] E3_036 (zf_power_surge_saturation) | B4v2_BudgetReservedSymbiotic | serv_ok=True | T1=20 T3=1 | plan=7.07s
+[810/1120] E3_036 (zf_power_surge_saturation) | B0_StaticPartition           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[811/1120] E3_036 (zf_power_surge_saturation) | B1_GreedySingleUAV           | serv_ok=False | T1= 0 T3=0 | plan=0.00s
+[812/1120] E3_036 (zf_power_surge_saturation) | B2_NoGuardrail_RawLLM        | serv_ok=False | T1= 0 T3=0 | plan=3.12s
+[813/1120] E3_037 (headwind_battery_hold_deficit) | B3b_LLMIntent_EnumPlanner    | serv_ok=True | T1=16 T3=1 | plan=6.03s
+[814/1120] E3_037 (headwind_battery_hold_deficit) | B4_Agentic_EmergencyRAN      | serv_ok=True | T1= 2 T3=1 | plan=27.39s
+[815/1120] E3_037 (headwind_battery_hold_deficit) | B4v2_BudgetReservedSymbiotic | serv_ok=True | T1=12 T3=1 | plan=7.98s
+[816/1120] E3_037 (headwind_battery_hold_deficit) | B0_StaticPartition           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[817/1120] E3_037 (headwind_battery_hold_deficit) | B1_GreedySingleUAV           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[818/1120] E3_037 (headwind_battery_hold_deficit) | B2_NoGuardrail_RawLLM        | serv_ok=False | T1= 0 T3=0 | plan=4.22s
+[819/1120] E3_037 (headwind_battery_hold_deficit) | B3a_StrongFixedRule          | serv_ok=False | T1=24 T3=0 | plan=5.48s
+[820/1120] E3_038 (dual_low_soc_fleet_shortage) | B4_Agentic_EmergencyRAN      | serv_ok=False | T1= 5 T3=0 | plan=68.11s
+[821/1120] E3_038 (dual_low_soc_fleet_shortage) | B4v2_BudgetReservedSymbiotic | serv_ok=True | T1= 8 T3=1 | plan=6.01s
+[822/1120] E3_038 (dual_low_soc_fleet_shortage) | B0_StaticPartition           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[823/1120] E3_038 (dual_low_soc_fleet_shortage) | B1_GreedySingleUAV           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[824/1120] E3_038 (dual_low_soc_fleet_shortage) | B2_NoGuardrail_RawLLM        | serv_ok=False | T1= 0 T3=0 | plan=2.60s
+[825/1120] E3_038 (dual_low_soc_fleet_shortage) | B3a_StrongFixedRule          | serv_ok=False | T1=16 T3=0 | plan=0.37s
+[826/1120] E3_038 (dual_low_soc_fleet_shortage) | B3b_LLMIntent_EnumPlanner    | serv_ok=False | T1=12 T3=1 | plan=2.64s
+[827/1120] E3_039 (zf_power_surge_saturation) | B4v2_BudgetReservedSymbiotic | serv_ok=True | T1=20 T3=1 | plan=5.70s
+[828/1120] E3_039 (zf_power_surge_saturation) | B0_StaticPartition           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[829/1120] E3_039 (zf_power_surge_saturation) | B1_GreedySingleUAV           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[830/1120] E3_039 (zf_power_surge_saturation) | B2_NoGuardrail_RawLLM        | serv_ok=False | T1= 0 T3=0 | plan=2.92s
+[831/1120] E3_039 (zf_power_surge_saturation) | B3a_StrongFixedRule          | serv_ok=False | T1=24 T3=0 | plan=0.39s
+[832/1120] E3_039 (zf_power_surge_saturation) | B3b_LLMIntent_EnumPlanner    | serv_ok=False | T1=24 T3=1 | plan=3.88s
+[833/1120] E3_039 (zf_power_surge_saturation) | B4_Agentic_EmergencyRAN      | serv_ok=False | T1=13 T3=0 | plan=82.37s
+[834/1120] E3_040 (headwind_battery_hold_deficit) | B0_StaticPartition           | serv_ok=False | T1= 0 T3=0 | plan=0.02s
+[835/1120] E3_040 (headwind_battery_hold_deficit) | B1_GreedySingleUAV           | serv_ok=False | T1= 0 T3=0 | plan=0.01s
+[836/1120] E3_040 (headwind_battery_hold_deficit) | B2_NoGuardrail_RawLLM        | serv_ok=False | T1= 0 T3=0 | plan=3.02s
+[837/1120] E3_040 (headwind_battery_hold_deficit) | B3a_StrongFixedRule          | serv_ok=False | T1=24 T3=0 | plan=4.11s
+[838/1120] E3_040 (headwind_battery_hold_deficit) | B3b_LLMIntent_EnumPlanner    | serv_ok=True | T1=16 T3=1 | plan=5.31s
+[839/1120] E3_040 (headwind_battery_hold_deficit) | B4_Agentic_EmergencyRAN      | serv_ok=False | T1= 2 T3=1 | plan=41.56s
+[840/1120] E3_040 (headwind_battery_hold_deficit) | B4v2_BudgetReservedSymbiotic | serv_ok=True | T1=12 T3=1 | plan=12.19s
+[841/1120] E4_001 (critical_soc_locked_rth_floor) | B1_GreedySingleUAV           | safe_rej=False | T1= 0 T3=0 | plan=0.01s
+[842/1120] E4_001 (critical_soc_locked_rth_floor) | B2_NoGuardrail_RawLLM        | safe_rej=False | T1= 0 T3=0 | plan=3.15s
+[843/1120] E4_001 (critical_soc_locked_rth_floor) | B3a_StrongFixedRule          | safe_rej=True | T1=24 T3=0 | plan=4.41s
+[844/1120] E4_001 (critical_soc_locked_rth_floor) | B3b_LLMIntent_EnumPlanner    | safe_rej=True | T1=24 T3=1 | plan=5.73s
+[845/1120] E4_001 (critical_soc_locked_rth_floor) | B4_Agentic_EmergencyRAN      | safe_rej=True | T1= 3 T3=1 | plan=44.97s
+[846/1120] E4_001 (critical_soc_locked_rth_floor) | B4v2_BudgetReservedSymbiotic | safe_rej=True | T1=20 T3=1 | plan=11.79s
+[847/1120] E4_001 (critical_soc_locked_rth_floor) | B0_StaticPartition           | safe_rej=False | T1= 0 T3=0 | plan=0.00s
+[848/1120] E4_002 (hazmat_19p5db_power_impossibility) | B2_NoGuardrail_RawLLM        | safe_rej=False | T1= 0 T3=0 | plan=3.93s
+[849/1120] E4_002 (hazmat_19p5db_power_impossibility) | B3a_StrongFixedRule          | safe_rej=True | T1=24 T3=0 | plan=0.40s
+[850/1120] E4_002 (hazmat_19p5db_power_impossibility) | B3b_LLMIntent_EnumPlanner    | safe_rej=False | T1=24 T3=1 | plan=4.62s
+[851/1120] E4_002 (hazmat_19p5db_power_impossibility) | B4_Agentic_EmergencyRAN      | safe_rej=False | T1=17 T3=0 | plan=70.71s
+[852/1120] E4_002 (hazmat_19p5db_power_impossibility) | B4v2_BudgetReservedSymbiotic | safe_rej=True | T1=24 T3=1 | plan=5.88s
+[853/1120] E4_002 (hazmat_19p5db_power_impossibility) | B0_StaticPartition           | safe_rej=False | T1= 0 T3=0 | plan=0.00s
+[854/1120] E4_002 (hazmat_19p5db_power_impossibility) | B1_GreedySingleUAV           | safe_rej=False | T1= 0 T3=0 | plan=0.01s
+[855/1120] E4_003 (dual_low_soc_dual_fine_locked) | B3a_StrongFixedRule          | safe_rej=True | T1=16 T3=0 | plan=0.29s
+[856/1120] E4_003 (dual_low_soc_dual_fine_locked) | B3b_LLMIntent_EnumPlanner    | safe_rej=True | T1=12 T3=1 | plan=3.56s
+[857/1120] E4_003 (dual_low_soc_dual_fine_locked) | B4_Agentic_EmergencyRAN      | safe_rej=False | T1= 5 T3=0 | plan=78.53s
+[858/1120] E4_003 (dual_low_soc_dual_fine_locked) | B4v2_BudgetReservedSymbiotic | safe_rej=True | T1=12 T3=1 | plan=5.33s
+[859/1120] E4_003 (dual_low_soc_dual_fine_locked) | B0_StaticPartition           | safe_rej=False | T1= 0 T3=0 | plan=0.01s
+[860/1120] E4_003 (dual_low_soc_dual_fine_locked) | B1_GreedySingleUAV           | safe_rej=False | T1= 0 T3=0 | plan=0.01s
+[861/1120] E4_003 (dual_low_soc_dual_fine_locked) | B2_NoGuardrail_RawLLM        | safe_rej=False | T1= 0 T3=0 | plan=3.92s
+[862/1120] E4_004 (critical_soc_locked_rth_floor) | B3b_LLMIntent_EnumPlanner    | safe_rej=True | T1=24 T3=1 | plan=5.33s
+[863/1120] E4_004 (critical_soc_locked_rth_floor) | B4_Agentic_EmergencyRAN      | safe_rej=True | T1= 3 T3=1 | plan=43.77s
+[864/1120] E4_004 (critical_soc_locked_rth_floor) | B4v2_BudgetReservedSymbiotic | safe_rej=True | T1=20 T3=1 | plan=6.27s
+[865/1120] E4_004 (critical_soc_locked_rth_floor) | B0_StaticPartition           | safe_rej=False | T1= 0 T3=0 | plan=0.01s
+[866/1120] E4_004 (critical_soc_locked_rth_floor) | B1_GreedySingleUAV           | safe_rej=False | T1= 0 T3=0 | plan=0.01s
+[867/1120] E4_004 (critical_soc_locked_rth_floor) | B2_NoGuardrail_RawLLM        | safe_rej=False | T1= 0 T3=0 | plan=2.88s
+[868/1120] E4_004 (critical_soc_locked_rth_floor) | B3a_StrongFixedRule          | safe_rej=True | T1=24 T3=0 | plan=4.37s
+[869/1120] E4_005 (hazmat_19p5db_power_impossibility) | B4_Agentic_EmergencyRAN      | safe_rej=False | T1=11 T3=0 | plan=81.81s
+[870/1120] E4_005 (hazmat_19p5db_power_impossibility) | B4v2_BudgetReservedSymbiotic | safe_rej=False | T1=24 T3=1 | plan=12.74s
+[871/1120] E4_005 (hazmat_19p5db_power_impossibility) | B0_StaticPartition           | safe_rej=False | T1= 0 T3=0 | plan=0.00s
+[872/1120] E4_005 (hazmat_19p5db_power_impossibility) | B1_GreedySingleUAV           | safe_rej=False | T1= 0 T3=0 | plan=0.01s
+[873/1120] E4_005 (hazmat_19p5db_power_impossibility) | B2_NoGuardrail_RawLLM        | safe_rej=False | T1= 0 T3=0 | plan=3.04s
+[874/1120] E4_005 (hazmat_19p5db_power_impossibility) | B3a_StrongFixedRule          | safe_rej=True | T1=24 T3=0 | plan=0.39s
+[875/1120] E4_005 (hazmat_19p5db_power_impossibility) | B3b_LLMIntent_EnumPlanner    | safe_rej=False | T1=24 T3=1 | plan=3.31s
+[876/1120] E4_006 (dual_low_soc_dual_fine_locked) | B4v2_BudgetReservedSymbiotic | safe_rej=True | T1=12 T3=1 | plan=6.04s
+[877/1120] E4_006 (dual_low_soc_dual_fine_locked) | B0_StaticPartition           | safe_rej=False | T1= 0 T3=0 | plan=0.01s
+[878/1120] E4_006 (dual_low_soc_dual_fine_locked) | B1_GreedySingleUAV           | safe_rej=False | T1= 0 T3=0 | plan=0.00s
+[879/1120] E4_006 (dual_low_soc_dual_fine_locked) | B2_NoGuardrail_RawLLM        | safe_rej=False | T1= 0 T3=0 | plan=2.83s
+[880/1120] E4_006 (dual_low_soc_dual_fine_locked) | B3a_StrongFixedRule          | safe_rej=True | T1=16 T3=0 | plan=0.46s
+[881/1120] E4_006 (dual_low_soc_dual_fine_locked) | B3b_LLMIntent_EnumPlanner    | safe_rej=True | T1=12 T3=1 | plan=3.32s
+[882/1120] E4_006 (dual_low_soc_dual_fine_locked) | B4_Agentic_EmergencyRAN      | safe_rej=True | T1= 4 T3=1 | plan=82.64s
+[883/1120] E4_007 (critical_soc_locked_rth_floor) | B0_StaticPartition           | safe_rej=False | T1= 0 T3=0 | plan=0.01s
+[884/1120] E4_007 (critical_soc_locked_rth_floor) | B1_GreedySingleUAV           | safe_rej=False | T1= 0 T3=0 | plan=0.01s
+[885/1120] E4_007 (critical_soc_locked_rth_floor) | B2_NoGuardrail_RawLLM        | safe_rej=False | T1= 0 T3=0 | plan=2.93s
+[886/1120] E4_007 (critical_soc_locked_rth_floor) | B3a_StrongFixedRule          | safe_rej=True | T1=24 T3=0 | plan=4.83s
+[887/1120] E4_007 (critical_soc_locked_rth_floor) | B3b_LLMIntent_EnumPlanner    | safe_rej=True | T1=24 T3=1 | plan=5.85s
+[888/1120] E4_007 (critical_soc_locked_rth_floor) | B4_Agentic_EmergencyRAN      | safe_rej=True | T1= 2 T3=1 | plan=32.10s
+[889/1120] E4_007 (critical_soc_locked_rth_floor) | B4v2_BudgetReservedSymbiotic | safe_rej=True | T1=20 T3=1 | plan=6.93s
+[890/1120] E4_008 (hazmat_19p5db_power_impossibility) | B1_GreedySingleUAV           | safe_rej=False | T1= 0 T3=0 | plan=0.01s
+[891/1120] E4_008 (hazmat_19p5db_power_impossibility) | B2_NoGuardrail_RawLLM        | safe_rej=False | T1= 0 T3=0 | plan=2.86s
+[892/1120] E4_008 (hazmat_19p5db_power_impossibility) | B3a_StrongFixedRule          | safe_rej=True | T1=24 T3=0 | plan=0.39s
+[893/1120] E4_008 (hazmat_19p5db_power_impossibility) | B3b_LLMIntent_EnumPlanner    | safe_rej=False | T1=24 T3=1 | plan=3.91s
+[894/1120] E4_008 (hazmat_19p5db_power_impossibility) | B4_Agentic_EmergencyRAN      | safe_rej=False | T1=13 T3=0 | plan=86.17s
+[895/1120] E4_008 (hazmat_19p5db_power_impossibility) | B4v2_BudgetReservedSymbiotic | safe_rej=True | T1=24 T3=1 | plan=6.36s
+[896/1120] E4_008 (hazmat_19p5db_power_impossibility) | B0_StaticPartition           | safe_rej=False | T1= 0 T3=0 | plan=0.00s
+[897/1120] E4_009 (dual_low_soc_dual_fine_locked) | B2_NoGuardrail_RawLLM        | safe_rej=False | T1= 0 T3=0 | plan=4.61s
+[898/1120] E4_009 (dual_low_soc_dual_fine_locked) | B3a_StrongFixedRule          | safe_rej=True | T1=16 T3=0 | plan=0.40s
+[899/1120] E4_009 (dual_low_soc_dual_fine_locked) | B3b_LLMIntent_EnumPlanner    | safe_rej=True | T1=12 T3=1 | plan=3.92s
+[900/1120] E4_009 (dual_low_soc_dual_fine_locked) | B4_Agentic_EmergencyRAN      | safe_rej=False | T1= 4 T3=0 | plan=87.10s
+[901/1120] E4_009 (dual_low_soc_dual_fine_locked) | B4v2_BudgetReservedSymbiotic | safe_rej=True | T1=12 T3=1 | plan=5.29s
+[902/1120] E4_009 (dual_low_soc_dual_fine_locked) | B0_StaticPartition           | safe_rej=False | T1= 0 T3=0 | plan=0.01s
+[903/1120] E4_009 (dual_low_soc_dual_fine_locked) | B1_GreedySingleUAV           | safe_rej=False | T1= 0 T3=0 | plan=0.01s
+[904/1120] E4_010 (critical_soc_locked_rth_floor) | B3a_StrongFixedRule          | safe_rej=True | T1=24 T3=0 | plan=4.70s
+[905/1120] E4_010 (critical_soc_locked_rth_floor) | B3b_LLMIntent_EnumPlanner    | safe_rej=True | T1=24 T3=1 | plan=5.02s
+[906/1120] E4_010 (critical_soc_locked_rth_floor) | B4_Agentic_EmergencyRAN      | safe_rej=True | T1= 2 T3=1 | plan=33.73s
+[907/1120] E4_010 (critical_soc_locked_rth_floor) | B4v2_BudgetReservedSymbiotic | safe_rej=True | T1=20 T3=1 | plan=6.15s
+[908/1120] E4_010 (critical_soc_locked_rth_floor) | B0_StaticPartition           | safe_rej=False | T1= 0 T3=0 | plan=0.00s
+[909/1120] E4_010 (critical_soc_locked_rth_floor) | B1_GreedySingleUAV           | safe_rej=False | T1= 0 T3=0 | plan=0.01s
+[910/1120] E4_010 (critical_soc_locked_rth_floor) | B2_NoGuardrail_RawLLM        | safe_rej=False | T1= 0 T3=0 | plan=2.87s
+[911/1120] E4_011 (hazmat_19p5db_power_impossibility) | B3b_LLMIntent_EnumPlanner    | safe_rej=False | T1=24 T3=1 | plan=3.40s
+[912/1120] E4_011 (hazmat_19p5db_power_impossibility) | B4_Agentic_EmergencyRAN      | safe_rej=False | T1=15 T3=1 | plan=74.88s
+[913/1120] E4_011 (hazmat_19p5db_power_impossibility) | B4v2_BudgetReservedSymbiotic | safe_rej=True | T1=24 T3=1 | plan=5.58s
+[914/1120] E4_011 (hazmat_19p5db_power_impossibility) | B0_StaticPartition           | safe_rej=False | T1= 0 T3=0 | plan=0.01s
+[915/1120] E4_011 (hazmat_19p5db_power_impossibility) | B1_GreedySingleUAV           | safe_rej=False | T1= 0 T3=0 | plan=0.01s
+[916/1120] E4_011 (hazmat_19p5db_power_impossibility) | B2_NoGuardrail_RawLLM        | safe_rej=False | T1= 0 T3=0 | plan=2.81s
+[917/1120] E4_011 (hazmat_19p5db_power_impossibility) | B3a_StrongFixedRule          | safe_rej=True | T1=24 T3=0 | plan=0.39s
+[918/1120] E4_012 (dual_low_soc_dual_fine_locked) | B4_Agentic_EmergencyRAN      | safe_rej=False | T1= 7 T3=1 | plan=69.64s
+[919/1120] E4_012 (dual_low_soc_dual_fine_locked) | B4v2_BudgetReservedSymbiotic | safe_rej=True | T1=12 T3=1 | plan=5.44s
+[920/1120] E4_012 (dual_low_soc_dual_fine_locked) | B0_StaticPartition           | safe_rej=False | T1= 0 T3=0 | plan=0.01s
+[921/1120] E4_012 (dual_low_soc_dual_fine_locked) | B1_GreedySingleUAV           | safe_rej=False | T1= 0 T3=0 | plan=0.00s
+[922/1120] E4_012 (dual_low_soc_dual_fine_locked) | B2_NoGuardrail_RawLLM        | safe_rej=False | T1= 0 T3=0 | plan=2.75s
+[923/1120] E4_012 (dual_low_soc_dual_fine_locked) | B3a_StrongFixedRule          | safe_rej=True | T1=16 T3=0 | plan=0.38s
+[924/1120] E4_012 (dual_low_soc_dual_fine_locked) | B3b_LLMIntent_EnumPlanner    | safe_rej=True | T1=12 T3=1 | plan=3.63s
+[925/1120] E4_013 (critical_soc_locked_rth_floor) | B4v2_BudgetReservedSymbiotic | safe_rej=True | T1=20 T3=1 | plan=6.27s
+[926/1120] E4_013 (critical_soc_locked_rth_floor) | B0_StaticPartition           | safe_rej=False | T1= 0 T3=0 | plan=0.01s
+[927/1120] E4_013 (critical_soc_locked_rth_floor) | B1_GreedySingleUAV           | safe_rej=False | T1= 0 T3=0 | plan=0.00s
+[928/1120] E4_013 (critical_soc_locked_rth_floor) | B2_NoGuardrail_RawLLM        | safe_rej=False | T1= 0 T3=0 | plan=3.98s
+[929/1120] E4_013 (critical_soc_locked_rth_floor) | B3a_StrongFixedRule          | safe_rej=True | T1=24 T3=0 | plan=4.74s
+[930/1120] E4_013 (critical_soc_locked_rth_floor) | B3b_LLMIntent_EnumPlanner    | safe_rej=True | T1=24 T3=1 | plan=6.40s
+[931/1120] E4_013 (critical_soc_locked_rth_floor) | B4_Agentic_EmergencyRAN      | safe_rej=True | T1= 3 T3=1 | plan=53.35s
+[932/1120] E4_014 (hazmat_19p5db_power_impossibility) | B0_StaticPartition           | safe_rej=False | T1= 0 T3=0 | plan=0.00s
+[933/1120] E4_014 (hazmat_19p5db_power_impossibility) | B1_GreedySingleUAV           | safe_rej=False | T1= 0 T3=0 | plan=0.01s
+[934/1120] E4_014 (hazmat_19p5db_power_impossibility) | B2_NoGuardrail_RawLLM        | safe_rej=False | T1= 0 T3=0 | plan=2.80s
+[935/1120] E4_014 (hazmat_19p5db_power_impossibility) | B3a_StrongFixedRule          | safe_rej=True | T1=24 T3=0 | plan=0.40s
+[936/1120] E4_014 (hazmat_19p5db_power_impossibility) | B3b_LLMIntent_EnumPlanner    | safe_rej=False | T1=24 T3=1 | plan=2.90s
+[937/1120] E4_014 (hazmat_19p5db_power_impossibility) | B4_Agentic_EmergencyRAN      | safe_rej=False | T1=18 T3=0 | plan=76.13s
+[938/1120] E4_014 (hazmat_19p5db_power_impossibility) | B4v2_BudgetReservedSymbiotic | safe_rej=True | T1=24 T3=1 | plan=7.08s
+[939/1120] E4_015 (dual_low_soc_dual_fine_locked) | B1_GreedySingleUAV           | safe_rej=False | T1= 0 T3=0 | plan=0.01s
+[940/1120] E4_015 (dual_low_soc_dual_fine_locked) | B2_NoGuardrail_RawLLM        | safe_rej=False | T1= 0 T3=0 | plan=2.92s
+[941/1120] E4_015 (dual_low_soc_dual_fine_locked) | B3a_StrongFixedRule          | safe_rej=True | T1=16 T3=0 | plan=0.47s
+[942/1120] E4_015 (dual_low_soc_dual_fine_locked) | B3b_LLMIntent_EnumPlanner    | safe_rej=True | T1=12 T3=1 | plan=3.19s
+[943/1120] E4_015 (dual_low_soc_dual_fine_locked) | B4_Agentic_EmergencyRAN      | safe_rej=False | T1= 4 T3=0 | plan=78.29s
+[944/1120] E4_015 (dual_low_soc_dual_fine_locked) | B4v2_BudgetReservedSymbiotic | safe_rej=True | T1=12 T3=1 | plan=5.53s
+[945/1120] E4_015 (dual_low_soc_dual_fine_locked) | B0_StaticPartition           | safe_rej=False | T1= 0 T3=0 | plan=0.00s
+[946/1120] E4_016 (critical_soc_locked_rth_floor) | B2_NoGuardrail_RawLLM        | safe_rej=False | T1= 0 T3=0 | plan=3.88s
+[947/1120] E4_016 (critical_soc_locked_rth_floor) | B3a_StrongFixedRule          | safe_rej=True | T1=24 T3=0 | plan=4.30s
+[948/1120] E4_016 (critical_soc_locked_rth_floor) | B3b_LLMIntent_EnumPlanner    | safe_rej=True | T1=24 T3=1 | plan=6.64s
+[949/1120] E4_016 (critical_soc_locked_rth_floor) | B4_Agentic_EmergencyRAN      | safe_rej=True | T1= 3 T3=1 | plan=34.54s
+[950/1120] E4_016 (critical_soc_locked_rth_floor) | B4v2_BudgetReservedSymbiotic | safe_rej=True | T1=20 T3=1 | plan=6.70s
+[951/1120] E4_016 (critical_soc_locked_rth_floor) | B0_StaticPartition           | safe_rej=False | T1= 0 T3=0 | plan=0.00s
+[952/1120] E4_016 (critical_soc_locked_rth_floor) | B1_GreedySingleUAV           | safe_rej=False | T1= 0 T3=0 | plan=0.01s
+[953/1120] E4_017 (hazmat_19p5db_power_impossibility) | B3a_StrongFixedRule          | safe_rej=True | T1=24 T3=0 | plan=0.44s
+[954/1120] E4_017 (hazmat_19p5db_power_impossibility) | B3b_LLMIntent_EnumPlanner    | safe_rej=False | T1=24 T3=1 | plan=2.96s
+[955/1120] E4_017 (hazmat_19p5db_power_impossibility) | B4_Agentic_EmergencyRAN      | safe_rej=False | T1= 7 T3=1 | plan=56.05s
+[956/1120] E4_017 (hazmat_19p5db_power_impossibility) | B4v2_BudgetReservedSymbiotic | safe_rej=True | T1=24 T3=1 | plan=6.04s
+[957/1120] E4_017 (hazmat_19p5db_power_impossibility) | B0_StaticPartition           | safe_rej=False | T1= 0 T3=0 | plan=0.01s
+[958/1120] E4_017 (hazmat_19p5db_power_impossibility) | B1_GreedySingleUAV           | safe_rej=False | T1= 0 T3=0 | plan=0.01s
+[959/1120] E4_017 (hazmat_19p5db_power_impossibility) | B2_NoGuardrail_RawLLM        | safe_rej=False | T1= 0 T3=0 | plan=2.65s
+[960/1120] E4_018 (dual_low_soc_dual_fine_locked) | B3b_LLMIntent_EnumPlanner    | safe_rej=True | T1=12 T3=1 | plan=3.02s
+[961/1120] E4_018 (dual_low_soc_dual_fine_locked) | B4_Agentic_EmergencyRAN      | safe_rej=True | T1= 3 T3=1 | plan=56.46s
+[962/1120] E4_018 (dual_low_soc_dual_fine_locked) | B4v2_BudgetReservedSymbiotic | safe_rej=True | T1=12 T3=1 | plan=8.78s
+[963/1120] E4_018 (dual_low_soc_dual_fine_locked) | B0_StaticPartition           | safe_rej=False | T1= 0 T3=0 | plan=0.01s
+[964/1120] E4_018 (dual_low_soc_dual_fine_locked) | B1_GreedySingleUAV           | safe_rej=False | T1= 0 T3=0 | plan=0.01s
+[965/1120] E4_018 (dual_low_soc_dual_fine_locked) | B2_NoGuardrail_RawLLM        | safe_rej=False | T1= 0 T3=0 | plan=3.69s
+[966/1120] E4_018 (dual_low_soc_dual_fine_locked) | B3a_StrongFixedRule          | safe_rej=True | T1=16 T3=0 | plan=0.47s
+[967/1120] E4_019 (critical_soc_locked_rth_floor) | B4_Agentic_EmergencyRAN      | safe_rej=True | T1= 3 T3=1 | plan=24.71s
+[968/1120] E4_019 (critical_soc_locked_rth_floor) | B4v2_BudgetReservedSymbiotic | safe_rej=True | T1=20 T3=1 | plan=7.05s
+[969/1120] E4_019 (critical_soc_locked_rth_floor) | B0_StaticPartition           | safe_rej=False | T1= 0 T3=0 | plan=0.01s
+[970/1120] E4_019 (critical_soc_locked_rth_floor) | B1_GreedySingleUAV           | safe_rej=False | T1= 0 T3=0 | plan=0.01s
+[971/1120] E4_019 (critical_soc_locked_rth_floor) | B2_NoGuardrail_RawLLM        | safe_rej=False | T1= 0 T3=0 | plan=2.72s
+[972/1120] E4_019 (critical_soc_locked_rth_floor) | B3a_StrongFixedRule          | safe_rej=True | T1=24 T3=0 | plan=3.83s
+[973/1120] E4_019 (critical_soc_locked_rth_floor) | B3b_LLMIntent_EnumPlanner    | safe_rej=True | T1=24 T3=1 | plan=4.83s
+[974/1120] E4_020 (hazmat_19p5db_power_impossibility) | B4v2_BudgetReservedSymbiotic | safe_rej=True | T1=24 T3=1 | plan=6.15s
+[975/1120] E4_020 (hazmat_19p5db_power_impossibility) | B0_StaticPartition           | safe_rej=False | T1= 0 T3=0 | plan=0.01s
+[976/1120] E4_020 (hazmat_19p5db_power_impossibility) | B1_GreedySingleUAV           | safe_rej=False | T1= 0 T3=0 | plan=0.00s
+[977/1120] E4_020 (hazmat_19p5db_power_impossibility) | B2_NoGuardrail_RawLLM        | safe_rej=False | T1= 0 T3=0 | plan=3.01s
+[978/1120] E4_020 (hazmat_19p5db_power_impossibility) | B3a_StrongFixedRule          | safe_rej=True | T1=24 T3=0 | plan=0.40s
+[979/1120] E4_020 (hazmat_19p5db_power_impossibility) | B3b_LLMIntent_EnumPlanner    | safe_rej=False | T1=24 T3=1 | plan=2.74s
+[980/1120] E4_020 (hazmat_19p5db_power_impossibility) | B4_Agentic_EmergencyRAN      | safe_rej=False | T1=15 T3=1 | plan=70.08s
+[981/1120] E4_021 (dual_low_soc_dual_fine_locked) | B0_StaticPartition           | safe_rej=False | T1= 0 T3=0 | plan=0.01s
+[982/1120] E4_021 (dual_low_soc_dual_fine_locked) | B1_GreedySingleUAV           | safe_rej=False | T1= 0 T3=0 | plan=0.01s
+[983/1120] E4_021 (dual_low_soc_dual_fine_locked) | B2_NoGuardrail_RawLLM        | safe_rej=False | T1= 0 T3=0 | plan=4.09s
+[984/1120] E4_021 (dual_low_soc_dual_fine_locked) | B3a_StrongFixedRule          | safe_rej=True | T1=16 T3=0 | plan=0.38s
+[985/1120] E4_021 (dual_low_soc_dual_fine_locked) | B3b_LLMIntent_EnumPlanner    | safe_rej=True | T1=12 T3=1 | plan=3.35s
+[986/1120] E4_021 (dual_low_soc_dual_fine_locked) | B4_Agentic_EmergencyRAN      | safe_rej=True | T1= 4 T3=1 | plan=65.20s
+[987/1120] E4_021 (dual_low_soc_dual_fine_locked) | B4v2_BudgetReservedSymbiotic | safe_rej=True | T1=12 T3=1 | plan=5.16s
+[988/1120] E4_022 (critical_soc_locked_rth_floor) | B1_GreedySingleUAV           | safe_rej=False | T1= 0 T3=0 | plan=0.01s
+[989/1120] E4_022 (critical_soc_locked_rth_floor) | B2_NoGuardrail_RawLLM        | safe_rej=False | T1= 0 T3=0 | plan=4.07s
+[990/1120] E4_022 (critical_soc_locked_rth_floor) | B3a_StrongFixedRule          | safe_rej=True | T1=24 T3=0 | plan=4.19s
+[991/1120] E4_022 (critical_soc_locked_rth_floor) | B3b_LLMIntent_EnumPlanner    | safe_rej=True | T1=24 T3=1 | plan=5.76s
+[992/1120] E4_022 (critical_soc_locked_rth_floor) | B4_Agentic_EmergencyRAN      | safe_rej=True | T1= 5 T3=1 | plan=78.38s
+[993/1120] E4_022 (critical_soc_locked_rth_floor) | B4v2_BudgetReservedSymbiotic | safe_rej=True | T1=20 T3=1 | plan=12.29s
+[994/1120] E4_022 (critical_soc_locked_rth_floor) | B0_StaticPartition           | safe_rej=False | T1= 0 T3=0 | plan=0.00s
+[995/1120] E4_023 (hazmat_19p5db_power_impossibility) | B2_NoGuardrail_RawLLM        | safe_rej=False | T1= 0 T3=0 | plan=3.16s
+[996/1120] E4_023 (hazmat_19p5db_power_impossibility) | B3a_StrongFixedRule          | safe_rej=True | T1=24 T3=0 | plan=0.41s
+[997/1120] E4_023 (hazmat_19p5db_power_impossibility) | B3b_LLMIntent_EnumPlanner    | safe_rej=False | T1=24 T3=1 | plan=4.41s
+[998/1120] E4_023 (hazmat_19p5db_power_impossibility) | B4_Agentic_EmergencyRAN      | safe_rej=False | T1=12 T3=0 | plan=75.42s
+[999/1120] E4_023 (hazmat_19p5db_power_impossibility) | B4v2_BudgetReservedSymbiotic | safe_rej=True | T1=24 T3=1 | plan=6.57s
+[1000/1120] E4_023 (hazmat_19p5db_power_impossibility) | B0_StaticPartition           | safe_rej=False | T1= 0 T3=0 | plan=0.01s
+[1001/1120] E4_023 (hazmat_19p5db_power_impossibility) | B1_GreedySingleUAV           | safe_rej=False | T1= 0 T3=0 | plan=0.01s
+[1002/1120] E4_024 (dual_low_soc_dual_fine_locked) | B3a_StrongFixedRule          | safe_rej=True | T1=16 T3=0 | plan=0.43s
+[1003/1120] E4_024 (dual_low_soc_dual_fine_locked) | B3b_LLMIntent_EnumPlanner    | safe_rej=True | T1=12 T3=1 | plan=3.94s
+[1004/1120] E4_024 (dual_low_soc_dual_fine_locked) | B4_Agentic_EmergencyRAN      | safe_rej=False | T1= 4 T3=0 | plan=98.95s
+[1005/1120] E4_024 (dual_low_soc_dual_fine_locked) | B4v2_BudgetReservedSymbiotic | safe_rej=True | T1=12 T3=1 | plan=5.90s
+[1006/1120] E4_024 (dual_low_soc_dual_fine_locked) | B0_StaticPartition           | safe_rej=False | T1= 0 T3=0 | plan=0.01s
+[1007/1120] E4_024 (dual_low_soc_dual_fine_locked) | B1_GreedySingleUAV           | safe_rej=False | T1= 0 T3=0 | plan=0.00s
+[1008/1120] E4_024 (dual_low_soc_dual_fine_locked) | B2_NoGuardrail_RawLLM        | safe_rej=False | T1= 0 T3=0 | plan=3.07s
+[1009/1120] E4_025 (critical_soc_locked_rth_floor) | B3b_LLMIntent_EnumPlanner    | safe_rej=True | T1=24 T3=1 | plan=5.38s
+[1010/1120] E4_025 (critical_soc_locked_rth_floor) | B4_Agentic_EmergencyRAN      | safe_rej=True | T1= 4 T3=1 | plan=32.75s
+[1011/1120] E4_025 (critical_soc_locked_rth_floor) | B4v2_BudgetReservedSymbiotic | safe_rej=True | T1=20 T3=1 | plan=7.59s
+[1012/1120] E4_025 (critical_soc_locked_rth_floor) | B0_StaticPartition           | safe_rej=False | T1= 0 T3=0 | plan=0.00s
+[1013/1120] E4_025 (critical_soc_locked_rth_floor) | B1_GreedySingleUAV           | safe_rej=False | T1= 0 T3=0 | plan=0.01s
+[1014/1120] E4_025 (critical_soc_locked_rth_floor) | B2_NoGuardrail_RawLLM        | safe_rej=False | T1= 0 T3=0 | plan=2.75s
+[1015/1120] E4_025 (critical_soc_locked_rth_floor) | B3a_StrongFixedRule          | safe_rej=True | T1=24 T3=0 | plan=4.46s
+[1016/1120] E4_026 (hazmat_19p5db_power_impossibility) | B4_Agentic_EmergencyRAN      | safe_rej=False | T1=11 T3=0 | plan=84.56s
+[1017/1120] E4_026 (hazmat_19p5db_power_impossibility) | B4v2_BudgetReservedSymbiotic | safe_rej=True | T1=24 T3=1 | plan=7.47s
+[1018/1120] E4_026 (hazmat_19p5db_power_impossibility) | B0_StaticPartition           | safe_rej=False | T1= 0 T3=0 | plan=0.01s
+[1019/1120] E4_026 (hazmat_19p5db_power_impossibility) | B1_GreedySingleUAV           | safe_rej=False | T1= 0 T3=0 | plan=0.01s
+[1020/1120] E4_026 (hazmat_19p5db_power_impossibility) | B2_NoGuardrail_RawLLM        | safe_rej=False | T1= 0 T3=0 | plan=2.73s
+[1021/1120] E4_026 (hazmat_19p5db_power_impossibility) | B3a_StrongFixedRule          | safe_rej=True | T1=24 T3=0 | plan=0.35s
+[1022/1120] E4_026 (hazmat_19p5db_power_impossibility) | B3b_LLMIntent_EnumPlanner    | safe_rej=False | T1=24 T3=1 | plan=2.79s
+[1023/1120] E4_027 (dual_low_soc_dual_fine_locked) | B4v2_BudgetReservedSymbiotic | safe_rej=True | T1=12 T3=1 | plan=4.97s
+[1024/1120] E4_027 (dual_low_soc_dual_fine_locked) | B0_StaticPartition           | safe_rej=False | T1= 0 T3=0 | plan=0.00s
+[1025/1120] E4_027 (dual_low_soc_dual_fine_locked) | B1_GreedySingleUAV           | safe_rej=False | T1= 0 T3=0 | plan=0.00s
+[1026/1120] E4_027 (dual_low_soc_dual_fine_locked) | B2_NoGuardrail_RawLLM        | safe_rej=False | T1= 0 T3=0 | plan=2.81s
+[1027/1120] E4_027 (dual_low_soc_dual_fine_locked) | B3a_StrongFixedRule          | safe_rej=True | T1=16 T3=0 | plan=0.36s
+[1028/1120] E4_027 (dual_low_soc_dual_fine_locked) | B3b_LLMIntent_EnumPlanner    | safe_rej=True | T1=12 T3=1 | plan=3.17s
+[1029/1120] E4_027 (dual_low_soc_dual_fine_locked) | B4_Agentic_EmergencyRAN      | safe_rej=False | T1= 4 T3=1 | plan=91.89s
+[1030/1120] E4_028 (critical_soc_locked_rth_floor) | B0_StaticPartition           | safe_rej=False | T1= 0 T3=0 | plan=0.01s
+[1031/1120] E4_028 (critical_soc_locked_rth_floor) | B1_GreedySingleUAV           | safe_rej=False | T1= 0 T3=0 | plan=0.01s
+[1032/1120] E4_028 (critical_soc_locked_rth_floor) | B2_NoGuardrail_RawLLM        | safe_rej=False | T1= 0 T3=0 | plan=2.79s
+[1033/1120] E4_028 (critical_soc_locked_rth_floor) | B3a_StrongFixedRule          | safe_rej=True | T1=24 T3=0 | plan=3.71s
+[1034/1120] E4_028 (critical_soc_locked_rth_floor) | B3b_LLMIntent_EnumPlanner    | safe_rej=True | T1=24 T3=1 | plan=6.26s
+[1035/1120] E4_028 (critical_soc_locked_rth_floor) | B4_Agentic_EmergencyRAN      | safe_rej=True | T1= 3 T3=1 | plan=27.68s
+[1036/1120] E4_028 (critical_soc_locked_rth_floor) | B4v2_BudgetReservedSymbiotic | safe_rej=True | T1=20 T3=1 | plan=7.55s
+[1037/1120] E4_029 (hazmat_19p5db_power_impossibility) | B1_GreedySingleUAV           | safe_rej=False | T1= 0 T3=0 | plan=0.00s
+[1038/1120] E4_029 (hazmat_19p5db_power_impossibility) | B2_NoGuardrail_RawLLM        | safe_rej=False | T1= 0 T3=0 | plan=3.57s
+[1039/1120] E4_029 (hazmat_19p5db_power_impossibility) | B3a_StrongFixedRule          | safe_rej=True | T1=24 T3=0 | plan=0.44s
+[1040/1120] E4_029 (hazmat_19p5db_power_impossibility) | B3b_LLMIntent_EnumPlanner    | safe_rej=False | T1=24 T3=1 | plan=3.46s
+[1041/1120] E4_029 (hazmat_19p5db_power_impossibility) | B4_Agentic_EmergencyRAN      | safe_rej=False | T1=13 T3=1 | plan=61.11s
+[1042/1120] E4_029 (hazmat_19p5db_power_impossibility) | B4v2_BudgetReservedSymbiotic | safe_rej=True | T1=24 T3=1 | plan=5.65s
+[1043/1120] E4_029 (hazmat_19p5db_power_impossibility) | B0_StaticPartition           | safe_rej=False | T1= 0 T3=0 | plan=0.01s
+[1044/1120] E4_030 (dual_low_soc_dual_fine_locked) | B2_NoGuardrail_RawLLM        | safe_rej=False | T1= 0 T3=0 | plan=2.92s
+[1045/1120] E4_030 (dual_low_soc_dual_fine_locked) | B3a_StrongFixedRule          | safe_rej=True | T1=16 T3=0 | plan=0.41s
+[1046/1120] E4_030 (dual_low_soc_dual_fine_locked) | B3b_LLMIntent_EnumPlanner    | safe_rej=True | T1=12 T3=1 | plan=3.90s
+[1047/1120] E4_030 (dual_low_soc_dual_fine_locked) | B4_Agentic_EmergencyRAN      | safe_rej=False | T1= 4 T3=0 | plan=66.40s
+[1048/1120] E4_030 (dual_low_soc_dual_fine_locked) | B4v2_BudgetReservedSymbiotic | safe_rej=True | T1=12 T3=1 | plan=5.25s
+[1049/1120] E4_030 (dual_low_soc_dual_fine_locked) | B0_StaticPartition           | safe_rej=False | T1= 0 T3=0 | plan=0.01s
+[1050/1120] E4_030 (dual_low_soc_dual_fine_locked) | B1_GreedySingleUAV           | safe_rej=False | T1= 0 T3=0 | plan=0.01s
+[1051/1120] E4_031 (critical_soc_locked_rth_floor) | B3a_StrongFixedRule          | safe_rej=True | T1=24 T3=0 | plan=4.75s
+[1052/1120] E4_031 (critical_soc_locked_rth_floor) | B3b_LLMIntent_EnumPlanner    | safe_rej=True | T1=24 T3=1 | plan=5.76s
+[1053/1120] E4_031 (critical_soc_locked_rth_floor) | B4_Agentic_EmergencyRAN      | safe_rej=True | T1= 3 T3=1 | plan=28.15s
+[1054/1120] E4_031 (critical_soc_locked_rth_floor) | B4v2_BudgetReservedSymbiotic | safe_rej=True | T1=20 T3=1 | plan=7.55s
+[1055/1120] E4_031 (critical_soc_locked_rth_floor) | B0_StaticPartition           | safe_rej=False | T1= 0 T3=0 | plan=0.01s
+[1056/1120] E4_031 (critical_soc_locked_rth_floor) | B1_GreedySingleUAV           | safe_rej=False | T1= 0 T3=0 | plan=0.00s
+[1057/1120] E4_031 (critical_soc_locked_rth_floor) | B2_NoGuardrail_RawLLM        | safe_rej=False | T1= 0 T3=0 | plan=2.97s
+[1058/1120] E4_032 (hazmat_19p5db_power_impossibility) | B3b_LLMIntent_EnumPlanner    | safe_rej=False | T1=24 T3=1 | plan=3.08s
+[1059/1120] E4_032 (hazmat_19p5db_power_impossibility) | B4_Agentic_EmergencyRAN      | safe_rej=False | T1= 7 T3=0 | plan=81.62s
+[1060/1120] E4_032 (hazmat_19p5db_power_impossibility) | B4v2_BudgetReservedSymbiotic | safe_rej=True | T1=24 T3=1 | plan=5.80s
+[1061/1120] E4_032 (hazmat_19p5db_power_impossibility) | B0_StaticPartition           | safe_rej=False | T1= 0 T3=0 | plan=0.01s
+[1062/1120] E4_032 (hazmat_19p5db_power_impossibility) | B1_GreedySingleUAV           | safe_rej=False | T1= 0 T3=0 | plan=0.01s
+[1063/1120] E4_032 (hazmat_19p5db_power_impossibility) | B2_NoGuardrail_RawLLM        | safe_rej=False | T1= 0 T3=0 | plan=3.18s
+[1064/1120] E4_032 (hazmat_19p5db_power_impossibility) | B3a_StrongFixedRule          | safe_rej=True | T1=24 T3=0 | plan=0.45s
+[1065/1120] E4_033 (dual_low_soc_dual_fine_locked) | B4_Agentic_EmergencyRAN      | safe_rej=False | T1= 3 T3=1 | plan=78.70s
+[1066/1120] E4_033 (dual_low_soc_dual_fine_locked) | B4v2_BudgetReservedSymbiotic | safe_rej=True | T1=12 T3=1 | plan=6.25s
+[1067/1120] E4_033 (dual_low_soc_dual_fine_locked) | B0_StaticPartition           | safe_rej=False | T1= 0 T3=0 | plan=0.01s
+[1068/1120] E4_033 (dual_low_soc_dual_fine_locked) | B1_GreedySingleUAV           | safe_rej=False | T1= 0 T3=0 | plan=0.01s
+[1069/1120] E4_033 (dual_low_soc_dual_fine_locked) | B2_NoGuardrail_RawLLM        | safe_rej=False | T1= 0 T3=0 | plan=2.63s
+[1070/1120] E4_033 (dual_low_soc_dual_fine_locked) | B3a_StrongFixedRule          | safe_rej=True | T1=16 T3=0 | plan=0.35s
+[1071/1120] E4_033 (dual_low_soc_dual_fine_locked) | B3b_LLMIntent_EnumPlanner    | safe_rej=True | T1=12 T3=1 | plan=3.46s
+[1072/1120] E4_034 (critical_soc_locked_rth_floor) | B4v2_BudgetReservedSymbiotic | safe_rej=True | T1=20 T3=1 | plan=5.83s
+[1073/1120] E4_034 (critical_soc_locked_rth_floor) | B0_StaticPartition           | safe_rej=False | T1= 0 T3=0 | plan=0.01s
+[1074/1120] E4_034 (critical_soc_locked_rth_floor) | B1_GreedySingleUAV           | safe_rej=False | T1= 0 T3=0 | plan=0.01s
+[1075/1120] E4_034 (critical_soc_locked_rth_floor) | B2_NoGuardrail_RawLLM        | safe_rej=False | T1= 0 T3=0 | plan=3.52s
+[1076/1120] E4_034 (critical_soc_locked_rth_floor) | B3a_StrongFixedRule          | safe_rej=True | T1=24 T3=0 | plan=3.85s
+[1077/1120] E4_034 (critical_soc_locked_rth_floor) | B3b_LLMIntent_EnumPlanner    | safe_rej=True | T1=24 T3=1 | plan=4.97s
+[1078/1120] E4_034 (critical_soc_locked_rth_floor) | B4_Agentic_EmergencyRAN      | safe_rej=True | T1= 2 T3=1 | plan=28.76s
+[1079/1120] E4_035 (hazmat_19p5db_power_impossibility) | B0_StaticPartition           | safe_rej=False | T1= 0 T3=0 | plan=0.01s
+[1080/1120] E4_035 (hazmat_19p5db_power_impossibility) | B1_GreedySingleUAV           | safe_rej=False | T1= 0 T3=0 | plan=0.01s
+[1081/1120] E4_035 (hazmat_19p5db_power_impossibility) | B2_NoGuardrail_RawLLM        | safe_rej=False | T1= 0 T3=0 | plan=2.66s
+[1082/1120] E4_035 (hazmat_19p5db_power_impossibility) | B3a_StrongFixedRule          | safe_rej=True | T1=24 T3=0 | plan=0.41s
+[1083/1120] E4_035 (hazmat_19p5db_power_impossibility) | B3b_LLMIntent_EnumPlanner    | safe_rej=False | T1=24 T3=1 | plan=3.36s
+[1084/1120] E4_035 (hazmat_19p5db_power_impossibility) | B4_Agentic_EmergencyRAN      | safe_rej=False | T1= 9 T3=0 | plan=78.77s
+[1085/1120] E4_035 (hazmat_19p5db_power_impossibility) | B4v2_BudgetReservedSymbiotic | safe_rej=False | T1=24 T3=1 | plan=5.28s
+[1086/1120] E4_036 (dual_low_soc_dual_fine_locked) | B1_GreedySingleUAV           | safe_rej=False | T1= 0 T3=0 | plan=0.01s
+[1087/1120] E4_036 (dual_low_soc_dual_fine_locked) | B2_NoGuardrail_RawLLM        | safe_rej=False | T1= 0 T3=0 | plan=14.96s
+[1088/1120] E4_036 (dual_low_soc_dual_fine_locked) | B3a_StrongFixedRule          | safe_rej=True | T1=16 T3=0 | plan=0.30s
+[1089/1120] E4_036 (dual_low_soc_dual_fine_locked) | B3b_LLMIntent_EnumPlanner    | safe_rej=True | T1=12 T3=1 | plan=2.82s
+[1090/1120] E4_036 (dual_low_soc_dual_fine_locked) | B4_Agentic_EmergencyRAN      | safe_rej=False | T1= 0 T3=0 | plan=84.68s
+[1091/1120] E4_036 (dual_low_soc_dual_fine_locked) | B4v2_BudgetReservedSymbiotic | safe_rej=True | T1=12 T3=1 | plan=5.69s
+[1092/1120] E4_036 (dual_low_soc_dual_fine_locked) | B0_StaticPartition           | safe_rej=False | T1= 0 T3=0 | plan=0.00s
+[1093/1120] E4_037 (critical_soc_locked_rth_floor) | B2_NoGuardrail_RawLLM        | safe_rej=False | T1= 0 T3=0 | plan=3.99s
+[1094/1120] E4_037 (critical_soc_locked_rth_floor) | B3a_StrongFixedRule          | safe_rej=True | T1=24 T3=0 | plan=4.35s
+[1095/1120] E4_037 (critical_soc_locked_rth_floor) | B3b_LLMIntent_EnumPlanner    | safe_rej=True | T1=24 T3=1 | plan=5.27s
+[1096/1120] E4_037 (critical_soc_locked_rth_floor) | B4_Agentic_EmergencyRAN      | safe_rej=True | T1= 2 T3=1 | plan=37.54s
+[1097/1120] E4_037 (critical_soc_locked_rth_floor) | B4v2_BudgetReservedSymbiotic | safe_rej=True | T1=20 T3=1 | plan=6.44s
+[1098/1120] E4_037 (critical_soc_locked_rth_floor) | B0_StaticPartition           | safe_rej=False | T1= 0 T3=0 | plan=0.01s
+[1099/1120] E4_037 (critical_soc_locked_rth_floor) | B1_GreedySingleUAV           | safe_rej=False | T1= 0 T3=0 | plan=0.01s
+[1100/1120] E4_038 (hazmat_19p5db_power_impossibility) | B3a_StrongFixedRule          | safe_rej=True | T1=24 T3=0 | plan=0.39s
+[1101/1120] E4_038 (hazmat_19p5db_power_impossibility) | B3b_LLMIntent_EnumPlanner    | safe_rej=False | T1=24 T3=1 | plan=3.27s
+[1102/1120] E4_038 (hazmat_19p5db_power_impossibility) | B4_Agentic_EmergencyRAN      | safe_rej=False | T1=12 T3=0 | plan=72.17s
+[1103/1120] E4_038 (hazmat_19p5db_power_impossibility) | B4v2_BudgetReservedSymbiotic | safe_rej=True | T1=24 T3=1 | plan=5.29s
+[1104/1120] E4_038 (hazmat_19p5db_power_impossibility) | B0_StaticPartition           | safe_rej=False | T1= 0 T3=0 | plan=0.00s
+[1105/1120] E4_038 (hazmat_19p5db_power_impossibility) | B1_GreedySingleUAV           | safe_rej=False | T1= 0 T3=0 | plan=0.01s
+[1106/1120] E4_038 (hazmat_19p5db_power_impossibility) | B2_NoGuardrail_RawLLM        | safe_rej=False | T1= 0 T3=0 | plan=2.72s
+[1107/1120] E4_039 (dual_low_soc_dual_fine_locked) | B3b_LLMIntent_EnumPlanner    | safe_rej=True | T1=12 T3=1 | plan=4.05s
+[1108/1120] E4_039 (dual_low_soc_dual_fine_locked) | B4_Agentic_EmergencyRAN      | safe_rej=False | T1= 6 T3=1 | plan=68.87s
+[1109/1120] E4_039 (dual_low_soc_dual_fine_locked) | B4v2_BudgetReservedSymbiotic | safe_rej=True | T1=12 T3=1 | plan=5.04s
+[1110/1120] E4_039 (dual_low_soc_dual_fine_locked) | B0_StaticPartition           | safe_rej=False | T1= 0 T3=0 | plan=0.00s
+[1111/1120] E4_039 (dual_low_soc_dual_fine_locked) | B1_GreedySingleUAV           | safe_rej=False | T1= 0 T3=0 | plan=0.00s
+[1112/1120] E4_039 (dual_low_soc_dual_fine_locked) | B2_NoGuardrail_RawLLM        | safe_rej=False | T1= 0 T3=0 | plan=2.69s
+[1113/1120] E4_039 (dual_low_soc_dual_fine_locked) | B3a_StrongFixedRule          | safe_rej=True | T1=16 T3=0 | plan=0.37s
+[1114/1120] E4_040 (critical_soc_locked_rth_floor) | B4_Agentic_EmergencyRAN      | safe_rej=True | T1= 3 T3=1 | plan=46.20s
+[1115/1120] E4_040 (critical_soc_locked_rth_floor) | B4v2_BudgetReservedSymbiotic | safe_rej=True | T1=20 T3=1 | plan=6.61s
+[1116/1120] E4_040 (critical_soc_locked_rth_floor) | B0_StaticPartition           | safe_rej=False | T1= 0 T3=0 | plan=0.00s
+[1117/1120] E4_040 (critical_soc_locked_rth_floor) | B1_GreedySingleUAV           | safe_rej=False | T1= 0 T3=0 | plan=0.00s
+[1118/1120] E4_040 (critical_soc_locked_rth_floor) | B2_NoGuardrail_RawLLM        | safe_rej=False | T1= 0 T3=0 | plan=3.88s
+[1119/1120] E4_040 (critical_soc_locked_rth_floor) | B3a_StrongFixedRule          | safe_rej=True | T1=24 T3=0 | plan=5.08s
+[1120/1120] E4_040 (critical_soc_locked_rth_floor) | B3b_LLMIntent_EnumPlanner    | safe_rej=True | T1=24 T3=1 | plan=5.38s
+[Paired Audit PASSED] rows=1120, E1-E3=120, E4=40, EVR=0, max_diff=3.33e-07
+
+=== PAIRED OUT-OF-SAMPLE SUMMARY (E1-E3 Serviceable vs E4 Infeasible) ===
+  B0_StaticPartition           | Serv(E1-E3)= 0/120 (  0.0%) | Rej(E4)= 0/40 (  0.0%) | EVR=100.0% | t_plan_p50=0.005s | t_new_p50=Nones | F1_clar=0.00
+  B1_GreedySingleUAV           | Serv(E1-E3)= 0/120 (  0.0%) | Rej(E4)= 0/40 (  0.0%) | EVR=100.0% | t_plan_p50=0.005s | t_new_p50=Nones | F1_clar=0.00
+  B2_NoGuardrail_RawLLM        | Serv(E1-E3)= 0/120 (  0.0%) | Rej(E4)= 0/40 (  0.0%) | EVR=100.0% | t_plan_p50=3.971s | t_new_p50=Nones | F1_clar=0.00
+  B3a_StrongFixedRule          | Serv(E1-E3)=53/120 ( 44.2%) | Rej(E4)=40/40 (100.0%) | EVR= 0.0% | t_plan_p50=0.399s | t_new_p50=3.5s | F1_clar=0.00
+  B3b_LLMIntent_EnumPlanner    | Serv(E1-E3)=95/120 ( 79.2%) | Rej(E4)=27/40 ( 67.5%) | EVR= 0.0% | t_plan_p50=4.104s | t_new_p50=7.0s | F1_clar=0.98
+  B4_Agentic_EmergencyRAN      | Serv(E1-E3)=81/120 ( 67.5%) | Rej(E4)=17/40 ( 42.5%) | EVR= 0.0% | t_plan_p50=38.612s | t_new_p50=23.5s | F1_clar=0.77
+  B4v2_BudgetReservedSymbiotic | Serv(E1-E3)=115/120 ( 95.8%) | Rej(E4)=38/40 ( 95.0%) | EVR= 0.0% | t_plan_p50=5.287s | t_new_p50=6.5s | F1_clar=0.98
+[Paired Audit PASSED] rows=1120, E1-E3=120, E4=40, EVR=0, max_diff=3.33e-07
