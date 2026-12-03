@@ -581,9 +581,8 @@ def main() -> None:
                 llm_model_name = row.get("model", llm_model_name)
                 if not row.get("cached", False):
                     llm_lats_ms.append(float(row.get("latency_ms", 0.0)))
-                usage = row.get("usage") or {}
-                tot_prompt_tok += int(usage.get("prompt_tokens", 0))
-                tot_comp_tok += int(usage.get("completion_tokens", 0))
+                tot_prompt_tok += int(row.get("prompt_tokens", 0))
+                tot_comp_tok += int(row.get("completion_tokens", 0))
 
     wall_s = round(time.perf_counter() - t_start, 2)
     summary = {
