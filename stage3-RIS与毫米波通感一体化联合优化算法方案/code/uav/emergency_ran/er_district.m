@@ -611,6 +611,22 @@ collision_violation = false;
 rth_energy_violation = false;
 runtime_ris_conflict = ris_conflict;
 
+% Map each UAV's initial RIS to its post-dispatch successor UAV (0 if none) so ALL retiring
+% UAVs perform Make-Before-Break hold until their own RIS successor arrives!
+successor_uav_for_init = zeros(M, 1);
+for m = 1:M
+    ir_ris = init_roles(m).ris_idx;
+    if ir_ris > 0 && ~strcmp(init_roles(m).mode, 'rth') && ~strcmp(init_roles(m).mode, 'idle')
+        for m2 = 1:M
+            if post_roles(m2).ris_idx == ir_ris && ~strcmp(post_roles(m2).mode, 'rth') && ~strcmp(post_roles(m2).mode, 'idle')
+                successor_uav_for_init(m) = m2;
+                break;
+            end
+        end
+    end
+end
+role_handover_done = (successor_uav_for_init == 0) | (successor_uav_for_init == (1:M).');
+
 t_old_last_service_s = nan;
 t_new_arrive_s = nan;
 t_ris_handover_s = nan;
@@ -659,9 +675,9 @@ for k = 1:n_ticks
             % Post-dispatch active
             pr = post_roles(m);
             if strcmp(pr.mode, 'rth')
-                % Make-Before-Break hold: incumbent holds station until relay arrives OR RTH reserve limit!
+                % Make-Before-Break hold: incumbent holds station until its own RIS successor arrives OR RTH reserve limit!
                 must_leave_now = (uav_energy_kj(m) <= e_need_rth + dt * e_hov_per_s + 1e-6);
-                hold_for_relay = isfield(pr, 'hold_until_handover') && logical(pr.hold_until_handover) && ~handover_done;
+                hold_for_relay = isfield(pr, 'hold_until_handover') && logical(pr.hold_until_handover) && ~role_handover_done(m);
                 if hold_for_relay && ~must_leave_now && ~uav_departed_rth(m)
                     goals_now(m, :) = double(init_roles(m).goal_pos(:).');
                 else
@@ -747,8 +763,14 @@ for k = 1:n_ticks
         if ~handover_done && relay_uav > 0 && uav_arrived_goal(relay_uav)
             handover_done = true;
             t_ris_handover_s = t;
-            if incumbent_uav > 0 && strcmp(post_roles(incumbent_uav).mode, 'rth')
-                uav_departed_rth(incumbent_uav) = true;
+        end
+        for m = 1:M
+            suc_m = successor_uav_for_init(m);
+            if ~role_handover_done(m) && suc_m > 0 && uav_arrived_goal(suc_m)
+                role_handover_done(m) = true;
+                if strcmp(post_roles(m).mode, 'rth')
+                    uav_departed_rth(m) = true;
+                end
             end
         end
     end
@@ -781,16 +803,24 @@ for k = 1:n_ticks
         else
             pr = post_roles(m);
             if strcmp(pr.mode, 'rth')
-                % Incumbent still hovering on hold before handover continues serving!
-                if ~uav_departed_rth(m) && ~handover_done && ~isempty(init_evals{m})
+                % Incumbent still hovering on hold before its successor handover continues serving!
+                if ~uav_departed_rth(m) && ~role_handover_done(m) && ~isempty(init_evals{m})
                     active_role = init_roles(m);
                     ev_m = init_evals{m};
                 end
             elseif ~strcmp(pr.mode, 'idle')
                 % Active only once arrived at assigned hover station!
                 if uav_arrived_goal(m)
-                    % If this UAV needs primary RIS, wait until handover_done
-                    if pr.ris_idx ~= primary_ris_idx || handover_done
+                    % Wait until any holding retiring UAV on the same RIS has handed over
+                    ris_busy_by_retiring = false;
+                    if pr.ris_idx > 0
+                        for m0 = 1:M
+                            if m0 ~= m && strcmp(post_roles(m0).mode, 'rth') && init_roles(m0).ris_idx == pr.ris_idx && ~role_handover_done(m0) && ~uav_departed_rth(m0)
+                                ris_busy_by_retiring = true;
+                            end
+                        end
+                    end
+                    if ~ris_busy_by_retiring && (pr.ris_idx ~= primary_ris_idx || handover_done)
                         active_role = pr;
                         ev_m = post_evals{m};
                     end
@@ -903,6 +933,37 @@ min_cmd_post = -inf;
 if any(post_mask)
     min_cmd_post = min(cmd_sinr_trace_db(post_mask));
 end
+
+% Collect post-handover steady-state user SINR coverage & active fine-sensing targets
+all_uid_list = {incident.users.id};
+n_users_all = numel(all_uid_list);
+post_user_best_sinr = -inf(1, n_users_all);
+post_served_users = {};
+post_fine_targets = {};
+for m = 1:M
+    pr = post_roles(m);
+    ev_p = post_evals{m};
+    if ~strcmp(pr.mode, 'rth') && ~strcmp(pr.mode, 'idle') && uav_arrived_goal(m) && ...
+            ~isempty(ev_p) && ev_p.feasible && ~runtime_ris_conflict
+        for ku = 1:numel(pr.user_ids)
+            iu = find(strcmp(all_uid_list, pr.user_ids{ku}), 1);
+            if ~isempty(iu)
+                post_user_best_sinr(iu) = max(post_user_best_sinr(iu), ev_p.sinr_db_vec(ku));
+            end
+        end
+        if strcmp(pr.sensing_mode, 'fine') && ev_p.det_feasible && ~isempty(pr.target_id)
+            if ~ismember(pr.target_id, post_fine_targets)
+                post_fine_targets{end+1} = pr.target_id; %#ok<AGROW>
+            end
+        end
+    end
+end
+for iu = 1:n_users_all
+    if isfinite(post_user_best_sinr(iu))
+        post_served_users{end+1} = all_uid_list{iu}; %#ok<AGROW>
+    end
+end
+
 mid_tick_idx = min(n_ticks, max(1, round(plan_delay_s / dt) + 1));
 
 tl = struct( ...
@@ -920,6 +981,10 @@ tl = struct( ...
     'min_dist_time_s', min_dist_time_s, ...
     'final_soc_pct', soc_trace_pct(end, :), ...
     'min_cmd_sinr_post_db', min_cmd_post, ...
+    'post_user_ids', {all_uid_list}, ...
+    'post_user_sinr_db', round(post_user_best_sinr, 2), ...
+    'post_served_users', {post_served_users}, ...
+    'post_fine_targets', {post_fine_targets}, ...
     'violations', struct( ...
         'any_violation', logical(any_safety_violation), ...
         'illegal_airspace', logical(illegal_airspace), ...

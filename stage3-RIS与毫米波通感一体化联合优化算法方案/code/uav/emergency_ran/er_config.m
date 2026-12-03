@@ -18,11 +18,11 @@ this_dir = fileparts(mfilename('fullpath'));
 uav_dir = fileparts(this_dir);
 nlos_dir = fullfile(uav_dir, 'nlos_crb');
 ar_dir = fullfile(uav_dir, 'agentic_ran');
-stage3_dir = fileparts(fileparts(uav_dir));
+code_dir = fileparts(uav_dir);
 
 if isempty(which('nc_config')), addpath(nlos_dir); end
 if isempty(which('ar_config')), addpath(ar_dir); end
-if isempty(which('coarse_array_angles')), addpath(stage3_dir); end
+if isempty(which('coarse_array_angles')), addpath(code_dir); end
 
 dcfg = struct();
 dcfg.profile = profile;
@@ -68,9 +68,9 @@ dcfg.uav_hover_power_w = 185.0;                       % Hover propulsion + ISAC 
 dcfg.battery_cap_kj = 100.0;                          % Mission-allocated usable pack (100 kJ = 100% SOC)
 dcfg.rth_soc_floor_pct = 20.0;                        % Default mandatory RTH reserve at pad (20% = 20.0 kJ)
 dcfg.rth_pad_pos = [ ...
-    -17.0, -88.0, 15.0; ... % Pad-1 (South-West low-lane recovery pad)
-     -2.5, -88.0, 23.5; ... % Pad-2 (South-East high-lane recovery pad, >=13.4 m 3D clearance from West stations)
-     -6.5,  94.0, 19.0  ... % Pad-3 (North recovery pad)
+     -2.1, -101.0, 23.8; ... % Pad-1 (South-East far high-lane recovery pad, >=12.7 m 3D clearance from West stations)
+     -2.5,  -88.0, 23.5; ... % Pad-2 (South-East near high-lane recovery pad, >=13.4 m 3D clearance from West stations)
+    -17.9,   96.0, 23.9  ... % Pad-3 (North-West high-lane recovery pad, >=12.6 m 3D clearance from East/North stations)
 ];
 
 % ---- 4. Full-Band TDM Resource & Timeline Ledger Parameters ----
@@ -120,6 +120,6 @@ cands.West = struct( ...
     'pos',        {[-13.5; -45.5; 15.0],     [-14.5; -48.0; 17.5],    [-12.5; -54.0; 16.5],    [-13.5; -18.5; 15.0]} );
 
 cands.Standby = struct( ...
-    'station_id', {'S_north_wait',           'S_mid_west',            'S_south_pad1',          'S_south_pad2'}, ...
-    'pos',        {[-6.5;   42.0; 19.0],     [-15.5; -32.0; 21.0],    [-17.0; -88.0; 15.0],    [-2.5;  -88.0; 23.5]} );
+    'station_id', {'S_north_wait',           'S_mid_west',            'S_south_pad1',          'S_south_pad2',          'S_north_pad3'}, ...
+    'pos',        {[-6.5;   42.0; 19.0],     [-15.5; -32.0; 21.0],    [-2.1; -101.0; 23.8],    [-2.5;  -88.0; 23.5],    [-17.9;  96.0; 23.9]} );
 end

@@ -120,6 +120,7 @@ class AuthorizedEnvelope:
     })
     required_fine_targets: List[str] = field(default_factory=lambda: ["T-East"])
     allowed_coarse_targets: List[str] = field(default_factory=lambda: ["T-North", "T-West"])
+    required_users: List[str] = field(default_factory=lambda: ["U-CMD"])
 
 
 @dataclass
@@ -207,6 +208,7 @@ class FleetGuardrail:
         used_ris: List[int] = []
         active_hover_positions: List[Tuple[str, List[float]]] = []
         served_fine_targets: List[str] = []
+        served_active_users: List[str] = []
         cmd_max_gamma = -1e9
 
         for idx, r in enumerate(roles):
@@ -277,6 +279,8 @@ class FleetGuardrail:
                         if g_val < min_g - 1e-6:
                             return False, f"unauthorized_sinr_drop_{u_name}:{g_val}<{min_g}", None
                 for u_name, g_val in zip(uids, g_f):
+                    if u_name not in served_active_users:
+                        served_active_users.append(u_name)
                     if u_name == "U-CMD":
                         cmd_max_gamma = max(cmd_max_gamma, g_val)
                 if sens_mode != "off":
@@ -315,6 +319,9 @@ class FleetGuardrail:
             min_cmd = self.state.envelope.min_gamma_db_by_user.get("U-CMD", 13.0)
             if cmd_max_gamma < min_cmd - 1e-6:
                 return False, "u_cmd_not_served_by_any_active_uav", None
+            for req_u in self.state.envelope.required_users:
+                if req_u not in served_active_users:
+                    return False, f"required_user_unserved:{req_u}", None
             for req_t in self.state.envelope.required_fine_targets:
                 if req_t not in self.state.envelope.allowed_coarse_targets and req_t not in served_fine_targets:
                     return False, f"required_fine_target_unserved:{req_t}", None
@@ -540,8 +547,9 @@ def build_default_station_lookup() -> Dict[str, List[float]]:
         "W_north_tether": [-13.5, -18.5, 15.0],
         "S_north_wait":   [-6.5,   42.0, 19.0],
         "S_mid_west":     [-15.5, -32.0, 21.0],
-        "S_south_pad1":   [-17.0, -88.0, 15.0],
+        "S_south_pad1":   [-2.1, -101.0, 23.8],
         "S_south_pad2":   [-2.5,  -88.0, 23.5],
+        "S_north_pad3":   [-17.9,  96.0, 23.9],
     }
 
 
