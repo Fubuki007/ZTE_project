@@ -1,0 +1,101 @@
+{
+  "release": "9d97592f9adbb6e319dbfd46bbee8e1932963952",
+  "unique_incidents": 40,
+  "unique_incident_policy_pairs": 240,
+  "sample_files": 40,
+  "certificate_ids": 40,
+  "successes_checked": 58,
+  "successful_timeline_exceptions": [
+    [
+      "E2_001",
+      "B3b_LLMIntent_EnumPlanner",
+      [
+        null,
+        0,
+        0,
+        8
+      ]
+    ],
+    [
+      "E2_001",
+      "B4_Agentic_EmergencyRAN",
+      [
+        null,
+        0,
+        0,
+        20
+      ]
+    ],
+    [
+      "E2_004",
+      "B3b_LLMIntent_EnumPlanner",
+      [
+        null,
+        0,
+        0,
+        5.5
+      ]
+    ],
+    [
+      "E2_004",
+      "B4_Agentic_EmergencyRAN",
+      [
+        null,
+        0,
+        0,
+        36.5
+      ]
+    ],
+    [
+      "E2_007",
+      "B3b_LLMIntent_EnumPlanner",
+      [
+        null,
+        0,
+        0,
+        4.5
+      ]
+    ],
+    [
+      "E2_007",
+      "B4_Agentic_EmergencyRAN",
+      [
+        null,
+        0,
+        0,
+        23
+      ]
+    ],
+    [
+      "E2_010",
+      "B3b_LLMIntent_EnumPlanner",
+      [
+        null,
+        0,
+        0,
+        5
+      ]
+    ],
+    [
+      "E2_010",
+      "B4_Agentic_EmergencyRAN",
+      [
+        null,
+        0,
+        0,
+        28.5
+      ]
+    ]
+  ],
+  "verified_llm_usage": {
+    "live_api_calls": 337,
+    "total_prompt_tokens": 1911544,
+    "total_completion_tokens": 167348,
+    "source": "Top-level token fields in per-worker live response traces"
+  },
+  "timeline_interpretation": {
+    "complete_four_event_timelines": 50,
+    "same_uav_continuation_on_primary_ris": 8,
+    "explanation": "For E2 escalate_west_fine, the primary RIS retains its incumbent UAV. The simulator initializes arrival and handover at 0 and leaves the outgoing UAV final-service timestamp null. These are service upgrades, not inter-UAV handovers."
+  }
+}

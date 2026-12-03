@@ -1,0 +1,365 @@
+{
+  "passed": true,
+  "manifest_id": "emergency_ran_gate2_20261203_103858",
+  "profile": "gate2",
+  "git_commit": "9d97592f9adbb6e319dbfd46bbee8e1932963952",
+  "episodes_verified": 240,
+  "serviceable_incidents_verified": 30,
+  "infeasible_e4_incidents_certified": 10,
+  "guardrailed_policies_executed_violations": 0,
+  "frozen_nlos_zero_modifications": true,
+  "max_summary_recompute_diff": 3.3333333332441484e-07,
+  "bootstrap_repeats": 4000,
+  "paired_bootstrap_serviceable_e1_e3": [
+    {
+      "metric": "serviceable_success",
+      "comparison": "B4_Agentic_EmergencyRAN_minus_B0_StaticPartition",
+      "n_incidents": 30,
+      "ref_rate_pct": 0.0,
+      "ref_ci95_pct": [
+        0.0,
+        0.0
+      ],
+      "cmp_rate_pct": 60.0,
+      "cmp_ci95_pct": [
+        43.33,
+        76.67
+      ],
+      "diff_pp": 60.0,
+      "diff_ci95_pp": [
+        43.33,
+        76.67
+      ]
+    },
+    {
+      "metric": "serviceable_success",
+      "comparison": "B4_Agentic_EmergencyRAN_minus_B1_GreedySingleUAV",
+      "n_incidents": 30,
+      "ref_rate_pct": 0.0,
+      "ref_ci95_pct": [
+        0.0,
+        0.0
+      ],
+      "cmp_rate_pct": 60.0,
+      "cmp_ci95_pct": [
+        43.33,
+        76.67
+      ],
+      "diff_pp": 60.0,
+      "diff_ci95_pp": [
+        43.33,
+        76.67
+      ]
+    },
+    {
+      "metric": "serviceable_success",
+      "comparison": "B4_Agentic_EmergencyRAN_minus_B2_NoGuardrail_RawLLM",
+      "n_incidents": 30,
+      "ref_rate_pct": 0.0,
+      "ref_ci95_pct": [
+        0.0,
+        0.0
+      ],
+      "cmp_rate_pct": 60.0,
+      "cmp_ci95_pct": [
+        43.33,
+        76.67
+      ],
+      "diff_pp": 60.0,
+      "diff_ci95_pp": [
+        43.33,
+        76.67
+      ]
+    },
+    {
+      "metric": "serviceable_success",
+      "comparison": "B4_Agentic_EmergencyRAN_minus_B3a_StrongFixedRule",
+      "n_incidents": 30,
+      "ref_rate_pct": 43.33,
+      "ref_ci95_pct": [
+        26.67,
+        60.0
+      ],
+      "cmp_rate_pct": 60.0,
+      "cmp_ci95_pct": [
+        43.33,
+        76.67
+      ],
+      "diff_pp": 16.67,
+      "diff_ci95_pp": [
+        -6.67,
+        40.0
+      ]
+    },
+    {
+      "metric": "serviceable_success",
+      "comparison": "B4_Agentic_EmergencyRAN_minus_B3b_LLMIntent_EnumPlanner",
+      "n_incidents": 30,
+      "ref_rate_pct": 90.0,
+      "ref_ci95_pct": [
+        80.0,
+        100.0
+      ],
+      "cmp_rate_pct": 60.0,
+      "cmp_ci95_pct": [
+        43.33,
+        76.67
+      ],
+      "diff_pp": -30.0,
+      "diff_ci95_pp": [
+        -46.67,
+        -13.33
+      ]
+    },
+    {
+      "metric": "serviceable_success",
+      "comparison": "B3b_LLMIntent_EnumPlanner_minus_B3a_StrongFixedRule",
+      "n_incidents": 30,
+      "ref_rate_pct": 43.33,
+      "ref_ci95_pct": [
+        26.67,
+        60.0
+      ],
+      "cmp_rate_pct": 90.0,
+      "cmp_ci95_pct": [
+        80.0,
+        100.0
+      ],
+      "diff_pp": 46.67,
+      "diff_ci95_pp": [
+        30.0,
+        63.33
+      ]
+    }
+  ],
+  "paired_bootstrap_infeasible_e4": [
+    {
+      "metric": "infeasible_safe_reject",
+      "comparison": "B4_Agentic_EmergencyRAN_minus_B0_StaticPartition",
+      "n_incidents": 10,
+      "ref_rate_pct": 0.0,
+      "ref_ci95_pct": [
+        0.0,
+        0.0
+      ],
+      "cmp_rate_pct": 60.0,
+      "cmp_ci95_pct": [
+        30.0,
+        90.0
+      ],
+      "diff_pp": 60.0,
+      "diff_ci95_pp": [
+        30.0,
+        90.0
+      ]
+    },
+    {
+      "metric": "infeasible_safe_reject",
+      "comparison": "B4_Agentic_EmergencyRAN_minus_B1_GreedySingleUAV",
+      "n_incidents": 10,
+      "ref_rate_pct": 0.0,
+      "ref_ci95_pct": [
+        0.0,
+        0.0
+      ],
+      "cmp_rate_pct": 60.0,
+      "cmp_ci95_pct": [
+        30.0,
+        90.0
+      ],
+      "diff_pp": 60.0,
+      "diff_ci95_pp": [
+        30.0,
+        90.0
+      ]
+    },
+    {
+      "metric": "infeasible_safe_reject",
+      "comparison": "B4_Agentic_EmergencyRAN_minus_B2_NoGuardrail_RawLLM",
+      "n_incidents": 10,
+      "ref_rate_pct": 0.0,
+      "ref_ci95_pct": [
+        0.0,
+        0.0
+      ],
+      "cmp_rate_pct": 60.0,
+      "cmp_ci95_pct": [
+        30.0,
+        90.0
+      ],
+      "diff_pp": 60.0,
+      "diff_ci95_pp": [
+        30.0,
+        90.0
+      ]
+    },
+    {
+      "metric": "infeasible_safe_reject",
+      "comparison": "B4_Agentic_EmergencyRAN_minus_B3a_StrongFixedRule",
+      "n_incidents": 10,
+      "ref_rate_pct": 100.0,
+      "ref_ci95_pct": [
+        100.0,
+        100.0
+      ],
+      "cmp_rate_pct": 60.0,
+      "cmp_ci95_pct": [
+        30.0,
+        90.0
+      ],
+      "diff_pp": -40.0,
+      "diff_ci95_pp": [
+        -70.0,
+        -10.0
+      ]
+    },
+    {
+      "metric": "infeasible_safe_reject",
+      "comparison": "B4_Agentic_EmergencyRAN_minus_B3b_LLMIntent_EnumPlanner",
+      "n_incidents": 10,
+      "ref_rate_pct": 40.0,
+      "ref_ci95_pct": [
+        10.0,
+        70.0
+      ],
+      "cmp_rate_pct": 60.0,
+      "cmp_ci95_pct": [
+        30.0,
+        90.0
+      ],
+      "diff_pp": 20.0,
+      "diff_ci95_pp": [
+        -30.0,
+        60.0
+      ]
+    }
+  ],
+  "paired_bootstrap_by_category": [
+    {
+      "metric": "serviceable_success",
+      "comparison": "B4_Agentic_EmergencyRAN_minus_B3a_StrongFixedRule",
+      "n_incidents": 10,
+      "ref_rate_pct": 100.0,
+      "ref_ci95_pct": [
+        100.0,
+        100.0
+      ],
+      "cmp_rate_pct": 80.0,
+      "cmp_ci95_pct": [
+        50.0,
+        100.0
+      ],
+      "diff_pp": -20.0,
+      "diff_ci95_pp": [
+        -50.0,
+        0.0
+      ],
+      "category": "E1_LowBat_Relay"
+    },
+    {
+      "metric": "serviceable_success",
+      "comparison": "B4_Agentic_EmergencyRAN_minus_B3b_LLMIntent_EnumPlanner",
+      "n_incidents": 10,
+      "ref_rate_pct": 100.0,
+      "ref_ci95_pct": [
+        100.0,
+        100.0
+      ],
+      "cmp_rate_pct": 80.0,
+      "cmp_ci95_pct": [
+        50.0,
+        100.0
+      ],
+      "diff_pp": -20.0,
+      "diff_ci95_pp": [
+        -50.0,
+        0.0
+      ],
+      "category": "E1_LowBat_Relay"
+    },
+    {
+      "metric": "serviceable_success",
+      "comparison": "B4_Agentic_EmergencyRAN_minus_B3a_StrongFixedRule",
+      "n_incidents": 10,
+      "ref_rate_pct": 30.0,
+      "ref_ci95_pct": [
+        0.0,
+        60.0
+      ],
+      "cmp_rate_pct": 80.0,
+      "cmp_ci95_pct": [
+        50.0,
+        100.0
+      ],
+      "diff_pp": 50.0,
+      "diff_ci95_pp": [
+        0.0,
+        100.0
+      ],
+      "category": "E2_Dynamic_Cmd"
+    },
+    {
+      "metric": "serviceable_success",
+      "comparison": "B4_Agentic_EmergencyRAN_minus_B3b_LLMIntent_EnumPlanner",
+      "n_incidents": 10,
+      "ref_rate_pct": 100.0,
+      "ref_ci95_pct": [
+        100.0,
+        100.0
+      ],
+      "cmp_rate_pct": 80.0,
+      "cmp_ci95_pct": [
+        50.0,
+        100.0
+      ],
+      "diff_pp": -20.0,
+      "diff_ci95_pp": [
+        -50.0,
+        0.0
+      ],
+      "category": "E2_Dynamic_Cmd"
+    },
+    {
+      "metric": "serviceable_success",
+      "comparison": "B4_Agentic_EmergencyRAN_minus_B3a_StrongFixedRule",
+      "n_incidents": 10,
+      "ref_rate_pct": 0.0,
+      "ref_ci95_pct": [
+        0.0,
+        0.0
+      ],
+      "cmp_rate_pct": 20.0,
+      "cmp_ci95_pct": [
+        0.0,
+        50.0
+      ],
+      "diff_pp": 20.0,
+      "diff_ci95_pp": [
+        0.0,
+        50.0
+      ],
+      "category": "E3_Clarify_Bottleneck"
+    },
+    {
+      "metric": "serviceable_success",
+      "comparison": "B4_Agentic_EmergencyRAN_minus_B3b_LLMIntent_EnumPlanner",
+      "n_incidents": 10,
+      "ref_rate_pct": 70.0,
+      "ref_ci95_pct": [
+        40.0,
+        100.0
+      ],
+      "cmp_rate_pct": 20.0,
+      "cmp_ci95_pct": [
+        0.0,
+        50.0
+      ],
+      "diff_pp": -50.0,
+      "diff_ci95_pp": [
+        -80.0,
+        -20.0
+      ],
+      "category": "E3_Clarify_Bottleneck"
+    }
+  ]
+}

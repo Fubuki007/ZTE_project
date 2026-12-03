@@ -1,0 +1,43 @@
+{
+  "id": "emergency_ran_gate2_20261203_103858",
+  "scenario": "Scenario_A_Urban_Emergency_3UAV_3RIS_v3.1",
+  "profile": "gate2",
+  "git_commit": "9d97592f9adbb6e319dbfd46bbee8e1932963952",
+  "base_seed": 20261203,
+  "max_t1_evals": 24,
+  "workers": 1,
+  "total_incidents": 40,
+  "total_serviceable_incidents_e1_e3": 30,
+  "total_infeasible_incidents_e4": 10,
+  "total_episodes": 240,
+  "policies": [
+    "B0_StaticPartition",
+    "B1_GreedySingleUAV",
+    "B2_NoGuardrail_RawLLM",
+    "B3a_StrongFixedRule",
+    "B3b_LLMIntent_EnumPlanner",
+    "B4_Agentic_EmergencyRAN"
+  ],
+  "categories": [
+    "E1_LowBat_Relay",
+    "E2_Dynamic_Cmd",
+    "E3_Clarify_Bottleneck",
+    "E4_Hard_Conflict"
+  ],
+  "phy_parameters": {
+    "fc_ghz": 28.0,
+    "subcarriers": 12672,
+    "bandwidth_ghz": 1.52064,
+    "tx_antennas": 16,
+    "rx_antennas": 64,
+    "ris_elements_per_panel": 1024,
+    "ris_bits": 2,
+    "symbols_per_cpi": 512,
+    "tdm_superframe_ms": 20.0,
+    "timeline_horizon_s": 60.0,
+    "timeline_dt_s": 0.5,
+    "collision_substep_s": 0.1,
+    "min_uav_sep_m": 12.0
+  },
+  "started_at": "2026-12-03T10:38:58.372922"
+}

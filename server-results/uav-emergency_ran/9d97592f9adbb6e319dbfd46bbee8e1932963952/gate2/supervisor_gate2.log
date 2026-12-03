@@ -1,0 +1,56 @@
+[2026-12-03T10:38:58+08:00] Starting run_er_benchmark.py profile=gate2 workers=1 attempt=1/8
+[Stage 0] Running guardrail 30/30 check, 3-zone geometry audit & 40-incident certification (1 workers)...
+[Stage 0] Passed in 199.2s | All 40/40 candidate-set certificates verified.
+[Stage 1] Launching 1 persistent MATLAB+LLM workers across 40 incidents (240 episodes)...
+[Worker 01] 1/40 E1_001 (E1_LowBat_Relay) done in 53.09s
+[Worker 01] 2/40 E1_002 (E1_LowBat_Relay) done in 99.13s
+[Worker 01] 3/40 E1_003 (E1_LowBat_Relay) done in 46.28s
+[Worker 01] 4/40 E1_004 (E1_LowBat_Relay) done in 225.79s
+[Worker 01] 5/40 E1_005 (E1_LowBat_Relay) done in 58.78s
+[Worker 01] 6/40 E1_006 (E1_LowBat_Relay) done in 52.04s
+[Worker 01] 7/40 E1_007 (E1_LowBat_Relay) done in 163.79s
+[Worker 01] 8/40 E1_008 (E1_LowBat_Relay) done in 71.96s
+[Worker 01] 9/40 E1_009 (E1_LowBat_Relay) done in 50.01s
+[Worker 01] 10/40 E1_010 (E1_LowBat_Relay) done in 57.46s
+[Worker 01] 11/40 E2_001 (E2_Dynamic_Cmd) done in 48.61s
+[Worker 01] 12/40 E2_002 (E2_Dynamic_Cmd) done in 49.26s
+[Worker 01] 13/40 E2_003 (E2_Dynamic_Cmd) done in 117.77s
+[Worker 01] 14/40 E2_004 (E2_Dynamic_Cmd) done in 111.03s
+[Worker 01] 15/40 E2_005 (E2_Dynamic_Cmd) done in 48.15s
+[Worker 01] 16/40 E2_006 (E2_Dynamic_Cmd) done in 105.08s
+[Worker 01] 17/40 E2_007 (E2_Dynamic_Cmd) done in 47.21s
+[Worker 01] 18/40 E2_008 (E2_Dynamic_Cmd) done in 72.48s
+[Worker 01] 19/40 E2_009 (E2_Dynamic_Cmd) done in 58.46s
+[Worker 01] 20/40 E2_010 (E2_Dynamic_Cmd) done in 53.97s
+[Worker 01] 21/40 E3_001 (E3_Clarify_Bottleneck) done in 79.0s
+[Worker 01] 22/40 E3_002 (E3_Clarify_Bottleneck) done in 179.35s
+[Worker 01] 23/40 E3_003 (E3_Clarify_Bottleneck) done in 182.5s
+[Worker 01] 24/40 E3_004 (E3_Clarify_Bottleneck) done in 234.18s
+[Worker 01] 25/40 E3_005 (E3_Clarify_Bottleneck) done in 134.67s
+[Worker 01] 26/40 E3_006 (E3_Clarify_Bottleneck) done in 138.9s
+[Worker 01] 27/40 E3_007 (E3_Clarify_Bottleneck) done in 93.51s
+[Worker 01] 28/40 E3_008 (E3_Clarify_Bottleneck) done in 443.65s
+[Worker 01] 29/40 E3_009 (E3_Clarify_Bottleneck) done in 140.02s
+[Worker 01] 30/40 E3_010 (E3_Clarify_Bottleneck) done in 80.84s
+[Worker 01] 31/40 E4_001 (E4_Hard_Conflict) done in 64.3s
+[Worker 01] 32/40 E4_002 (E4_Hard_Conflict) done in 168.64s
+[Worker 01] 33/40 E4_003 (E4_Hard_Conflict) done in 55.93s
+[Worker 01] 34/40 E4_004 (E4_Hard_Conflict) done in 58.1s
+[Worker 01] 35/40 E4_005 (E4_Hard_Conflict) done in 105.75s
+[Worker 01] 36/40 E4_006 (E4_Hard_Conflict) done in 113.67s
+[Worker 01] 37/40 E4_007 (E4_Hard_Conflict) done in 124.14s
+[Worker 01] 38/40 E4_008 (E4_Hard_Conflict) done in 167.96s
+[Worker 01] 39/40 E4_009 (E4_Hard_Conflict) done in 137.79s
+[Worker 01] 40/40 E4_010 (E4_Hard_Conflict) done in 96.24s
+
+=== SPLIT HEADLINE SUMMARY (E1-E3 Serviceable vs E4 Infeasible) ===
+  B0_StaticPartition         | Serv_Succ(E1-E3)=  0.0% | Safe_Rej(E4)=  0.0% | EVR=100.0% IPR=  0.0% | t_new_p50=Nones p95=Nones | F1_clar=0.00
+  B1_GreedySingleUAV         | Serv_Succ(E1-E3)=  0.0% | Safe_Rej(E4)=  0.0% | EVR=100.0% IPR=  0.0% | t_new_p50=Nones p95=Nones | F1_clar=0.00
+  B2_NoGuardrail_RawLLM      | Serv_Succ(E1-E3)=  0.0% | Safe_Rej(E4)=  0.0% | EVR=100.0% IPR=  0.0% | t_new_p50=Nones p95=Nones | F1_clar=0.00
+  B3a_StrongFixedRule        | Serv_Succ(E1-E3)= 43.3% | Safe_Rej(E4)=100.0% | EVR=  0.0% IPR=  0.0% | t_new_p50=3.5s p95=3.5s | F1_clar=0.00
+  B3b_LLMIntent_EnumPlanner  | Serv_Succ(E1-E3)= 90.0% | Safe_Rej(E4)= 40.0% | EVR=  0.0% IPR=  0.0% | t_new_p50=8.0s p95=29.0s | F1_clar=1.00
+  B4_Agentic_EmergencyRAN    | Serv_Succ(E1-E3)= 60.0% | Safe_Rej(E4)= 60.0% | EVR=  0.0% IPR=  4.4% | t_new_p50=26.5s p95=53.0s | F1_clar=0.80
+[Done] Saved full results to /home/jzm123/AAA_ZTEproject/RIS_UAV_emergency/releases/9d97592f9adbb6e319dbfd46bbee8e1932963952/gate2 in 4624.49s.
+[2026-12-03T11:56:02+08:00] Benchmark finished cleanly; running independent Python audit...
+[Audit PASSED] rows=240, E1-E3=30, E4_certified=10, guardrail_EVR=0, max_diff=3.33e-07
+[2026-12-03T11:56:04+08:00] Independent audit PASSED.
