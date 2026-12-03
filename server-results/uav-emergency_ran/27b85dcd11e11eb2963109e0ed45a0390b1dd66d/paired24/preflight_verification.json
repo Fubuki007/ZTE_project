@@ -1,0 +1,34 @@
+{
+  "passed": true,
+  "guardrail_30_adversarial": {
+    "total_adversarial_tests": 30,
+    "blocked_count": 30,
+    "passed_30_of_30": true,
+    "unexpected_accepts": []
+  },
+  "frozen_nlos_check": {
+    "nlos_dir": "/home/jzm123/AAA_ZTEproject/RIS_UAV_emergency/releases/27b85dcd11e11eb2963109e0ed45a0390b1dd66d/code/uav/nlos_crb",
+    "m_file_count": 13,
+    "m_files": [
+      "aggregate_nlos_crb.m",
+      "nc_case.m",
+      "nc_coarse_capture.m",
+      "nc_config.m",
+      "nc_fim.m",
+      "nc_fine_stage.m",
+      "nc_geometry.m",
+      "nc_optimizer.m",
+      "nc_rr_fine_estimator.m",
+      "run_nlos_ablations.m",
+      "run_nlos_crb.m",
+      "test_gate1_math.m",
+      "test_gate2_pipeline.m"
+    ],
+    "git_zero_modifications": true,
+    "dirty_entries": []
+  },
+  "geometry_5wp_audit": {
+    "all_ris_mounts_ok": true,
+    "all_zones_strict_nlos_ris_ok": true
+  }
+}
