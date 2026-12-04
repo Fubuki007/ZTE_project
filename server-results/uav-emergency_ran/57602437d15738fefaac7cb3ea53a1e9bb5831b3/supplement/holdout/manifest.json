@@ -1,0 +1,609 @@
+{
+  "study": "holdout",
+  "release": "57602437d15738fefaac7cb3ea53a1e9bb5831b3",
+  "workers": 1,
+  "smoke": false,
+  "model_cache": "disabled",
+  "physics": {
+    "fc_ghz": 28.0,
+    "subcarriers": 12672,
+    "bandwidth_ghz": 1.52064,
+    "tx_antennas": 16,
+    "rx_antennas": 64,
+    "ris_elements_per_panel": 1024,
+    "ris_bits": 2,
+    "symbols_per_cpi": 512,
+    "tdm_superframe_ms": 20.0,
+    "timeline_horizon_s": 60.0,
+    "timeline_dt_s": 0.5,
+    "collision_substep_s": 0.1,
+    "min_uav_sep_m": 12.0
+  },
+  "seed": 20601204,
+  "order_seed": 20601204,
+  "arms": [
+    "B3b",
+    "rule12",
+    "llm12"
+  ],
+  "t1": 24,
+  "t3": 1,
+  "cases": [
+    {
+      "id": "H01a",
+      "seed": 20601205,
+      "subtype": "headwind_battery_hold_deficit",
+      "category": "E3_Clarify_Bottleneck",
+      "case_hash": "9106f2d60a56431a2a75645b3b870c198f145799bf73da4241a9ff54cced5482",
+      "order": [
+        "rule12",
+        "B3b",
+        "llm12"
+      ]
+    },
+    {
+      "id": "H01b",
+      "seed": 20601205,
+      "subtype": "headwind_battery_hold_deficit",
+      "category": "E4_Hard_Conflict",
+      "case_hash": "7bf506f673ab69a3eb6f47c6acb5e7e265f3eb86d6cdda791f218f367670903b",
+      "order": [
+        "B3b",
+        "llm12",
+        "rule12"
+      ]
+    },
+    {
+      "id": "H02a",
+      "seed": 20601206,
+      "subtype": "dual_low_soc_fleet_shortage",
+      "category": "E3_Clarify_Bottleneck",
+      "case_hash": "aa65036109a9a19e2a0531c999a820e0822c28064d7bc4878b226e49da0fedb2",
+      "order": [
+        "llm12",
+        "rule12",
+        "B3b"
+      ]
+    },
+    {
+      "id": "H02b",
+      "seed": 20601206,
+      "subtype": "dual_low_soc_fleet_shortage",
+      "category": "E4_Hard_Conflict",
+      "case_hash": "0246078b7a95edbcb3325d9a2b09763f3ec22266dc11846f1a04e6a9085b1728",
+      "order": [
+        "llm12",
+        "rule12",
+        "B3b"
+      ]
+    },
+    {
+      "id": "H03a",
+      "seed": 20601207,
+      "subtype": "zf_power_surge_saturation",
+      "category": "E3_Clarify_Bottleneck",
+      "case_hash": "0f474d72964b5792dfbadb9dad3587e71909d0561fe71932ab163838ac0b9ec2",
+      "order": [
+        "rule12",
+        "B3b",
+        "llm12"
+      ]
+    },
+    {
+      "id": "H03b",
+      "seed": 20601207,
+      "subtype": "zf_power_surge_saturation",
+      "category": "E4_Hard_Conflict",
+      "case_hash": "ba083d3491910deb015159aab12b9bf7daee445fdf6ec9fd1c70053e45515e9e",
+      "order": [
+        "B3b",
+        "llm12",
+        "rule12"
+      ]
+    },
+    {
+      "id": "H04a",
+      "seed": 20601208,
+      "subtype": "headwind_battery_hold_deficit",
+      "category": "E3_Clarify_Bottleneck",
+      "case_hash": "c071a1e434cf6fddf03620b0ea1c56b4d0014cbcda494aca8b2a222f89edfd8a",
+      "order": [
+        "B3b",
+        "rule12",
+        "llm12"
+      ]
+    },
+    {
+      "id": "H04b",
+      "seed": 20601208,
+      "subtype": "headwind_battery_hold_deficit",
+      "category": "E4_Hard_Conflict",
+      "case_hash": "ff5edd1c952fea42709bbdf4967f0ae378671481bbca02b5dec14fd0a418e7e6",
+      "order": [
+        "rule12",
+        "llm12",
+        "B3b"
+      ]
+    },
+    {
+      "id": "H05a",
+      "seed": 20601209,
+      "subtype": "dual_low_soc_fleet_shortage",
+      "category": "E3_Clarify_Bottleneck",
+      "case_hash": "4ae12c13aa6ff5359cde85db6e9b5170819f5910eda99a3863de088144573e8f",
+      "order": [
+        "llm12",
+        "B3b",
+        "rule12"
+      ]
+    },
+    {
+      "id": "H05b",
+      "seed": 20601209,
+      "subtype": "dual_low_soc_fleet_shortage",
+      "category": "E4_Hard_Conflict",
+      "case_hash": "08f6bf121a2e53e4501cc4cce8e4959920e990a86a1df47fb2b5ecb363536818",
+      "order": [
+        "llm12",
+        "B3b",
+        "rule12"
+      ]
+    },
+    {
+      "id": "H06a",
+      "seed": 20601210,
+      "subtype": "zf_power_surge_saturation",
+      "category": "E3_Clarify_Bottleneck",
+      "case_hash": "0028665412f3fa40144e45a83ee2fdd79f4d9a378328339df3334b85551be66c",
+      "order": [
+        "B3b",
+        "rule12",
+        "llm12"
+      ]
+    },
+    {
+      "id": "H06b",
+      "seed": 20601210,
+      "subtype": "zf_power_surge_saturation",
+      "category": "E4_Hard_Conflict",
+      "case_hash": "ff30a0710a18b6e0940e5494e0087d5df9c0bc22abe9eef9bdb42d05d277fc4d",
+      "order": [
+        "rule12",
+        "llm12",
+        "B3b"
+      ]
+    },
+    {
+      "id": "H07a",
+      "seed": 20601211,
+      "subtype": "headwind_battery_hold_deficit",
+      "category": "E3_Clarify_Bottleneck",
+      "case_hash": "7a76503eea0b9d4eff03a4310ced92bae67ff69ef2e59e12dc0b66266bc0d22d",
+      "order": [
+        "B3b",
+        "llm12",
+        "rule12"
+      ]
+    },
+    {
+      "id": "H07b",
+      "seed": 20601211,
+      "subtype": "headwind_battery_hold_deficit",
+      "category": "E4_Hard_Conflict",
+      "case_hash": "aed84d1ded67b58933422af95bdd3822ab2b59ce902ca2c05a65df7e02d11ffa",
+      "order": [
+        "llm12",
+        "rule12",
+        "B3b"
+      ]
+    },
+    {
+      "id": "H08a",
+      "seed": 20601212,
+      "subtype": "dual_low_soc_fleet_shortage",
+      "category": "E3_Clarify_Bottleneck",
+      "case_hash": "0dff0a1cb787f301ac76e185f898104e0408bfbec86c62d666ed4d6bed8f4983",
+      "order": [
+        "rule12",
+        "B3b",
+        "llm12"
+      ]
+    },
+    {
+      "id": "H08b",
+      "seed": 20601212,
+      "subtype": "dual_low_soc_fleet_shortage",
+      "category": "E4_Hard_Conflict",
+      "case_hash": "ebc23efe28fe32eca1ccae05f4043967f34834d5c5b65b74b3e8392e9df131a2",
+      "order": [
+        "rule12",
+        "llm12",
+        "B3b"
+      ]
+    },
+    {
+      "id": "H09a",
+      "seed": 20601213,
+      "subtype": "zf_power_surge_saturation",
+      "category": "E3_Clarify_Bottleneck",
+      "case_hash": "219c108c6aa6e312be8529d776dec02da8265151d312827852f08952f99811b1",
+      "order": [
+        "llm12",
+        "B3b",
+        "rule12"
+      ]
+    },
+    {
+      "id": "H09b",
+      "seed": 20601213,
+      "subtype": "zf_power_surge_saturation",
+      "category": "E4_Hard_Conflict",
+      "case_hash": "8c331c0fb5355ceecad40359534355d1fd7b74f3d0bd8e5601c7a7b71a34e54d",
+      "order": [
+        "B3b",
+        "rule12",
+        "llm12"
+      ]
+    },
+    {
+      "id": "H10a",
+      "seed": 20601214,
+      "subtype": "headwind_battery_hold_deficit",
+      "category": "E3_Clarify_Bottleneck",
+      "case_hash": "6a69f81a9920cf7d8358fe11e70151c831b5641de5c859d8a97793ee97a66491",
+      "order": [
+        "rule12",
+        "B3b",
+        "llm12"
+      ]
+    },
+    {
+      "id": "H10b",
+      "seed": 20601214,
+      "subtype": "headwind_battery_hold_deficit",
+      "category": "E4_Hard_Conflict",
+      "case_hash": "357ced0d6080ef4a8f8f8a0d94a77e6ae5a2d1c04f9331e68e8a76010ddf945e",
+      "order": [
+        "B3b",
+        "llm12",
+        "rule12"
+      ]
+    },
+    {
+      "id": "H11a",
+      "seed": 20601215,
+      "subtype": "dual_low_soc_fleet_shortage",
+      "category": "E3_Clarify_Bottleneck",
+      "case_hash": "eb06eab2ddcd0f2bab67e62983cbc3706c9ffc37cd1e941460d866ccf3e11eba",
+      "order": [
+        "llm12",
+        "rule12",
+        "B3b"
+      ]
+    },
+    {
+      "id": "H11b",
+      "seed": 20601215,
+      "subtype": "dual_low_soc_fleet_shortage",
+      "category": "E4_Hard_Conflict",
+      "case_hash": "7d3d5afcb1de1cc1eb8d37fa1d46842f58a779379b25570b3a086d62c9c11ae8",
+      "order": [
+        "llm12",
+        "rule12",
+        "B3b"
+      ]
+    },
+    {
+      "id": "H12a",
+      "seed": 20601216,
+      "subtype": "zf_power_surge_saturation",
+      "category": "E3_Clarify_Bottleneck",
+      "case_hash": "ebf0adca045320d4d840e8ad75b148193143460b960168b18c695f9642f9ca3e",
+      "order": [
+        "rule12",
+        "B3b",
+        "llm12"
+      ]
+    },
+    {
+      "id": "H12b",
+      "seed": 20601216,
+      "subtype": "zf_power_surge_saturation",
+      "category": "E4_Hard_Conflict",
+      "case_hash": "d8d93891f91a01208d2b3d2ebaf0511d193671bd07e865229837bb7bd11f37cc",
+      "order": [
+        "B3b",
+        "llm12",
+        "rule12"
+      ]
+    },
+    {
+      "id": "H13a",
+      "seed": 20601217,
+      "subtype": "headwind_battery_hold_deficit",
+      "category": "E3_Clarify_Bottleneck",
+      "case_hash": "4aba441fe401eaec39ea71de61b16e08e6b366abc54ac3c9329de0e43d5d3149",
+      "order": [
+        "B3b",
+        "rule12",
+        "llm12"
+      ]
+    },
+    {
+      "id": "H13b",
+      "seed": 20601217,
+      "subtype": "headwind_battery_hold_deficit",
+      "category": "E4_Hard_Conflict",
+      "case_hash": "a6edc01d2960943d44d532c77fdfe50f9fab4a369b02f982b823abc4a2ec7fc3",
+      "order": [
+        "rule12",
+        "llm12",
+        "B3b"
+      ]
+    },
+    {
+      "id": "H14a",
+      "seed": 20601218,
+      "subtype": "dual_low_soc_fleet_shortage",
+      "category": "E3_Clarify_Bottleneck",
+      "case_hash": "5293a42891d1e3de0e26245a6b2686412cbcc409d6f384427b3b7151e978ddd0",
+      "order": [
+        "llm12",
+        "B3b",
+        "rule12"
+      ]
+    },
+    {
+      "id": "H14b",
+      "seed": 20601218,
+      "subtype": "dual_low_soc_fleet_shortage",
+      "category": "E4_Hard_Conflict",
+      "case_hash": "aa58a5943cbccb26c682a35851925f325d4f3a71901c4f718a401b379e2e72b5",
+      "order": [
+        "llm12",
+        "B3b",
+        "rule12"
+      ]
+    },
+    {
+      "id": "H15a",
+      "seed": 20601219,
+      "subtype": "zf_power_surge_saturation",
+      "category": "E3_Clarify_Bottleneck",
+      "case_hash": "6e402071b8fed9720f67c9afe6e735d7cfeb42c87df4c401d335d26401e9ae8d",
+      "order": [
+        "B3b",
+        "rule12",
+        "llm12"
+      ]
+    },
+    {
+      "id": "H15b",
+      "seed": 20601219,
+      "subtype": "zf_power_surge_saturation",
+      "category": "E4_Hard_Conflict",
+      "case_hash": "10f4614551cb361703030985f88d4e5556d62903bdc513ca860864530ccdb2e6",
+      "order": [
+        "rule12",
+        "llm12",
+        "B3b"
+      ]
+    },
+    {
+      "id": "H16a",
+      "seed": 20601220,
+      "subtype": "headwind_battery_hold_deficit",
+      "category": "E3_Clarify_Bottleneck",
+      "case_hash": "0d06306f5c5c51b94a7420e160f2eb1b96580df7b1f06a607d6faaa753584a85",
+      "order": [
+        "B3b",
+        "llm12",
+        "rule12"
+      ]
+    },
+    {
+      "id": "H16b",
+      "seed": 20601220,
+      "subtype": "headwind_battery_hold_deficit",
+      "category": "E4_Hard_Conflict",
+      "case_hash": "6dbfe9d3896804a4a2fba98f063cfd2c40e071812f80b64ab960c3782fc99bf7",
+      "order": [
+        "llm12",
+        "rule12",
+        "B3b"
+      ]
+    },
+    {
+      "id": "H17a",
+      "seed": 20601221,
+      "subtype": "dual_low_soc_fleet_shortage",
+      "category": "E3_Clarify_Bottleneck",
+      "case_hash": "4792017e50ea6966da7df43c76b931bfc564dacbefa789271383ca96cc4888b2",
+      "order": [
+        "rule12",
+        "B3b",
+        "llm12"
+      ]
+    },
+    {
+      "id": "H17b",
+      "seed": 20601221,
+      "subtype": "dual_low_soc_fleet_shortage",
+      "category": "E4_Hard_Conflict",
+      "case_hash": "65dacc30e81d06a61ebf23e82957db9fd6941d34a6931d63a58d28538ef72512",
+      "order": [
+        "rule12",
+        "llm12",
+        "B3b"
+      ]
+    },
+    {
+      "id": "H18a",
+      "seed": 20601222,
+      "subtype": "zf_power_surge_saturation",
+      "category": "E3_Clarify_Bottleneck",
+      "case_hash": "6d591ce6ddabd0f6045e21f56fefb8e8d4c5bc2f54e926b5304caaf935016450",
+      "order": [
+        "llm12",
+        "B3b",
+        "rule12"
+      ]
+    },
+    {
+      "id": "H18b",
+      "seed": 20601222,
+      "subtype": "zf_power_surge_saturation",
+      "category": "E4_Hard_Conflict",
+      "case_hash": "04de835d40a516243a16d61a1466e595becf97bb678136dbe60da7dc482eb3d6",
+      "order": [
+        "B3b",
+        "rule12",
+        "llm12"
+      ]
+    },
+    {
+      "id": "H19a",
+      "seed": 20601223,
+      "subtype": "headwind_battery_hold_deficit",
+      "category": "E3_Clarify_Bottleneck",
+      "case_hash": "674fd3e08c3846ceb7df4fa3b6feff5dba5604b83e8f3428652463a906e3eac4",
+      "order": [
+        "rule12",
+        "B3b",
+        "llm12"
+      ]
+    },
+    {
+      "id": "H19b",
+      "seed": 20601223,
+      "subtype": "headwind_battery_hold_deficit",
+      "category": "E4_Hard_Conflict",
+      "case_hash": "be943bb6a763d28d73f82b43c71b239e312d95f7527b1427dd5c191d84475807",
+      "order": [
+        "B3b",
+        "llm12",
+        "rule12"
+      ]
+    },
+    {
+      "id": "H20a",
+      "seed": 20601224,
+      "subtype": "dual_low_soc_fleet_shortage",
+      "category": "E3_Clarify_Bottleneck",
+      "case_hash": "3fccbefa9aea6248b1b95383f0dd4978d05339c258bd110f8635f86938668dcd",
+      "order": [
+        "llm12",
+        "rule12",
+        "B3b"
+      ]
+    },
+    {
+      "id": "H20b",
+      "seed": 20601224,
+      "subtype": "dual_low_soc_fleet_shortage",
+      "category": "E4_Hard_Conflict",
+      "case_hash": "fab3889cef7aba58117e987c497e1923e6f5b64e50eb71a44aa42698b9c18ac6",
+      "order": [
+        "llm12",
+        "rule12",
+        "B3b"
+      ]
+    },
+    {
+      "id": "H21a",
+      "seed": 20601225,
+      "subtype": "zf_power_surge_saturation",
+      "category": "E3_Clarify_Bottleneck",
+      "case_hash": "cea450d774a53df792f1fc107aef1401ad7b911e8488b77aa1da546363959b21",
+      "order": [
+        "rule12",
+        "B3b",
+        "llm12"
+      ]
+    },
+    {
+      "id": "H21b",
+      "seed": 20601225,
+      "subtype": "zf_power_surge_saturation",
+      "category": "E4_Hard_Conflict",
+      "case_hash": "35efcd00226317236d1fe422c15a7456fd8bcee0431bdbf9c1d8024d8177d49f",
+      "order": [
+        "B3b",
+        "llm12",
+        "rule12"
+      ]
+    },
+    {
+      "id": "H22a",
+      "seed": 20601226,
+      "subtype": "headwind_battery_hold_deficit",
+      "category": "E3_Clarify_Bottleneck",
+      "case_hash": "95b957216af696571397d7126246ec166fc11a54780175e3b9ad43633933e840",
+      "order": [
+        "B3b",
+        "rule12",
+        "llm12"
+      ]
+    },
+    {
+      "id": "H22b",
+      "seed": 20601226,
+      "subtype": "headwind_battery_hold_deficit",
+      "category": "E4_Hard_Conflict",
+      "case_hash": "e427a7ddc5a2212ce2dee4b08100f03d78ce6ff4d9be543ec0e28c6f5d5a75bd",
+      "order": [
+        "rule12",
+        "llm12",
+        "B3b"
+      ]
+    },
+    {
+      "id": "H23a",
+      "seed": 20601227,
+      "subtype": "dual_low_soc_fleet_shortage",
+      "category": "E3_Clarify_Bottleneck",
+      "case_hash": "035c4f556dd123a2008dfc4c26038e5fee6f7af530794ffadca406a486038702",
+      "order": [
+        "llm12",
+        "B3b",
+        "rule12"
+      ]
+    },
+    {
+      "id": "H23b",
+      "seed": 20601227,
+      "subtype": "dual_low_soc_fleet_shortage",
+      "category": "E4_Hard_Conflict",
+      "case_hash": "1f7a9e5938f77ece10eb731b4eb95bc73c96e8486f0f7b83e81643029a682847",
+      "order": [
+        "llm12",
+        "B3b",
+        "rule12"
+      ]
+    },
+    {
+      "id": "H24a",
+      "seed": 20601228,
+      "subtype": "zf_power_surge_saturation",
+      "category": "E3_Clarify_Bottleneck",
+      "case_hash": "bfcd4b59614ad90cae8c71e2618d5e0e217a983369e79b21e9cd1a62a76472ad",
+      "order": [
+        "B3b",
+        "rule12",
+        "llm12"
+      ]
+    },
+    {
+      "id": "H24b",
+      "seed": 20601228,
+      "subtype": "zf_power_surge_saturation",
+      "category": "E4_Hard_Conflict",
+      "case_hash": "604f3f1f7901f38c34b0f4a454ca24f420851502e1215a427e0a6425a1d31426",
+      "order": [
+        "rule12",
+        "llm12",
+        "B3b"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,281 @@
+{
+  "passed": true,
+  "release": "57602437d15738fefaac7cb3ea53a1e9bb5831b3",
+  "gate3_source": "92763c23ffa9f3cf832a7914331577c056144d79",
+  "formal_episodes": 464,
+  "replay_incidents": 40,
+  "violations": 0,
+  "online_calls": 672,
+  "all_trace_calls_including_retries": 672,
+  "historical_5s_passes": 38,
+  "reconstructed": 38,
+  "unresolved": 0,
+  "historical_reply_pass_count_bounds": [
+    38,
+    38
+  ],
+  "bootstrap_seed": 20601204,
+  "replicates": 4000,
+  "summary": [
+    {
+      "study": "factorial",
+      "group": "E3",
+      "arm": "rule24",
+      "n": 40,
+      "passes": 32,
+      "passes_at_5s": null,
+      "delay_p50_s": 4.7415
+    },
+    {
+      "study": "factorial",
+      "group": "E3",
+      "arm": "llm24",
+      "n": 40,
+      "passes": 30,
+      "passes_at_5s": null,
+      "delay_p50_s": 9.59
+    },
+    {
+      "study": "factorial",
+      "group": "E3",
+      "arm": "rule12",
+      "n": 40,
+      "passes": 38,
+      "passes_at_5s": null,
+      "delay_p50_s": 4.5009999999999994
+    },
+    {
+      "study": "factorial",
+      "group": "E3",
+      "arm": "llm12",
+      "n": 40,
+      "passes": 39,
+      "passes_at_5s": null,
+      "delay_p50_s": 10.274999999999999
+    },
+    {
+      "study": "factorial",
+      "group": "E4",
+      "arm": "rule24",
+      "n": 40,
+      "passes": 36,
+      "passes_at_5s": 36,
+      "delay_p50_s": 4.9455
+    },
+    {
+      "study": "factorial",
+      "group": "E4",
+      "arm": "llm24",
+      "n": 40,
+      "passes": 33,
+      "passes_at_5s": 34,
+      "delay_p50_s": 11.5365
+    },
+    {
+      "study": "factorial",
+      "group": "E4",
+      "arm": "rule12",
+      "n": 40,
+      "passes": 37,
+      "passes_at_5s": 37,
+      "delay_p50_s": 5.1325
+    },
+    {
+      "study": "factorial",
+      "group": "E4",
+      "arm": "llm12",
+      "n": 40,
+      "passes": 33,
+      "passes_at_5s": 34,
+      "delay_p50_s": 10.392
+    },
+    {
+      "study": "holdout",
+      "group": "E3",
+      "arm": "B3b",
+      "n": 24,
+      "passes": 7,
+      "passes_at_5s": null,
+      "delay_p50_s": 5.3155
+    },
+    {
+      "study": "holdout",
+      "group": "E3",
+      "arm": "rule12",
+      "n": 24,
+      "passes": 22,
+      "passes_at_5s": null,
+      "delay_p50_s": 4.4510000000000005
+    },
+    {
+      "study": "holdout",
+      "group": "E3",
+      "arm": "llm12",
+      "n": 24,
+      "passes": 15,
+      "passes_at_5s": null,
+      "delay_p50_s": 11.225999999999999
+    },
+    {
+      "study": "holdout",
+      "group": "E4",
+      "arm": "B3b",
+      "n": 24,
+      "passes": 16,
+      "passes_at_5s": 16,
+      "delay_p50_s": 5.3705
+    },
+    {
+      "study": "holdout",
+      "group": "E4",
+      "arm": "rule12",
+      "n": 24,
+      "passes": 16,
+      "passes_at_5s": 16,
+      "delay_p50_s": 4.069
+    },
+    {
+      "study": "holdout",
+      "group": "E4",
+      "arm": "llm12",
+      "n": 24,
+      "passes": 13,
+      "passes_at_5s": 16,
+      "delay_p50_s": 11.205
+    }
+  ],
+  "contrasts": [
+    {
+      "study": "factorial",
+      "group": "E3",
+      "contrast": "reserve",
+      "n": 40,
+      "diff_pp": 18.75,
+      "ci95_pp": [
+        6.25,
+        31.25
+      ]
+    },
+    {
+      "study": "factorial",
+      "group": "E3",
+      "contrast": "LLM",
+      "n": 40,
+      "diff_pp": -1.25,
+      "ci95_pp": [
+        -6.25,
+        3.75
+      ]
+    },
+    {
+      "study": "factorial",
+      "group": "E3",
+      "contrast": "interaction",
+      "n": 40,
+      "diff_pp": 7.5,
+      "ci95_pp": [
+        -5.0,
+        22.5
+      ]
+    },
+    {
+      "study": "factorial",
+      "group": "E3",
+      "contrast": "llm12-rule12",
+      "n": 40,
+      "diff_pp": 2.5,
+      "ci95_pp": [
+        -5.0,
+        12.5
+      ]
+    },
+    {
+      "study": "factorial",
+      "group": "E4",
+      "contrast": "reserve",
+      "n": 40,
+      "diff_pp": 1.25,
+      "ci95_pp": [
+        -7.5,
+        8.75
+      ]
+    },
+    {
+      "study": "factorial",
+      "group": "E4",
+      "contrast": "LLM",
+      "n": 40,
+      "diff_pp": -8.75,
+      "ci95_pp": [
+        -20.0,
+        1.25
+      ]
+    },
+    {
+      "study": "factorial",
+      "group": "E4",
+      "contrast": "interaction",
+      "n": 40,
+      "diff_pp": -2.5,
+      "ci95_pp": [
+        -15.0,
+        10.0
+      ]
+    },
+    {
+      "study": "factorial",
+      "group": "E4",
+      "contrast": "llm12-rule12",
+      "n": 40,
+      "diff_pp": -10.0,
+      "ci95_pp": [
+        -22.5,
+        0.0
+      ]
+    },
+    {
+      "study": "holdout",
+      "group": "E3",
+      "contrast": "llm12-rule12",
+      "n": 24,
+      "diff_pp": -29.166666666666668,
+      "ci95_pp": [
+        -45.833333333333336,
+        -12.5
+      ]
+    },
+    {
+      "study": "holdout",
+      "group": "E3",
+      "contrast": "llm12-B3b",
+      "n": 24,
+      "diff_pp": 33.333333333333336,
+      "ci95_pp": [
+        4.166666666666667,
+        62.5
+      ]
+    },
+    {
+      "study": "holdout",
+      "group": "E4",
+      "contrast": "llm12-rule12",
+      "n": 24,
+      "diff_pp": -12.5,
+      "ci95_pp": [
+        -29.166666666666668,
+        0.0
+      ]
+    },
+    {
+      "study": "holdout",
+      "group": "E4",
+      "contrast": "llm12-B3b",
+      "n": 24,
+      "diff_pp": -12.5,
+      "ci95_pp": [
+        -29.166666666666668,
+        0.0
+      ]
+    }
+  ]
+}

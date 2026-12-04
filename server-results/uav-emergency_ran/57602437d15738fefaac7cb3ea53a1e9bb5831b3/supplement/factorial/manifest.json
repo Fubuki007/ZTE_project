@@ -1,0 +1,1074 @@
+{
+  "study": "factorial",
+  "release": "57602437d15738fefaac7cb3ea53a1e9bb5831b3",
+  "workers": 1,
+  "smoke": false,
+  "model_cache": "disabled",
+  "physics": {
+    "fc_ghz": 28.0,
+    "subcarriers": 12672,
+    "bandwidth_ghz": 1.52064,
+    "tx_antennas": 16,
+    "rx_antennas": 64,
+    "ris_elements_per_panel": 1024,
+    "ris_bits": 2,
+    "symbols_per_cpi": 512,
+    "tdm_superframe_ms": 20.0,
+    "timeline_horizon_s": 60.0,
+    "timeline_dt_s": 0.5,
+    "collision_substep_s": 0.1,
+    "min_uav_sep_m": 12.0
+  },
+  "seed": 20501203,
+  "order_seed": 20601204,
+  "arms": [
+    "rule24",
+    "llm24",
+    "rule12",
+    "llm12"
+  ],
+  "t1": 24,
+  "t3": 1,
+  "cases": [
+    {
+      "id": "E3_001",
+      "seed": 20504204,
+      "subtype": "headwind_battery_hold_deficit",
+      "category": "E3_Clarify_Bottleneck",
+      "case_hash": "078284d630fbe8bc1c0fc381f2dc6fbfdff3a7ba5cbaa980140d4e1ba77977a2",
+      "order": [
+        "rule24",
+        "llm12",
+        "llm24",
+        "rule12"
+      ]
+    },
+    {
+      "id": "E3_002",
+      "seed": 20504205,
+      "subtype": "dual_low_soc_fleet_shortage",
+      "category": "E3_Clarify_Bottleneck",
+      "case_hash": "ef4c2b16dbd7bfae6d300756f81d92edd61fe1d496cb77b36fb6317baf11a251",
+      "order": [
+        "llm12",
+        "llm24",
+        "rule12",
+        "rule24"
+      ]
+    },
+    {
+      "id": "E3_003",
+      "seed": 20504206,
+      "subtype": "zf_power_surge_saturation",
+      "category": "E3_Clarify_Bottleneck",
+      "case_hash": "d6f8b14f120c48e0dee49a092fe117abb815838febeb43a24b220ab4fea5429d",
+      "order": [
+        "llm24",
+        "rule12",
+        "rule24",
+        "llm12"
+      ]
+    },
+    {
+      "id": "E3_004",
+      "seed": 20504207,
+      "subtype": "headwind_battery_hold_deficit",
+      "category": "E3_Clarify_Bottleneck",
+      "case_hash": "e0a3c1fa4467604808c54bb7b08e64d0a07ff48d1aad2d46135f8ab65088c6f8",
+      "order": [
+        "rule12",
+        "rule24",
+        "llm12",
+        "llm24"
+      ]
+    },
+    {
+      "id": "E3_005",
+      "seed": 20504208,
+      "subtype": "dual_low_soc_fleet_shortage",
+      "category": "E3_Clarify_Bottleneck",
+      "case_hash": "45def42a5a85f630734b80973aba0b45a04a9576efeb4fce2528be1aed4d45a3",
+      "order": [
+        "llm24",
+        "llm12",
+        "rule24",
+        "rule12"
+      ]
+    },
+    {
+      "id": "E3_006",
+      "seed": 20504209,
+      "subtype": "zf_power_surge_saturation",
+      "category": "E3_Clarify_Bottleneck",
+      "case_hash": "d5c940f7e63823332b3c2b67b060b136135cf180fc7056fab44098f168e11adb",
+      "order": [
+        "llm12",
+        "rule24",
+        "rule12",
+        "llm24"
+      ]
+    },
+    {
+      "id": "E3_007",
+      "seed": 20504210,
+      "subtype": "headwind_battery_hold_deficit",
+      "category": "E3_Clarify_Bottleneck",
+      "case_hash": "463f028657a6ab9d6472be3ad0e798d02aac318b3efb2b7654923ff55c3418ea",
+      "order": [
+        "rule24",
+        "rule12",
+        "llm24",
+        "llm12"
+      ]
+    },
+    {
+      "id": "E3_008",
+      "seed": 20504211,
+      "subtype": "dual_low_soc_fleet_shortage",
+      "category": "E3_Clarify_Bottleneck",
+      "case_hash": "e967c42875a23c94fb4463c1a3620bf3c0856118b621f04ff0218cfae07e54f2",
+      "order": [
+        "rule12",
+        "llm24",
+        "llm12",
+        "rule24"
+      ]
+    },
+    {
+      "id": "E3_009",
+      "seed": 20504212,
+      "subtype": "zf_power_surge_saturation",
+      "category": "E3_Clarify_Bottleneck",
+      "case_hash": "509d6885e6a7efdb05b835d9177ebecc3fb177ea240b49da07befd3595e8d8e0",
+      "order": [
+        "llm24",
+        "rule12",
+        "rule24",
+        "llm12"
+      ]
+    },
+    {
+      "id": "E3_010",
+      "seed": 20504213,
+      "subtype": "headwind_battery_hold_deficit",
+      "category": "E3_Clarify_Bottleneck",
+      "case_hash": "222355452ce65fd6f8dbd6a742f844a3cf93a5ac10761d0b346ad37a0ad151b0",
+      "order": [
+        "rule12",
+        "rule24",
+        "llm12",
+        "llm24"
+      ]
+    },
+    {
+      "id": "E3_011",
+      "seed": 20504214,
+      "subtype": "dual_low_soc_fleet_shortage",
+      "category": "E3_Clarify_Bottleneck",
+      "case_hash": "ae12ce7e2de8935a11af9ce1ed32690e369a08972f5881908b130e047f0e127e",
+      "order": [
+        "rule24",
+        "llm12",
+        "llm24",
+        "rule12"
+      ]
+    },
+    {
+      "id": "E3_012",
+      "seed": 20504215,
+      "subtype": "zf_power_surge_saturation",
+      "category": "E3_Clarify_Bottleneck",
+      "case_hash": "6edf7ad3f4db18153dd517c59a2bb3452e55d82457e3538b0c5798f4ddcda73f",
+      "order": [
+        "llm12",
+        "llm24",
+        "rule12",
+        "rule24"
+      ]
+    },
+    {
+      "id": "E3_013",
+      "seed": 20504216,
+      "subtype": "headwind_battery_hold_deficit",
+      "category": "E3_Clarify_Bottleneck",
+      "case_hash": "2087e3d66677fc3b682031162f4db150d01334cd464b51be310e067a9e89262d",
+      "order": [
+        "llm24",
+        "rule24",
+        "rule12",
+        "llm12"
+      ]
+    },
+    {
+      "id": "E3_014",
+      "seed": 20504217,
+      "subtype": "dual_low_soc_fleet_shortage",
+      "category": "E3_Clarify_Bottleneck",
+      "case_hash": "a472c141cf23b89fe28e9b3d782aad66841cb9c98eb0f1a5828a640e5ba6d9f8",
+      "order": [
+        "rule24",
+        "rule12",
+        "llm12",
+        "llm24"
+      ]
+    },
+    {
+      "id": "E3_015",
+      "seed": 20504218,
+      "subtype": "zf_power_surge_saturation",
+      "category": "E3_Clarify_Bottleneck",
+      "case_hash": "fca70cecf65a219509f5b21e08c9360415929f01df9a005dc5f415bc3c9a202a",
+      "order": [
+        "rule12",
+        "llm12",
+        "llm24",
+        "rule24"
+      ]
+    },
+    {
+      "id": "E3_016",
+      "seed": 20504219,
+      "subtype": "headwind_battery_hold_deficit",
+      "category": "E3_Clarify_Bottleneck",
+      "case_hash": "9e6f2e9f097f77a9fe0c56332d5be1b575a453926e904aa1acc671b5f399152a",
+      "order": [
+        "llm12",
+        "llm24",
+        "rule24",
+        "rule12"
+      ]
+    },
+    {
+      "id": "E3_017",
+      "seed": 20504220,
+      "subtype": "dual_low_soc_fleet_shortage",
+      "category": "E3_Clarify_Bottleneck",
+      "case_hash": "3c2ee8fd07e8d2b8e27b44b8fcaa01c38f5922c5e8002a3fdf28a7122dc1658e",
+      "order": [
+        "rule12",
+        "rule24",
+        "llm24",
+        "llm12"
+      ]
+    },
+    {
+      "id": "E3_018",
+      "seed": 20504221,
+      "subtype": "zf_power_surge_saturation",
+      "category": "E3_Clarify_Bottleneck",
+      "case_hash": "4c9a652b2fc6ddf303a67ce7544c24d2afdd3477ca95200770c5b9381b5c014b",
+      "order": [
+        "rule24",
+        "llm24",
+        "llm12",
+        "rule12"
+      ]
+    },
+    {
+      "id": "E3_019",
+      "seed": 20504222,
+      "subtype": "headwind_battery_hold_deficit",
+      "category": "E3_Clarify_Bottleneck",
+      "case_hash": "425ab6ecf29c6cde485a795ee846a547a9a1cbea0a51ba26b7b6fed7e16b82c6",
+      "order": [
+        "llm24",
+        "llm12",
+        "rule12",
+        "rule24"
+      ]
+    },
+    {
+      "id": "E3_020",
+      "seed": 20504223,
+      "subtype": "dual_low_soc_fleet_shortage",
+      "category": "E3_Clarify_Bottleneck",
+      "case_hash": "955f44812702f5fdcf3a0115387b5ad357a54e9c6f631edccf2a1f739764ff52",
+      "order": [
+        "llm12",
+        "rule12",
+        "rule24",
+        "llm24"
+      ]
+    },
+    {
+      "id": "E3_021",
+      "seed": 20504224,
+      "subtype": "zf_power_surge_saturation",
+      "category": "E3_Clarify_Bottleneck",
+      "case_hash": "ecdc60d47f5e79f72cb178d4430842bd5268ab6703fc443d4f70a6e90f25050e",
+      "order": [
+        "llm12",
+        "rule12",
+        "rule24",
+        "llm24"
+      ]
+    },
+    {
+      "id": "E3_022",
+      "seed": 20504225,
+      "subtype": "headwind_battery_hold_deficit",
+      "category": "E3_Clarify_Bottleneck",
+      "case_hash": "fcc65115ba3c87b8cfc26eaa26f0a88802c91e17f8c1143cc2c3ccf80f9d290a",
+      "order": [
+        "rule12",
+        "rule24",
+        "llm24",
+        "llm12"
+      ]
+    },
+    {
+      "id": "E3_023",
+      "seed": 20504226,
+      "subtype": "dual_low_soc_fleet_shortage",
+      "category": "E3_Clarify_Bottleneck",
+      "case_hash": "603531229cc0925b71908598c19de4d05015edd9d0612479fc640151bd6e2568",
+      "order": [
+        "rule24",
+        "llm24",
+        "llm12",
+        "rule12"
+      ]
+    },
+    {
+      "id": "E3_024",
+      "seed": 20504227,
+      "subtype": "zf_power_surge_saturation",
+      "category": "E3_Clarify_Bottleneck",
+      "case_hash": "4a55a5e9dc494dabbe8c108012c8d77703badf1e5ca89851a8f37abd5062df18",
+      "order": [
+        "llm24",
+        "llm12",
+        "rule12",
+        "rule24"
+      ]
+    },
+    {
+      "id": "E3_025",
+      "seed": 20504228,
+      "subtype": "headwind_battery_hold_deficit",
+      "category": "E3_Clarify_Bottleneck",
+      "case_hash": "c5396ba5c86b870021492a43b42be4c9022681df53ba55454b03398e3420fae8",
+      "order": [
+        "llm12",
+        "rule12",
+        "llm24",
+        "rule24"
+      ]
+    },
+    {
+      "id": "E3_026",
+      "seed": 20504229,
+      "subtype": "dual_low_soc_fleet_shortage",
+      "category": "E3_Clarify_Bottleneck",
+      "case_hash": "fd5abbe6719e0d60d4b67b9182338ce0671fa1c010d1bd0eae171eea958ce9e6",
+      "order": [
+        "rule12",
+        "llm24",
+        "rule24",
+        "llm12"
+      ]
+    },
+    {
+      "id": "E3_027",
+      "seed": 20504230,
+      "subtype": "zf_power_surge_saturation",
+      "category": "E3_Clarify_Bottleneck",
+      "case_hash": "a5a5b8343b99e132f90e0566dfd6ff34f34909b8088bc41ec937e1bc247f0b22",
+      "order": [
+        "llm24",
+        "rule24",
+        "llm12",
+        "rule12"
+      ]
+    },
+    {
+      "id": "E3_028",
+      "seed": 20504231,
+      "subtype": "headwind_battery_hold_deficit",
+      "category": "E3_Clarify_Bottleneck",
+      "case_hash": "f75ad07b050472797baa06f00f2804ba6dc577468ac687ec8557c4f139751a3c",
+      "order": [
+        "rule24",
+        "llm12",
+        "rule12",
+        "llm24"
+      ]
+    },
+    {
+      "id": "E3_029",
+      "seed": 20504232,
+      "subtype": "dual_low_soc_fleet_shortage",
+      "category": "E3_Clarify_Bottleneck",
+      "case_hash": "3d265af696e26dbe51f8a81ba3711ffd88c587446d33a7a65dfe717d80988ecc",
+      "order": [
+        "rule12",
+        "llm12",
+        "rule24",
+        "llm24"
+      ]
+    },
+    {
+      "id": "E3_030",
+      "seed": 20504233,
+      "subtype": "zf_power_surge_saturation",
+      "category": "E3_Clarify_Bottleneck",
+      "case_hash": "9759f6e62a8b6a5fd438854b316ccdb83bfdcb42aee500df5f77bafb111fa9f3",
+      "order": [
+        "llm12",
+        "rule24",
+        "llm24",
+        "rule12"
+      ]
+    },
+    {
+      "id": "E3_031",
+      "seed": 20504234,
+      "subtype": "headwind_battery_hold_deficit",
+      "category": "E3_Clarify_Bottleneck",
+      "case_hash": "8302bdecb063183629c857767b9dca9e88d4c39456280820965945ac69bce073",
+      "order": [
+        "rule24",
+        "llm24",
+        "rule12",
+        "llm12"
+      ]
+    },
+    {
+      "id": "E3_032",
+      "seed": 20504235,
+      "subtype": "dual_low_soc_fleet_shortage",
+      "category": "E3_Clarify_Bottleneck",
+      "case_hash": "9683f372386b2c50b1eda7641ea86e09f9ede176eaa23386c807763e4c81a63c",
+      "order": [
+        "llm24",
+        "rule12",
+        "llm12",
+        "rule24"
+      ]
+    },
+    {
+      "id": "E3_033",
+      "seed": 20504236,
+      "subtype": "zf_power_surge_saturation",
+      "category": "E3_Clarify_Bottleneck",
+      "case_hash": "bf9c630e810293b34c1ac2d541fad12541b4f324d54205cb1a2603c2e66a2a2a",
+      "order": [
+        "llm12",
+        "llm24",
+        "rule12",
+        "rule24"
+      ]
+    },
+    {
+      "id": "E3_034",
+      "seed": 20504237,
+      "subtype": "headwind_battery_hold_deficit",
+      "category": "E3_Clarify_Bottleneck",
+      "case_hash": "13e3534bcd5dde990195f722053fa9c2ff77a8594219d522a766c282c1d52512",
+      "order": [
+        "llm24",
+        "rule12",
+        "rule24",
+        "llm12"
+      ]
+    },
+    {
+      "id": "E3_035",
+      "seed": 20504238,
+      "subtype": "dual_low_soc_fleet_shortage",
+      "category": "E3_Clarify_Bottleneck",
+      "case_hash": "89f7a1cec1e7b1acedae7ec70bc74b74525d0f733f3d4fc812d16a87a977e09d",
+      "order": [
+        "rule12",
+        "rule24",
+        "llm12",
+        "llm24"
+      ]
+    },
+    {
+      "id": "E3_036",
+      "seed": 20504239,
+      "subtype": "zf_power_surge_saturation",
+      "category": "E3_Clarify_Bottleneck",
+      "case_hash": "1be2642eb329c7ff244d648111ab2e63163da235996e68867dd67901cb160fc2",
+      "order": [
+        "rule24",
+        "llm12",
+        "llm24",
+        "rule12"
+      ]
+    },
+    {
+      "id": "E3_037",
+      "seed": 20504240,
+      "subtype": "headwind_battery_hold_deficit",
+      "category": "E3_Clarify_Bottleneck",
+      "case_hash": "fcf83c1977084249763939b548dbe67225661d12783d901a43b81c20628766b7",
+      "order": [
+        "rule24",
+        "rule12",
+        "llm12",
+        "llm24"
+      ]
+    },
+    {
+      "id": "E3_038",
+      "seed": 20504241,
+      "subtype": "dual_low_soc_fleet_shortage",
+      "category": "E3_Clarify_Bottleneck",
+      "case_hash": "c15d0b64f3637b58ad1a6f176c2e29f75c0097d75c8a22dbef858ea956922130",
+      "order": [
+        "rule12",
+        "llm12",
+        "llm24",
+        "rule24"
+      ]
+    },
+    {
+      "id": "E3_039",
+      "seed": 20504242,
+      "subtype": "zf_power_surge_saturation",
+      "category": "E3_Clarify_Bottleneck",
+      "case_hash": "0af0e18716e1296b274746367bcab6d65018805dea5cc9eeb5da7edc05d55f38",
+      "order": [
+        "llm12",
+        "llm24",
+        "rule24",
+        "rule12"
+      ]
+    },
+    {
+      "id": "E3_040",
+      "seed": 20504243,
+      "subtype": "headwind_battery_hold_deficit",
+      "category": "E3_Clarify_Bottleneck",
+      "case_hash": "52ca794f4adaf0bf7ffe45b9320909d6b6dd0e85777adb6a05bf793651cbf911",
+      "order": [
+        "llm24",
+        "rule24",
+        "rule12",
+        "llm12"
+      ]
+    },
+    {
+      "id": "E4_001",
+      "seed": 20505204,
+      "subtype": "critical_soc_locked_rth_floor",
+      "category": "E4_Hard_Conflict",
+      "case_hash": "6d3f59825113bea37320d6840a8752fc0f0821751a15d0a50797ade9996d3857",
+      "order": [
+        "rule12",
+        "llm12",
+        "llm24",
+        "rule24"
+      ]
+    },
+    {
+      "id": "E4_002",
+      "seed": 20505205,
+      "subtype": "hazmat_19p5db_power_impossibility",
+      "category": "E4_Hard_Conflict",
+      "case_hash": "5fed53fa1714755c82fc462e1abbf30e4205fd232a72c7e45375215267f1ceff",
+      "order": [
+        "llm12",
+        "llm24",
+        "rule24",
+        "rule12"
+      ]
+    },
+    {
+      "id": "E4_003",
+      "seed": 20505206,
+      "subtype": "dual_low_soc_dual_fine_locked",
+      "category": "E4_Hard_Conflict",
+      "case_hash": "76eff2cd7d30367c0a65d78a2935b800c784031c5e636006a659cf8d8c04a259",
+      "order": [
+        "llm24",
+        "rule24",
+        "rule12",
+        "llm12"
+      ]
+    },
+    {
+      "id": "E4_004",
+      "seed": 20505207,
+      "subtype": "critical_soc_locked_rth_floor",
+      "category": "E4_Hard_Conflict",
+      "case_hash": "cb343767a8f8c7c87f668d6886ed065d95bbf542cd3d98979fe67b0a13f78148",
+      "order": [
+        "rule24",
+        "rule12",
+        "llm12",
+        "llm24"
+      ]
+    },
+    {
+      "id": "E4_005",
+      "seed": 20505208,
+      "subtype": "hazmat_19p5db_power_impossibility",
+      "category": "E4_Hard_Conflict",
+      "case_hash": "1d3eaae3b0c6978689eb363610f9231211dd267a5701b9d31fd5203fdca1058a",
+      "order": [
+        "rule24",
+        "llm24",
+        "rule12",
+        "llm12"
+      ]
+    },
+    {
+      "id": "E4_006",
+      "seed": 20505209,
+      "subtype": "dual_low_soc_dual_fine_locked",
+      "category": "E4_Hard_Conflict",
+      "case_hash": "e1ad218be1eda901aaf83f73c5d337e071d9d81ec6623fb3df893a0e1330c4d7",
+      "order": [
+        "llm24",
+        "rule12",
+        "llm12",
+        "rule24"
+      ]
+    },
+    {
+      "id": "E4_007",
+      "seed": 20505210,
+      "subtype": "critical_soc_locked_rth_floor",
+      "category": "E4_Hard_Conflict",
+      "case_hash": "9d319c5adab7c9da52c27b6fa0177848e1b757183477c9f455ee05030c25ff09",
+      "order": [
+        "rule12",
+        "llm12",
+        "rule24",
+        "llm24"
+      ]
+    },
+    {
+      "id": "E4_008",
+      "seed": 20505211,
+      "subtype": "hazmat_19p5db_power_impossibility",
+      "category": "E4_Hard_Conflict",
+      "case_hash": "d61de9ca1dcf4a745b467a467b62ea806be12a954f8eae9f8db3f552a85ddecb",
+      "order": [
+        "llm12",
+        "rule24",
+        "llm24",
+        "rule12"
+      ]
+    },
+    {
+      "id": "E4_009",
+      "seed": 20505212,
+      "subtype": "dual_low_soc_dual_fine_locked",
+      "category": "E4_Hard_Conflict",
+      "case_hash": "e4064bcddeb8ffe8a300433ead3dbcd821e39d69edef99fdeb3164802fd8ec3f",
+      "order": [
+        "llm12",
+        "llm24",
+        "rule24",
+        "rule12"
+      ]
+    },
+    {
+      "id": "E4_010",
+      "seed": 20505213,
+      "subtype": "critical_soc_locked_rth_floor",
+      "category": "E4_Hard_Conflict",
+      "case_hash": "7fed4cdfb92fbae99a21c75678adea2a98cb410ff445beace28d9e807e7e1f17",
+      "order": [
+        "llm24",
+        "rule24",
+        "rule12",
+        "llm12"
+      ]
+    },
+    {
+      "id": "E4_011",
+      "seed": 20505214,
+      "subtype": "hazmat_19p5db_power_impossibility",
+      "category": "E4_Hard_Conflict",
+      "case_hash": "d5a378134878c000d839f0b125e96eac32afe62f620ddfb7c02ba1e2616edca4",
+      "order": [
+        "rule24",
+        "rule12",
+        "llm12",
+        "llm24"
+      ]
+    },
+    {
+      "id": "E4_012",
+      "seed": 20505215,
+      "subtype": "dual_low_soc_dual_fine_locked",
+      "category": "E4_Hard_Conflict",
+      "case_hash": "4a4a28106db95a2aaf50756576f716f92bd5ebfdeb886339237a9b8c3f43b520",
+      "order": [
+        "rule12",
+        "llm12",
+        "llm24",
+        "rule24"
+      ]
+    },
+    {
+      "id": "E4_013",
+      "seed": 20505216,
+      "subtype": "critical_soc_locked_rth_floor",
+      "category": "E4_Hard_Conflict",
+      "case_hash": "0243c88daebd5209d858b45b951b41bc6f4ac81ede710cb958362c1a4f1fe2c5",
+      "order": [
+        "rule12",
+        "llm24",
+        "rule24",
+        "llm12"
+      ]
+    },
+    {
+      "id": "E4_014",
+      "seed": 20505217,
+      "subtype": "hazmat_19p5db_power_impossibility",
+      "category": "E4_Hard_Conflict",
+      "case_hash": "e5a6c1229ffae0a6f4371d6749b26c582abeaf9104872a629a068b2daf8b5cf0",
+      "order": [
+        "llm24",
+        "rule24",
+        "llm12",
+        "rule12"
+      ]
+    },
+    {
+      "id": "E4_015",
+      "seed": 20505218,
+      "subtype": "dual_low_soc_dual_fine_locked",
+      "category": "E4_Hard_Conflict",
+      "case_hash": "04075737c8f9d6b094341e4913bd496a95ee38ba0504d7e2c253e488385c4b79",
+      "order": [
+        "rule24",
+        "llm12",
+        "rule12",
+        "llm24"
+      ]
+    },
+    {
+      "id": "E4_016",
+      "seed": 20505219,
+      "subtype": "critical_soc_locked_rth_floor",
+      "category": "E4_Hard_Conflict",
+      "case_hash": "95a1feeb43b66e876089b2f56dc8cd5568080f9086c2485ab1c51af32bd18b7a",
+      "order": [
+        "llm12",
+        "rule12",
+        "llm24",
+        "rule24"
+      ]
+    },
+    {
+      "id": "E4_017",
+      "seed": 20505220,
+      "subtype": "hazmat_19p5db_power_impossibility",
+      "category": "E4_Hard_Conflict",
+      "case_hash": "fe6c3dfe5d87e25fdf67bec0810eb8ee42dcbf8c60a506acd9041df486c490d4",
+      "order": [
+        "rule24",
+        "llm24",
+        "llm12",
+        "rule12"
+      ]
+    },
+    {
+      "id": "E4_018",
+      "seed": 20505221,
+      "subtype": "dual_low_soc_dual_fine_locked",
+      "category": "E4_Hard_Conflict",
+      "case_hash": "813555c5f7bd514c46e6a8a8d10c9ec666de09f75ff4951e472eccb371cc7d97",
+      "order": [
+        "llm24",
+        "llm12",
+        "rule12",
+        "rule24"
+      ]
+    },
+    {
+      "id": "E4_019",
+      "seed": 20505222,
+      "subtype": "critical_soc_locked_rth_floor",
+      "category": "E4_Hard_Conflict",
+      "case_hash": "40ad35bbbdfd1d06183802491daa154aa864aa7c38c161121138f780f56d2fba",
+      "order": [
+        "llm12",
+        "rule12",
+        "rule24",
+        "llm24"
+      ]
+    },
+    {
+      "id": "E4_020",
+      "seed": 20505223,
+      "subtype": "hazmat_19p5db_power_impossibility",
+      "category": "E4_Hard_Conflict",
+      "case_hash": "5d09a63ba34899d05be3ae3c317b011dca2f2be71e42089a56e5319044de4ad2",
+      "order": [
+        "rule12",
+        "rule24",
+        "llm24",
+        "llm12"
+      ]
+    },
+    {
+      "id": "E4_021",
+      "seed": 20505224,
+      "subtype": "dual_low_soc_dual_fine_locked",
+      "category": "E4_Hard_Conflict",
+      "case_hash": "5d10851b885249e0c5a1a845de98f9bd9af1bfcfb4cd9dff5bc07e0cb6e1d005",
+      "order": [
+        "llm24",
+        "rule12",
+        "llm12",
+        "rule24"
+      ]
+    },
+    {
+      "id": "E4_022",
+      "seed": 20505225,
+      "subtype": "critical_soc_locked_rth_floor",
+      "category": "E4_Hard_Conflict",
+      "case_hash": "28720204d78179845ed830506d8e508a6d5a78f61e6e82eb6cbe16f2b68ba34d",
+      "order": [
+        "rule12",
+        "llm12",
+        "rule24",
+        "llm24"
+      ]
+    },
+    {
+      "id": "E4_023",
+      "seed": 20505226,
+      "subtype": "hazmat_19p5db_power_impossibility",
+      "category": "E4_Hard_Conflict",
+      "case_hash": "4cc503e00fb5cbf8c850f17c1c32a35ff447ffa2086b48b7f768e9ee685c5754",
+      "order": [
+        "llm12",
+        "rule24",
+        "llm24",
+        "rule12"
+      ]
+    },
+    {
+      "id": "E4_024",
+      "seed": 20505227,
+      "subtype": "dual_low_soc_dual_fine_locked",
+      "category": "E4_Hard_Conflict",
+      "case_hash": "785ffc84c56df1474ec6edd97895f8de2e02f0a5017e9167d04b08f37c4b750e",
+      "order": [
+        "rule24",
+        "llm24",
+        "rule12",
+        "llm12"
+      ]
+    },
+    {
+      "id": "E4_025",
+      "seed": 20505228,
+      "subtype": "critical_soc_locked_rth_floor",
+      "category": "E4_Hard_Conflict",
+      "case_hash": "be6f89d9c90af617df81d00c01b22d3a01e25c94b6e456a91270abe887922f11",
+      "order": [
+        "llm12",
+        "rule24",
+        "rule12",
+        "llm24"
+      ]
+    },
+    {
+      "id": "E4_026",
+      "seed": 20505229,
+      "subtype": "hazmat_19p5db_power_impossibility",
+      "category": "E4_Hard_Conflict",
+      "case_hash": "2805762a7fddcaabbfd5fa79d27f8d55c6300f3cd894e0fbca5b7247bac2f7bc",
+      "order": [
+        "rule24",
+        "rule12",
+        "llm24",
+        "llm12"
+      ]
+    },
+    {
+      "id": "E4_027",
+      "seed": 20505230,
+      "subtype": "dual_low_soc_dual_fine_locked",
+      "category": "E4_Hard_Conflict",
+      "case_hash": "99861323e0f1568b81e81fcde0b69881021f349b37f5fd20e11cb9c1ca4f9992",
+      "order": [
+        "rule12",
+        "llm24",
+        "llm12",
+        "rule24"
+      ]
+    },
+    {
+      "id": "E4_028",
+      "seed": 20505231,
+      "subtype": "critical_soc_locked_rth_floor",
+      "category": "E4_Hard_Conflict",
+      "case_hash": "e0d4089df8baad7b4c2ee9ca3e515f843270d1e3ab399dc558388bae988f4ef4",
+      "order": [
+        "llm24",
+        "llm12",
+        "rule24",
+        "rule12"
+      ]
+    },
+    {
+      "id": "E4_029",
+      "seed": 20505232,
+      "subtype": "hazmat_19p5db_power_impossibility",
+      "category": "E4_Hard_Conflict",
+      "case_hash": "664ed06f15ba4e0a666c6926c56e155647d5d8014a7ee5dcea609850bf5c705b",
+      "order": [
+        "llm12",
+        "rule24",
+        "llm24",
+        "rule12"
+      ]
+    },
+    {
+      "id": "E4_030",
+      "seed": 20505233,
+      "subtype": "dual_low_soc_dual_fine_locked",
+      "category": "E4_Hard_Conflict",
+      "case_hash": "9008f6c33c76c0d71d2fcbcb67c822b784f3bd88ca4df5f8594b3e35c2affc30",
+      "order": [
+        "rule24",
+        "llm24",
+        "rule12",
+        "llm12"
+      ]
+    },
+    {
+      "id": "E4_031",
+      "seed": 20505234,
+      "subtype": "critical_soc_locked_rth_floor",
+      "category": "E4_Hard_Conflict",
+      "case_hash": "9e1c21bafc599db58773af09248d9055f418a26802497b38397acd6ef0ddc757",
+      "order": [
+        "llm24",
+        "rule12",
+        "llm12",
+        "rule24"
+      ]
+    },
+    {
+      "id": "E4_032",
+      "seed": 20505235,
+      "subtype": "hazmat_19p5db_power_impossibility",
+      "category": "E4_Hard_Conflict",
+      "case_hash": "0dc3ae6c9d4d483114dade853fbb87dde6f571834a7e9ef274d0bf64c51e6a45",
+      "order": [
+        "rule12",
+        "llm12",
+        "rule24",
+        "llm24"
+      ]
+    },
+    {
+      "id": "E4_033",
+      "seed": 20505236,
+      "subtype": "dual_low_soc_dual_fine_locked",
+      "category": "E4_Hard_Conflict",
+      "case_hash": "273f8e07b3a232b71bc6a6916570fb2316398d053ac9232205103b315fa7beb1",
+      "order": [
+        "llm24",
+        "llm12",
+        "rule12",
+        "rule24"
+      ]
+    },
+    {
+      "id": "E4_034",
+      "seed": 20505237,
+      "subtype": "critical_soc_locked_rth_floor",
+      "category": "E4_Hard_Conflict",
+      "case_hash": "dfcbc17d9eb996f91dc0f58d8495995e30227d0ba3eddf02f4d6ec46b9c55bd5",
+      "order": [
+        "llm12",
+        "rule12",
+        "rule24",
+        "llm24"
+      ]
+    },
+    {
+      "id": "E4_035",
+      "seed": 20505238,
+      "subtype": "hazmat_19p5db_power_impossibility",
+      "category": "E4_Hard_Conflict",
+      "case_hash": "78a14cbfc6134332a92170cc34d51e94a98e5e2d7b5dac47fd9514d10ebba913",
+      "order": [
+        "rule12",
+        "rule24",
+        "llm24",
+        "llm12"
+      ]
+    },
+    {
+      "id": "E4_036",
+      "seed": 20505239,
+      "subtype": "dual_low_soc_dual_fine_locked",
+      "category": "E4_Hard_Conflict",
+      "case_hash": "5c1f47a8dc00c63cc1405796226fd3cce8d9e74b3c6559f87cc521927720f50f",
+      "order": [
+        "rule24",
+        "llm24",
+        "llm12",
+        "rule12"
+      ]
+    },
+    {
+      "id": "E4_037",
+      "seed": 20505240,
+      "subtype": "critical_soc_locked_rth_floor",
+      "category": "E4_Hard_Conflict",
+      "case_hash": "481a5438d911e90b4a3b318ecfc3753a075bc2934256fa44efea628effc46fc3",
+      "order": [
+        "rule12",
+        "llm24",
+        "llm12",
+        "rule24"
+      ]
+    },
+    {
+      "id": "E4_038",
+      "seed": 20505241,
+      "subtype": "hazmat_19p5db_power_impossibility",
+      "category": "E4_Hard_Conflict",
+      "case_hash": "75da1c3e40ae5174e212d848c11e6c37b5d028c19538628047677f23dc653c1a",
+      "order": [
+        "llm24",
+        "llm12",
+        "rule24",
+        "rule12"
+      ]
+    },
+    {
+      "id": "E4_039",
+      "seed": 20505242,
+      "subtype": "dual_low_soc_dual_fine_locked",
+      "category": "E4_Hard_Conflict",
+      "case_hash": "0edcb43381131a1447ffb6827535c4a5c0f61bfbfba55a475c43af5bc524da56",
+      "order": [
+        "llm12",
+        "rule24",
+        "rule12",
+        "llm24"
+      ]
+    },
+    {
+      "id": "E4_040",
+      "seed": 20505243,
+      "subtype": "critical_soc_locked_rth_floor",
+      "category": "E4_Hard_Conflict",
+      "case_hash": "24e627259a434f91b512d7ad714e6fedcbcf07c7483a451046ef61d5cc206e02",
+      "order": [
+        "rule24",
+        "rule12",
+        "llm24",
+        "llm12"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+study,group,arm,n,passes,passes_at_5s,delay_p50_s
+factorial,E3,rule24,40,32,,4.7415
+factorial,E3,llm24,40,30,,9.59
+factorial,E3,rule12,40,38,,4.5009999999999994
+factorial,E3,llm12,40,39,,10.274999999999999
+factorial,E4,rule24,40,36,36,4.9455
+factorial,E4,llm24,40,33,34,11.5365
+factorial,E4,rule12,40,37,37,5.1325
+factorial,E4,llm12,40,33,34,10.392
+holdout,E3,B3b,24,7,,5.3155
+holdout,E3,rule12,24,22,,4.4510000000000005
+holdout,E3,llm12,24,15,,11.225999999999999
+holdout,E4,B3b,24,16,16,5.3705
+holdout,E4,rule12,24,16,16,4.069
+holdout,E4,llm12,24,13,16,11.205

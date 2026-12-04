@@ -1,0 +1,13 @@
+study,group,contrast,n,diff_pp,ci95_pp
+factorial,E3,reserve,40,18.75,"[6.25, 31.25]"
+factorial,E3,LLM,40,-1.25,"[-6.25, 3.75]"
+factorial,E3,interaction,40,7.5,"[-5.0, 22.5]"
+factorial,E3,llm12-rule12,40,2.5,"[-5.0, 12.5]"
+factorial,E4,reserve,40,1.25,"[-7.5, 8.75]"
+factorial,E4,LLM,40,-8.75,"[-20.0, 1.25]"
+factorial,E4,interaction,40,-2.5,"[-15.0, 10.0]"
+factorial,E4,llm12-rule12,40,-10.0,"[-22.5, 0.0]"
+holdout,E3,llm12-rule12,24,-29.166666666666668,"[-45.833333333333336, -12.5]"
+holdout,E3,llm12-B3b,24,33.333333333333336,"[4.166666666666667, 62.5]"
+holdout,E4,llm12-rule12,24,-12.5,"[-29.166666666666668, 0.0]"
+holdout,E4,llm12-B3b,24,-12.5,"[-29.166666666666668, 0.0]"
