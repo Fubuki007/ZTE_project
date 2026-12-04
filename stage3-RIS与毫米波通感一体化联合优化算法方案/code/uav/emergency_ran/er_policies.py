@@ -1494,12 +1494,26 @@ def _symbiotic_search_plan(
     return None, diagnostics
 
 
+def _rule_clarification(diagnostics, uavs, envelope):
+    """One public-evidence request, using the same inputs available to stage two."""
+    evidence = " ".join(diagnostics).lower()
+    if "comm_sinr" in evidence or "post_sinr_shortfall" in evidence:
+        return "communication power saturation", "authorize a reduced non-command downlink rate"
+    reserves = envelope["min_rth_pct_by_uav"]
+    tight = [u for u in uavs if u["init_soc_pct"] <= reserves[u["uav_id"]] + 12.8]
+    if tight and ("gap=" in evidence or "unserved" in evidence or "rth" in evidence or len(tight) >= 2):
+        return "battery reserve limits service continuity", "review the reserve of the constrained relay"
+    return "no feasible service assignment in the first search", "clarify service priorities"
+
+
 def run_b4_budget_reserved_symbiotic(
     bridge: ERMatlabBridge,
     llm: LLMClient,
     incident: Dict[str, Any],
     max_t1_evals: int = 24,
     phase1_t1_cap: int = 12,
+    *,
+    rule_clarification: bool = False,
 ) -> Dict[str, Any]:
     """
     Proposed Unified Budget-Reserved Neuro-Symbolic Slow-Loop Agent (B4v2):
@@ -1627,34 +1641,37 @@ def run_b4_budget_reserved_symbiotic(
             "stage1_physics_diagnostics": uniq_diags,
         }, ensure_ascii=False)
 
-        r_s2 = llm.chat(
-            messages=[{"role": "system", "content": s2_sys}, {"role": "user", "content": s2_usr}],
-            tools=T3_CLARIFY_ONLY_SCHEMA,
-            tool_choice="auto",
-            max_tokens=280,
-            temperature=0.0,
-            tag=f"B4v2_s2_{incident['incident_id']}",
-        )
-        llm_calls += 1
-        total_llm_ms += float(r_s2["latency_ms"])
-
-        b_type = ";".join(uniq_diags[:3]) or "physics_infeasible"
-        req_ovr = "request_minimal_soft_sla_or_rth_override"
-        tcalls_s2 = r_s2.get("tool_calls") or []
-        if tcalls_s2:
-            raw_a = tcalls_s2[0].get("function", {}).get("arguments", "{}")
-            try:
-                pa = json.loads(raw_a) if isinstance(raw_a, str) else raw_a
-                if isinstance(pa, dict):
-                    b_type = str(pa.get("bottleneck_type") or b_type)
-                    req_ovr = str(pa.get("requested_override") or req_ovr)
-            except Exception:
-                pass
+        if rule_clarification:
+            b_type, req_ovr = _rule_clarification(uniq_diags, snap["uavs"], incident["initial_envelope"])
         else:
-             fallback_j = _extract_json_dict(r_s2.get("content", ""))
-             if fallback_j:
-                 b_type = str(fallback_j.get("bottleneck_type") or b_type)
-                 req_ovr = str(fallback_j.get("requested_override") or req_ovr)
+            r_s2 = llm.chat(
+                messages=[{"role": "system", "content": s2_sys}, {"role": "user", "content": s2_usr}],
+                tools=T3_CLARIFY_ONLY_SCHEMA,
+                tool_choice="auto",
+                max_tokens=280,
+                temperature=0.0,
+                tag=f"B4v2_s2_{incident['incident_id']}",
+            )
+            llm_calls += 1
+            total_llm_ms += float(r_s2["latency_ms"])
+
+            b_type = ";".join(uniq_diags[:3]) or "physics_infeasible"
+            req_ovr = "request_minimal_soft_sla_or_rth_override"
+            tcalls_s2 = r_s2.get("tool_calls") or []
+            if tcalls_s2:
+                raw_a = tcalls_s2[0].get("function", {}).get("arguments", "{}")
+                try:
+                    pa = json.loads(raw_a) if isinstance(raw_a, str) else raw_a
+                    if isinstance(pa, dict):
+                        b_type = str(pa.get("bottleneck_type") or b_type)
+                        req_ovr = str(pa.get("requested_override") or req_ovr)
+                except Exception:
+                    pass
+            else:
+                 fallback_j = _extract_json_dict(r_s2.get("content", ""))
+                 if fallback_j:
+                     b_type = str(fallback_j.get("bottleneck_type") or b_type)
+                     req_ovr = str(fallback_j.get("requested_override") or req_ovr)
 
         ok_t3, rsn_t3, norm_t3 = g.validate_tool_call({
             "tool_name": "T3_ask_commander_clarification",
