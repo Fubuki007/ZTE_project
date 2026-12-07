@@ -82,7 +82,9 @@ end
 function values = stage2_sample(cfg,point,trial)
 source = fullfile(fileparts(mfilename('fullpath')),'stage2_fixed');
 previous = pwd;
-cleanup = onCleanup(@()cd(previous));
+previous_path = path;
+cleanup = onCleanup(@()restore_paths(previous,previous_path));
+addpath(fileparts(source),'-end');
 cd(source);
 p = cfg.params;
 p.SNR = cfg.snr(point);
@@ -106,6 +108,11 @@ for k=1:numel(cfg.bits)
     warning = any(range<=cfg.warning_range_m);
     values(k,:) = [squared,inside,warning,elapsed];
 end
+end
+
+function restore_paths(folder,saved_path)
+cd(folder);
+path(saved_path);
 end
 
 function mse = pairing_mse(estimate,truth)
