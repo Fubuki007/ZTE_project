@@ -13,8 +13,11 @@ num_candidates=max(2*Q,8);
 % ---- 2. 去相位后作RD检测 ----
 U=size(rx_cube.symbol,1); P=zeros(Ns,L);
 fixed = isfield(params,'fixed_bits');
+full = isfield(params,'full_fixed') && fixed;
+bits = 0;
 if fixed
-    [rd_codes,rd_step] = fixed_codes(rx_cube.rd,params.fixed_bits);
+    bits = params.fixed_bits;
+    [rd_codes,rd_step] = fixed_codes(rx_cube.rd,bits);
 end
 for k=1:U
     S=reshape(rx_cube.symbol(k,:),Ns,L);
@@ -25,8 +28,11 @@ for k=1:U
     else
         y=rx_cube.rd.*phase;
     end
-    RD=fft(y,Ns,1);
-    RD=fftshift(fft(RD,L,2),2);
+    if full
+        RD=fftshift(fixed_fft(fixed_fft(y,Ns,1,bits),L,2,bits),2);
+    else
+        RD=fftshift(fft(fft(y,Ns,1),L,2),2);
+    end
     P=P+abs(RD).^2; % 合并各用户的距离-多普勒功率谱。
 
 end
@@ -80,7 +86,18 @@ for ii = 1:numel(idx)
         end
         snapshots(:,k)=snap(:);
     end
-    [left,~,~]=svd(snapshots,'econ'); % 提取多用户空间快拍的主导方向用于测角。
+    if full
+        [~,strongest] = max(vecnorm(snapshots));
+        dominant = snapshots(:,strongest);
+        for repeat = 1:12
+            projected = fixed_matmul(snapshots',dominant,bits);
+            dominant = fixed_matmul(snapshots,projected,bits);
+            dominant = fixed_quantize(dominant/max(norm(dominant),eps),bits,1);
+        end
+        left = dominant;
+    else
+        [left,~,~]=svd(snapshots,'econ'); % 提取多用户空间快拍的主导方向用于测角。
+    end
     spatial_snap=reshape(left(:,1),Mx,My);
     saved_snapshots{detected+1}=spatial_snap;
     [theta_val,phi_val] = estimate_angle(spatial_snap,params);
@@ -94,6 +111,7 @@ for ii = 1:numel(idx)
     if abs(denom_interp) > eps
         delta_r = 0.5 * (Pl - Pr) / denom_interp;
         delta_r = max(min(delta_r, 0.5), -0.5);
+        if full, delta_r = fixed_quantize(delta_r,bits,.5); end
         nr_frac = nr_frac + delta_r;
     end
     R_val = mod(-params.c * nr_frac / (2 * Ns * delta_f), Rmax);
@@ -107,6 +125,7 @@ for ii = 1:numel(idx)
         if abs(denom_interp) > eps
             delta_v = 0.5 * (Pl - Pr) / denom_interp;
             delta_v = max(min(delta_v, 0.5), -0.5);
+            if full, delta_v = fixed_quantize(delta_v,bits,.5); end
             nv_frac = nv_frac + delta_v;
         end
     end
@@ -138,7 +157,12 @@ for refine_iter = 1:num_refine
             a_j = ax_j * ay_j.';           % (Mx, My)
             a_j_vec = a_j(:);
             a_j_vec = a_j_vec / (norm(a_j_vec) + eps);
-            y = y - a_j_vec * (a_j_vec' * y); % 从当前快拍中减去其他目标方向的投影分量。
+            if full
+                projection = fixed_matmul(a_j_vec',y,bits);
+                y = fixed_quantize(y-fixed_matmul(a_j_vec,projection,bits),bits);
+            else
+                y = y - a_j_vec * (a_j_vec' * y); % 从当前快拍中减去其他目标方向的投影分量。
+            end
         end
         if norm(y) < 0.1 * y_orig_norm
             y = saved_snapshots{i}(:);
@@ -149,7 +173,11 @@ for refine_iter = 1:num_refine
 end
 estimate=[R_est(:),v_est(:),theta_est(:),phi_est(:)];
 peak=P(sub2ind(size(P),selected_ir(1:detected),selected_iv(1:detected)));
-info.locked=detected==Q && all(peak/max(median(P(:)),eps)>45); % 全部目标峰相对功率谱中位数超过门限，才进入精估计。
+if full
+    info.locked=detected==Q && all(peak>45*max(median(P(:)),eps));
+else
+    info.locked=detected==Q && all(peak/max(median(P(:)),eps)>45); % 全部目标峰相对功率谱中位数超过门限，才进入精估计。
+end
 info.runtime=toc(t_baseline);
 end
 
@@ -157,10 +185,15 @@ function [theta_val,phi_val] = estimate_angle(spatial_snap,params)
 % 相邻阵元相位差，两处测角共用。
 sx1 = spatial_snap(1:end-1, :);
 sx2 = spatial_snap(2:end, :);
-phi_x = angle(sum(conj(sx1(:)) .* sx2(:)));
 sy1 = spatial_snap(:, 1:end-1);
 sy2 = spatial_snap(:, 2:end);
-phi_y = angle(sum(conj(sy1(:)) .* sy2(:)));
+if isfield(params,'full_fixed') && isfield(params,'fixed_bits')
+    phi_x = angle(fixed_matmul(sx1(:)',sx2(:),params.fixed_bits));
+    phi_y = angle(fixed_matmul(sy1(:)',sy2(:),params.fixed_bits));
+else
+    phi_x = angle(sum(conj(sx1(:)) .* sx2(:)));
+    phi_y = angle(sum(conj(sy1(:)) .* sy2(:)));
+end
 u_hat = -phi_x * params.lambda / (2 * pi * params.d);
 v_hat = -phi_y * params.lambda / (2 * pi * params.d);
 u_hat = max(min(u_hat, 1), -1); % 方向余弦限制在物理可行范围内。

@@ -3,7 +3,7 @@ function fixed_rmse_sweep(folder,action,worker,workers)
 folder = char(folder);
 manifest = fullfile(folder,'manifest.mat');
 switch action
-    case {'formal','smoke'}
+    case {'formal','smoke','formal-full','smoke-full'}
         cfg = configure(action);
         if isfile(manifest)
             previous = load(manifest,'cfg');
@@ -34,12 +34,16 @@ cfg.sample_seed_base = 230000;
 cfg.bits = [0 24 16 12 8];
 cfg.snr_db = -60:5:10;
 cfg.trials = 300;
+if endsWith(mode,'-full')
+    cfg.full_fixed = true;
+    cfg.trials = 60;
+end
 rng(cfg.scene_seed,'twister');
 p = build_default_params();
 % 同 main_MC 的 L=256 曲线，复用全量子载波和收发阵列设置。
 p.Mx = 4;
 p.My = 4;
-if strcmp(mode,'smoke')
+if startsWith(mode,'smoke')
     cfg.snr_db = [-35 10];
     cfg.trials = 2;
     p.N = 256;
@@ -63,6 +67,7 @@ validateattributes(workers,{'numeric'},{'scalar','integer','positive'});
 validateattributes(worker,{'numeric'},{'scalar','integer','>=',1,'<=',workers});
 cases = numel(cfg.snr_db);
 total = cases*cfg.trials;
+full_fixed = isfield(cfg,'full_fixed');
 for index = worker:workers:total
     filename = fullfile(folder,sprintf('sample_%04d.mat',index));
     if isfile(filename)
@@ -72,6 +77,11 @@ for index = worker:workers:total
     sample = struct('index',index,'trial',trial,'snr_db',cfg.snr_db(snr_index), ...
         'seed',cfg.sample_seed_base+index,'mse',zeros(numel(cfg.bits),4), ...
         'locked',false(numel(cfg.bits),1),'seconds',zeros(numel(cfg.bits),1));
+    if full_fixed
+        sample.sinr_min_db = nan(numel(cfg.bits),1);
+        sample.energy = nan(numel(cfg.bits),1);
+        sample.feasible = false(numel(cfg.bits),1);
+    end
     p = cfg.params;
     p.SNR = sample.snr_db;
     timer = tic;
@@ -83,6 +93,7 @@ for index = worker:workers:total
         variant = p;
         if cfg.bits(method) > 0
             variant.fixed_bits = cfg.bits(method);
+            if full_fixed, variant.full_fixed = true; end
         end
         method_timer = tic;
         result = ris_sensing(variant,data,noise_power);
@@ -90,6 +101,12 @@ for index = worker:workers:total
         sample.mse(method,:) = compare.rmse.^2;
         sample.locked(method) = result.locked;
         sample.seconds(method) = toc(method_timer);
+        if full_fixed && result.locked
+            sample.sinr_min_db(method) = min(10*log10(result.sinr));
+            sample.energy(method) = min(cellfun(@(d) d.min_energy,result.design));
+            sample.feasible(method) = all(result.sinr>=10.^(p.comm_sinr_db/10)) && ...
+                all(cellfun(@(d) d.power<=1+1e-6,result.design));
+        end
     end
     assert(all(isfinite(sample.mse),'all'),'Nonfinite error in sample %d',index);
     save_checkpoint(filename,'sample',sample);

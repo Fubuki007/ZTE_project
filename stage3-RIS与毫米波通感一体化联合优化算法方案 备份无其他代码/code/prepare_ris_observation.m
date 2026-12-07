@@ -29,6 +29,12 @@ for q=1:size(initial,1)
     end
 end
 % ---- 3. 正交化投影基，去除重复方向并保持投影后的白噪声性质 ----
+if isfield(p,'full_fixed') && isfield(p,'fixed_bits')
+    cutoff = max(vecnorm(B))*max(1e-4,2^(2-p.fixed_bits));
+    [obs.B,~] = fixed_qr(fixed_quantize(B,p.fixed_bits),p.fixed_bits,cutoff);
+    obs.rank = size(obs.B,2);
+    return;
+end
 G=B'*B; G=(G+G')/2; [R,flag]=chol(G);
 if flag==0 && rcond(R)>1e-4
     obs.B=B/R; obs.rank=size(B,2); % 正对角Cholesky给出固定、可复现的基相位。

@@ -10,6 +10,6 @@ if peak == 0
 else
     step = 2^ceil(log2(peak/upper));
 end
-codes = complex(min(upper,max(lower,round(real(x)/step))), ...
-                min(upper,max(lower,round(imag(x)/step))));
+codes = complex(min(upper,max(lower,round(real(x)./step))), ...
+                min(upper,max(lower,round(imag(x)./step))));
 end

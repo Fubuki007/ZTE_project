@@ -11,6 +11,12 @@ Q = size(z,1);
 scale = repmat([.05 1 .2 .2],Q,1); % 缩放系数,帮助稳定求解, 平衡距离、速度和角度的不同数值尺度。
 limit = repmat([max(.6,2*p.resolution), ...
     max(10,p.lambda/(p.K*p.Ts)),15,30],Q,1); % 防止迭代偏离粗估计太远, 距离、速度和两角度相对粗估计的允许偏移。
+bits = 0;
+if isfield(p,'full_fixed') && isfield(p,'fixed_bits')
+    bits = p.fixed_bits;
+end
+mul = @(a,b) fixed_matmul(a,b,bits);
+quantize = @(x) fixed_quantize(x,bits);
 
 % 固定迭代轮数，每轮更新模板、幅度与目标参数。
 for iteration = 1:p.fine_iterations
@@ -18,9 +24,13 @@ for iteration = 1:p.fine_iterations
     [D,derivatives] = path_dictionary(z,obs,design,p,true); % D=[D_1,...,D_Q]，同时计算参数导数。
 
     % ---- 3. 固定目标参数，最小二乘拟合路径复幅度 ----
-    inverse = pinv(D,1e-8); % 文档中的D伪逆。
-    alpha = inverse*y; % 各目标各路径的复系数alpha。
-    residual = y-D*alpha; % 残差e=y-D*alpha。
+    if bits == 0
+        inverse = pinv(D,1e-8); % 文档中的D伪逆。
+        alpha = inverse*y;
+    else
+        [alpha,basis] = solve_fixed(D,y,bits);
+    end
+    residual = quantize(y-mul(D,alpha));
     cost = norm(residual)^2;
 
     % ---- 4. 构造有效雅可比，消去幅度变化对参数修正的影响 ----
@@ -29,15 +39,23 @@ for iteration = 1:p.fine_iterations
         count=size(D,2)/Q; columns=(q-1)*count+(1:count); % 取当前目标的全部路径列。
         for parameter = 1:4
             j = q+(parameter-1)*Q; % 参数列按全部距离、全部速度、两类角度排列。
-            J(:,j)=derivatives{q,parameter}*alpha(columns)*scale(q,parameter);
+            J(:,j)=mul(derivatives{q,parameter},alpha(columns))*scale(q,parameter);
         end
     end
-    J = J-D*(inverse*J); % J_eff：去除可由路径幅度变化解释的导数分量。
+    if bits == 0
+        J = J-D*(inverse*J);
+    elseif ~isempty(basis)
+        J = quantize(J-mul(basis,mul(basis',J)));
+    end
 
     % ---- 5. 最小化线性化残差，求距离、速度和角度增量 ----
     Jreal = [real(J);imag(J)]; % 堆叠实部、虚部，参数增量取实数。
     ereal = [real(residual);imag(residual)];
-    step = lsqminnorm(Jreal,ereal); % 稳定求解文档中的实数最小二乘。
+    if bits == 0
+        step = lsqminnorm(Jreal,ereal);
+    else
+        step = solve_fixed(Jreal,ereal,bits);
+    end
     dz = reshape(step,Q,4).*scale; % 恢复为各目标的实际参数增量。
 
     % ---- 6. 搜索步长：更新参数、重估幅度，保留残差更小的结果 ----
@@ -50,7 +68,7 @@ for iteration = 1:p.fine_iterations
             continue;
         end
         Dnew = path_dictionary(candidate,obs,design,p,false);
-        new_residual = y-Dnew*(pinv(Dnew,1e-8)*y); % 用新模板重估幅度，比较实际拟合误差。
+        new_residual = fit_residual(Dnew,y,bits);
         if norm(new_residual)^2 < cost
             z = candidate;
             break; % 接受首个使实际残差下降的步长。
@@ -60,7 +78,30 @@ end
 
 % ---- 7. 输出精估计参数z及最终拟合残差 ----
 D=path_dictionary(z,obs,design,p,false);
-info=struct('iterations',iteration,'residual',norm(y-D*(pinv(D,1e-8)*y))^2,'num_paths',4);
+info=struct('iterations',iteration,'residual',norm(fit_residual(D,y,bits))^2,'num_paths',4);
+end
+
+function residual = fit_residual(D,y,bits)
+if bits == 0
+    residual = y-D*(pinv(D,1e-8)*y);
+else
+    alpha = solve_fixed(D,y,bits);
+    residual = fixed_quantize(y-fixed_matmul(D,alpha,bits),bits);
+end
+end
+
+function [solution,basis] = solve_fixed(A,b,bits)
+% 先平衡列，避免距离、速度和角度单位决定数值秩。
+scales = max(vecnorm(A),1e-12);
+A = fixed_quantize(A./scales,bits);
+[basis,R,order] = fixed_qr(A,bits,max(1e-8,2^(2-bits)));
+solution = zeros(size(A,2),1,'like',A);
+rankA = size(basis,2);
+if rankA > 0
+    rhs = fixed_matmul(basis',b,bits);
+    solution(order(1:rankA)) = fixed_tri_solve(R,rhs,bits);
+end
+solution = solution./scales.';
 end
 
 
@@ -68,6 +109,10 @@ function [D,derivatives] = path_dictionary(z,obs,design,p,compute_derivatives)
 % D：每个目标的四路径共享同一组距离、速度和角度。
 % 两组RIS配置使用实际发送符号，共同构造四路径模板。
 Q=size(z,1); M=p.Mx*p.My;
+bits = 0;
+if isfield(p,'full_fixed') && isfield(p,'fixed_bits')
+    bits = p.fixed_bits;
+end
 % ---- 模板排列：按目标分组，每组为DD、RD、DR、RR ----
 C=4; % 每个目标仅含DD、RD、DR、RR四个路径复系数。
 rows=M*sum(cellfun(@(o) o.rank,obs));
@@ -89,7 +134,7 @@ for s=1:2
 
     for q=1:Q
         a=path_coefficients(z(q,:),d,p); % 共同几何参数确定各路径时延、多普勒和空间响应。
-        illumination=a.illumination*o.symbol; % 采用本配置实际发送的多用户符号。
+        illumination=fixed_matmul(a.illumination,o.symbol,bits); % 采用本配置实际发送的多用户符号。
         % 频率维相位描述传播时延，时间维相位描述多普勒。
         pn=exp(-1j*2*pi*p.delta_f/p.c*o.n*a.distance(frequencies));
         pl=exp(1j*2*pi*o.time*a.doppler(frequencies));
@@ -120,7 +165,13 @@ for s=1:2
                     +path_waves(phase,di)).*w+base.*dw;
             end
         end
-        projected=o.B'*waves; % 将模板及其导数投影到与接收数据相同的观测域。
+        % 每列单独缩放，有限差分导数和回波模板量级不同。
+        if bits == 0
+            projected=o.B'*waves;
+        else
+            column_scale=max(max(abs(waves),[],1),1e-12);
+            projected=fixed_matmul(o.B',waves./column_scale,bits).*column_scale;
+        end
         
         % 组合空间与时频响应，得到路径列d_a,q。
         for path=1:C

@@ -60,7 +60,7 @@ fprintf('Verified and aggregated %d/%d paired samples in %s\n',total,total,folde
         end
         legend_box = legend(ax,line,labels,'Orientation','horizontal');
         legend_box.Layout.Tile = 'south';
-        if strcmp(cfg.mode,'smoke')
+        if startsWith(cfg.mode,'smoke')
             title(layout,'Smoke test');
         end
         exportgraphics(layout,fullfile(folder,[name '.png']),'Resolution',240);
