@@ -1,9 +1,11 @@
-function result = ris_sensing(p)
+function result = ris_sensing(p,data,noise_power)
 % RIS辅助通感流程。
 % RD检测使用完整网格，粗测角和精估计使用覆盖完整观测范围的抽取样本。
 
 % ---- 1. 16QAM、ZF预编码与直达回波 ----
-[data, noise_power] = simulate_radar_channel_3d(p);
+if nargin == 1
+    [data, noise_power] = simulate_radar_channel_3d(p);
+end
 
 % ---- 2. 距离/速度检测与二维角度粗估计 ----
 [initial, info] = joint_estimator_fast(data, p); % initial每行代表一个目标[距离, 径向速度, 俯仰角, 方位角]
@@ -61,7 +63,11 @@ for s = 1:2
     Y = Y+sqrt(noise_power/2)*(randn(size(Y))+1j*randn(size(Y)));
     
     t = tic;
-    projected{s} = reshape(Y*conj(obs{s}.B),[],1);
+    if isfield(p,'fixed_bits')
+        projected{s} = reshape(fixed_matmul(Y,conj(obs{s}.B),p.fixed_bits),[],1);
+    else
+        projected{s} = reshape(Y*conj(obs{s}.B),[],1);
+    end
     result.runtime = result.runtime+toc(t);
     sinr(:,s) = design{s}.sinr;
 end

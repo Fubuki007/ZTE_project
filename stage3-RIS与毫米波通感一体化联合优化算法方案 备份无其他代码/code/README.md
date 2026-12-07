@@ -53,3 +53,25 @@ main中的“无RIS”表示原版直达回波粗估计，“RIS辅助”表示�
 - `snr_rx_*.mat`、`snr_cpi_*.mat`：`NMC`和`snr`（1×2，在线性功率域平均后转换为dB）。
 - `runtime_tx_*.mat`、`runtime_rx_*.mat`、`runtime_ris_*.mat`：`Nrepeat`和`latency`（1×2，平均处理与观测总时长，单位s）。
 
+## 定点位宽与感知 RMSE
+
+正式实验复用 `main_MC` 的 256 符号工况。发射阵和接收阵均为 4×4，RIS 为 16×16，子载波数为 12672，CPI 为 256 个符号。输入 SNR 从 −60 到 10 dB 每 5 dB 取一点，每点 300 个配对样本。两目标场景按 `scene_seed` 生成一次，每个样本的通信符号和噪声按其独立种子生成。该样本的 `double`、24、16、12 和 8 位版本共用粗估计回波以及 RIS 阶段的符号与噪声随机数。位宽改变估计值时，RIS 设计和回波也会随之变化。RIS 相位档位固定为原项目的 2 位。
+
+采用混合精度。定点覆盖距离–多普勒 FFT 前的复数去相位、粗测角快拍乘加，以及 RIS 接收回波投影乘加。FFT、谱峰检测、SVD、RIS/波束优化和精估计求解沿用原 `double` 运算。每个复数操作数按块选择二进制步长，实部、虚部各用所扫的有符号位宽，最近值舍入（中点远离零），超界饱和。去相位系数的幅度上界固定为 1，其余块按本块最大幅度确定步长。复乘保留全精度，点积用加宽整数累加，随后恢复到物理量纲供浮点模块使用。MATLAB 以能精确表示的双精度整数执行乘加，长点积分拆后在 `int64` 合并。这是数值仿真，未测量硬件时延或资源占用。
+
+Linux 服务器运行命令（将 `MATLAB_BIN` 和输出路径设为本机值）：
+
+```bash
+MATLAB_BIN=/path/to/matlab ZTE_FIXED_RELEASE=<git-commit> bash run_fixed_rmse.sh formal /path/to/results 12
+```
+
+`manifest.mat` 保存版本、物理参数、扫描配置和种子。`sample_*.mat` 保存每个配对样本的种子、各位宽的均方误差、锁定标志和耗时；有效文件数即完成样本数。每个 MATLAB 进程单线程，在 `worker_*.log` 记录实际完成样本。用同一版本和输出目录重跑可以跳过完成的样本。全部 4500 个样本均通过编号、种子和指标校验后生成 `rmse.csv`、`rmse.mat` 及距离、速度、角度三张图（PNG 和 MATLAB FIG）。每点汇总所有样本与目标的平方误差后开方；未锁定样本按原实现保留粗估计并计入 RMSE，同时汇报锁定率。角度图分别给出俯仰和方位。
+
+本地可执行以下冒烟测试，使用独立输出目录，生成的图标有 `Smoke test`：
+
+```matlab
+folder = fullfile(tempdir,'stage3_fixed_rmse_smoke');
+fixed_rmse_sweep(folder,'smoke');
+fixed_rmse_sweep(folder,'run',1,1);
+fixed_rmse_sweep(folder,'plot');
+```

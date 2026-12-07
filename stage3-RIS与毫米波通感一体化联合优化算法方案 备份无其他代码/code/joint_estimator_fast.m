@@ -12,10 +12,19 @@ nms_r=max(2,ceil(0.35/(params.c/(2*params.B)))); nms_v=2;
 num_candidates=max(2*Q,8);
 % ---- 2. 去相位后作RD检测 ----
 U=size(rx_cube.symbol,1); P=zeros(Ns,L);
+fixed = isfield(params,'fixed_bits');
+if fixed
+    [rd_codes,rd_step] = fixed_codes(rx_cube.rd,params.fixed_bits);
+end
 for k=1:U
     S=reshape(rx_cube.symbol(k,:),Ns,L);
     phase=conj(S./abs(S)); % 消除当前用户已知符号的相位，保留回波传播相位。
-    y=rx_cube.rd.*phase;
+    if fixed
+        [phase_codes,phase_step] = fixed_codes(phase,params.fixed_bits,1);
+        y = (rd_codes.*phase_codes)*(rd_step*phase_step);
+    else
+        y=rx_cube.rd.*phase;
+    end
     RD=fft(y,Ns,1);
     RD=fftshift(fft(RD,L,2),2);
     P=P+abs(RD).^2; % 合并各用户的距离-多普勒功率谱。
@@ -63,7 +72,12 @@ for ii = 1:numel(idx)
     snapshots=zeros(Mx*My,U);
     for k=1:U
         weights=conj(rx_cube.symbol_sub(k,:)./abs(rx_cube.symbol_sub(k,:))).'.*W_focus(:);
-        snap=reshape(rx_cube.sub,Mx*My,[])*weights;
+        samples=reshape(rx_cube.sub,Mx*My,[]);
+        if fixed
+            snap=fixed_matmul(samples,weights,params.fixed_bits);
+        else
+            snap=samples*weights;
+        end
         snapshots(:,k)=snap(:);
     end
     [left,~,~]=svd(snapshots,'econ'); % 提取多用户空间快拍的主导方向用于测角。
