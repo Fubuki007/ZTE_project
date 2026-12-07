@@ -75,3 +75,7 @@ fixed_rmse_sweep(folder,'smoke');
 fixed_rmse_sweep(folder,'run',1,1);
 fixed_rmse_sweep(folder,'plot');
 ```
+
+2026-12-07 的正式运行已在 MATLAB R2022b 服务器完成并校验 4500 个配对样本。[结果目录](results_fixed_rmse_20261207/)包含三张图的 PNG、可编辑 FIG、RMSE 数据表和实验配置。用于运行的代码版本为 `b74abb59eca74bbeb6c36161a7643270a1908ce6`。逐样本断点与进程日志保存在服务器的 `RIS_stage3_fixed_rmse/runs/formal_20261207` 中。
+
+在 −30 到 10 dB，四档定点的距离、速度、俯仰角和方位角 RMSE 相对 `double` 的差异绝对值均小于 1.72%。在 −35 dB，24 位距离 RMSE 从 5.02 mm 升至 7.05 mm，12 位速度 RMSE 从 0.128 m/s 升至 0.168 m/s。全域的各档锁定率一致，RMSE 随位宽降低未呈现单调恶化。以上结果对应本实验的双目标场景和选定的定点运算范围。
