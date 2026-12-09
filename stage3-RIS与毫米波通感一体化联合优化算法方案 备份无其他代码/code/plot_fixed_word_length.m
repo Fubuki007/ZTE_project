@@ -124,6 +124,8 @@ for j = 1:numel(labels)
     end
     xticks(ax,words);
     xlim(ax,[words(1)-1 words(end)+1]);
+    values = rmse(:,j,:);
+    ylim(ax,[min(values,[],'all')/1.35, max(values,[],'all')*1.35]);
     ylabel(ax,labels{j});
     grid(ax,'on');
     box(ax,'on');

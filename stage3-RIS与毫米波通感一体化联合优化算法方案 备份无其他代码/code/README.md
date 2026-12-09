@@ -101,3 +101,13 @@ fixed_rmse_sweep(folder,'plot');
 - [三期感知 RMSE](results_full_fixed_20261207/full/rmse.csv)。10 dB 时，8 位距离 RMSE 从 0.0271 mm 升至 0.300 mm，速度从 0.000637 m/s 升至 0.00659 m/s，俯仰角从 0.00688° 升至 0.194°，方位角从 0.0199° 升至 0.500°。−20 dB 时，12 位距离和速度 RMSE 分别约为原版的 2.73 倍和 3.11 倍。整体差值包含求解方法近似与位宽效应。
 - [二期感知和阈值判决](results_full_fixed_20261207/stage2/metrics.csv)。−10 和 +10 dB 的 20 帧中，各位宽均未发生误报或漏报。−35 dB 时，8 位相对双精度多漏报 1 帧、少误报 1 帧。每档每个 SNR 只有 10 帧在阈值内、10 帧在阈值外。
 - [RIS 独立优化](results_full_fixed_20261207/ris/metrics.csv)。60 组中各档均通过功率和 10 dB SINR 约束。平均最弱目标照射能量为原 `coneprog` 0.92948、PDHG 双精度 0.89138、PDHG 8 位 0.87070。更换求解器的相对差异为 4.10%，8 位相对 PDHG 双精度的进一步差异为 2.32%。
+
+## RMSE 随定点位宽变化
+
+[位宽对照图](results_bitwidth_20261209/rmse_vs_word_length.pdf)选取三期实验的 +10 dB 工况，共 60 个配对样本。无 RIS 曲线由原始种子重新生成同一份直达回波并运行粗估计。RIS 辅助曲线使用扩展实验保存的最终精估计误差，双精度使用原始配对断点。两条虚线分别表示各自的双精度基线。比较反映原项目两条处理链路的差异，包含第二阶段观测与精估计的影响。
+
+[位宽数据表](results_bitwidth_20261209/bitwidth_rmse.csv)中的位宽 0 表示双精度。每项 RMSE 先平均各帧的目标均方误差，再开平方。以完整配对帧为单位 bootstrap 重采样 10,000 次，种子 20261209。表中记录了 RIS 辅助与无 RIS 的 RMSE 比值，以及 RIS 辅助各档位宽与其双精度基线的比值和 95% 区间。区间对应本工况内的样本波动。MAT 证据文件保存逐帧均方误差、种子、源版本和配置。
+
++10 dB 下，四档位宽的 RIS 辅助/无 RIS RMSE 比值在四项指标上的 95% 区间上限均低于 1。以 8 位方位角为例，RMSE 从无 RIS 粗估计的 0.879° 降到 RIS 辅助精估计的 0.500°，比值约 0.568，区间为 0.516–0.620。RIS 辅助从 8 位升到 12 位时，四项 RMSE 均明显下降。12 位相对其双精度基线的点估计差在 2.8%–9.1%，结论限于本 +10 dB 工况。
+
+在扩展实验源版本的 MATLAB 代码目录启动 `plot_fixed_word_length('run',out,experiment,reference,worker,workers)`，其中 `experiment` 指扩展实验的 `formal-full` 断点目录，`reference` 指上一轮的 `formal_20261207` 断点目录。按 worker 分片补算后，运行 `plot_fixed_word_length('plot',out,experiment,reference,1,1)` 汇总。正式样本和日志保留在服务器。
