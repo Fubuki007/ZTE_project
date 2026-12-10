@@ -1,5 +1,16 @@
 function plot_fixed_word_length(action,folder,experiment,reference,worker,workers)
 % Rebuild the no-RIS estimate on the same raw samples as the completed RIS run.
+if strcmp(action,'redraw')
+    % Redraw from the delivered evidence without rerunning the simulations.
+    evidence = load(fullfile(experiment,'bitwidth_evidence.mat'));
+    cfg = evidence.cfg;
+    assert(isequal(size(evidence.mse),[cfg.trials,numel(cfg.bits),4,2]) && ...
+        numel(unique(evidence.seeds)) == cfg.trials && all(isfinite(evidence.mse) & evidence.mse>=0,'all'));
+    rmse = reshape(sqrt(mean(evidence.mse,1)),numel(cfg.bits),4,2);
+    assert(isequal(rmse,evidence.rmse),'RMSE does not match the saved trial errors.');
+    render_individual(folder,rmse,cfg,evidence.snr);
+    return;
+end
 run = load(fullfile(experiment,'manifest.mat'),'cfg');
 baseline = load(fullfile(reference,'manifest.mat'),'cfg');
 cfg = run.cfg;
@@ -108,47 +119,86 @@ save(fullfile(folder,'bitwidth_evidence.mat'),'mse','seeds','cfg','reference_rel
 
 fig = figure('Visible','off','Color','w','Position',[100 100 980 695]);
 layout = tiledlayout(fig,2,2,'TileSpacing','compact','Padding','compact');
-[words,order] = sort(cfg.bits(2:end));
-palette = [.14 .34 .77; .00 .50 .40];
-markers = {'o','s'};
 for j = 1:numel(labels)
     ax = nexttile(layout);
-    set(ax,'YScale','log','FontSize',11,'YMinorGrid','off','GridAlpha',.17);
-    hold(ax,'on');
-    h = gobjects(1,4);
-    for k = 1:2
-        line_color = palette(k,:);
-        h(k+2) = yline(ax,rmse(1,j,k),'--','Color',.67*line_color+.33,'LineWidth',1.3);
-        h(k) = plot(ax,words,rmse(order+1,j,k),['-' markers{k}], ...
-            'Color',line_color,'MarkerFaceColor',line_color,'LineWidth',1.9,'MarkerSize',5.5);
-    end
-    xticks(ax,words);
-    xlim(ax,[words(1)-1 words(end)+1]);
-    values = rmse(:,j,:);
-    ylim(ax,[min(values,[],'all')/1.35, max(values,[],'all')*1.35]);
-    ylabel(ax,labels{j});
-    grid(ax,'on');
-    box(ax,'on');
+    h = draw_metric(ax,rmse(:,j,:),cfg.bits,labels{j});
 end
 title(layout,{'Sensing RMSE vs. fixed-point word length', ...
     sprintf('Input SNR %+d dB  |  %d paired trials  |  %s subcarriers, %d OFDM symbols', ...
     snr,cfg.trials,string(cfg.params.N),cfg.params.K)},'FontSize',14,'FontWeight','bold');
 xlabel(layout,'Fixed-point word length (bits)','FontSize',12);
-key = legend(ax,h,{'No RIS · coarse estimate','RIS-aided · refined estimate', ...
-    'No RIS · double','RIS-aided · double'},'NumColumns',4);
-key.Layout.Tile = 'south';
-drawnow;
-name = fullfile(folder,'rmse_vs_word_length');
-exportgraphics(layout,[name '.png'],'Resolution',240);
-exportgraphics(layout,[name '.pdf'],'ContentType','vector');
-savefig(fig,[name '.fig']);
-close(fig);
+add_legend(ax,h,4);
+export_figure(fig,layout,fullfile(folder,'rmse_vs_word_length'));
 fprintf('Verified and exported %d paired trials at %+d dB.\n',cfg.trials,snr);
 
     function values = rmse_column(branch)
         values = rmse(:,:,branch);
         values = values(:);
     end
+end
+
+function render_individual(folder,rmse,cfg,snr)
+if ~isfolder(folder), mkdir(folder); end
+names = {'range','velocity','elevation','azimuth'};
+titles = {'Range RMSE','Velocity RMSE','Elevation RMSE','Azimuth RMSE'};
+units = {'m','m/s','deg','deg'};
+for j = 1:numel(names)
+    fig = figure('Visible','off','Color','w','Position',[100 100 720 490]);
+    layout = tiledlayout(fig,1,1,'Padding','loose');
+    ax = nexttile(layout);
+    h = draw_metric(ax,rmse(:,j,:),cfg.bits,sprintf('%s (%s)',titles{j},units{j}));
+    title(layout,sprintf('%s vs. fixed-point word length',titles{j}), ...
+        'FontSize',16,'FontWeight','bold');
+    subtitle(layout,sprintf('Input SNR %+d dB | %d paired trials | %d subcarriers | CPI %d symbols', ...
+        snr,cfg.trials,cfg.params.N,cfg.params.K),'FontSize',11);
+    xlabel(layout,'Fixed-point word length (bits)','FontSize',12);
+    add_legend(ax,h,2);
+    name = fullfile(folder,[names{j} '_rmse_vs_word_length']);
+    % Reserve page margins around the title, y-label, and legend.
+    set(fig,'PaperUnits','inches','PaperSize',[7.8 5.4], ...
+        'PaperPositionMode','manual','PaperPosition',[.2 .18 7.4 5.04]);
+    drawnow;
+    print(fig,[name '.png'],'-dpng','-r240');
+    print(fig,[name '.pdf'],'-dpdf','-painters');
+    savefig(fig,[name '.fig']);
+    close(fig);
+end
+fprintf('Exported four separate figures from %d paired trials at %+d dB.\n',cfg.trials,snr);
+end
+
+function h = draw_metric(ax,values,bits,label)
+[words,order] = sort(bits(2:end));
+palette = [.14 .34 .77; .00 .50 .40];
+markers = {'o','s'};
+set(ax,'YScale','log','FontSize',11,'YMinorGrid','off','GridAlpha',.17);
+hold(ax,'on');
+h = gobjects(1,4);
+for k = 1:2
+    line_color = palette(k,:);
+    h(k+2) = yline(ax,values(1,1,k),'--','Color',.67*line_color+.33,'LineWidth',1.3);
+    h(k) = plot(ax,words,values(order+1,1,k),['-' markers{k}], ...
+        'Color',line_color,'MarkerFaceColor',line_color,'LineWidth',1.9,'MarkerSize',5.5);
+end
+xticks(ax,words);
+xlim(ax,[words(1)-1 words(end)+1]);
+ylim(ax,[min(values,[],'all')/1.35, max(values,[],'all')*1.35]);
+ylabel(ax,label);
+grid(ax,'on');
+box(ax,'on');
+end
+
+function add_legend(ax,h,columns)
+key = legend(ax,h,{'No RIS: coarse estimate','RIS-aided: refined estimate', ...
+    'No RIS: double','RIS-aided: double'},'NumColumns',columns);
+key.Layout.Tile = 'south';
+end
+
+function export_figure(fig,layout,name)
+drawnow;
+exportgraphics(layout,[name '.png'],'Resolution',240);
+exportgraphics(layout,[name '.pdf'],'ContentType','vector');
+savefig(fig,[name '.fig']);
+close(fig);
 end
 
 function ci = interval(replicates)
