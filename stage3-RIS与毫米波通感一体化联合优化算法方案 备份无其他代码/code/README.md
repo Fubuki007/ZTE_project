@@ -111,3 +111,5 @@ fixed_rmse_sweep(folder,'plot');
 +10 dB 下，四档位宽的 RIS 辅助/无 RIS RMSE 比值在四项指标上的 95% 区间上限均低于 1。以 8 位方位角为例，RMSE 从无 RIS 粗估计的 0.879° 降到 RIS 辅助精估计的 0.500°，比值约 0.568，区间为 0.516–0.620。RIS 辅助从 8 位升到 12 位时，四项 RMSE 均明显下降。12 位相对其双精度基线的点估计差在 2.8%–9.1%，结论限于本 +10 dB 工况。
 
 在扩展实验源版本的 MATLAB 代码目录启动 `plot_fixed_word_length('run',out,experiment,reference,worker,workers)`，其中 `experiment` 指扩展实验的 `formal-full` 断点目录，`reference` 指上一轮的 `formal_20261207` 断点目录。按 worker 分片补算后，运行 `plot_fixed_word_length('plot',out,experiment,reference,1,1)` 汇总。正式样本和日志保留在服务器。
+
+后续用原来的 60 个种子补跑了 32 位，输出为[四张独立图及复现包](results_bitwidth_20261209/stage3_bitwidth_figures_and_code.zip)。本 +10 dB 工况下，两条链路各项 RMSE 的 32 位与 24 位相对差异均低于 0.03%。四联图保留为初次交付的版本，最新图使用独立文件。
