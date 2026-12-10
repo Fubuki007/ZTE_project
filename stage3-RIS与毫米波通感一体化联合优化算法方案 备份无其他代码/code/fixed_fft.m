@@ -49,7 +49,11 @@ group = reshape(permute(reshape(x,radix,inner,columns),[2 1 3]),inner,[]);
 group = transform(group,radices(2:end),stages(2:end,:),bits);
 group = fixed_quantize(reshape(group,inner,radix,columns).*stages{1,1},bits);
 packed = reshape(permute(group,[2 1 3]),radix,[]);
-% 二进制定点数的复数短点积在双精度整数有效范围内。
-rows = stages{1,2}*packed;
+if bits > 24
+    rows = fixed_matmul(stages{1,2},packed,bits);
+else
+    % 低位宽下，复数短点积在双精度整数有效范围内。
+    rows = stages{1,2}*packed;
+end
 y = fixed_quantize(reshape(permute(reshape(rows,radix,inner,columns),[2 1 3]),n,[]),bits);
 end

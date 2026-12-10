@@ -1,14 +1,22 @@
 function plot_fixed_word_length(action,folder,experiment,reference,worker,workers)
 % Rebuild the no-RIS estimate on the same raw samples as the completed RIS run.
-if strcmp(action,'redraw')
+if strcmp(action,'redraw') || strcmp(action,'summarize')
     % Redraw from the delivered evidence without rerunning the simulations.
-    evidence = load(fullfile(experiment,'bitwidth_evidence.mat'));
+    if strcmp(action,'summarize')
+        evidence = experiment;
+    else
+        evidence = load(fullfile(experiment,'bitwidth_evidence.mat'));
+    end
     cfg = evidence.cfg;
     assert(isequal(size(evidence.mse),[cfg.trials,numel(cfg.bits),4,2]) && ...
         numel(unique(evidence.seeds)) == cfg.trials && all(isfinite(evidence.mse) & evidence.mse>=0,'all'));
     rmse = reshape(sqrt(mean(evidence.mse,1)),numel(cfg.bits),4,2);
     assert(isequal(rmse,evidence.rmse),'RMSE does not match the saved trial errors.');
-    render_individual(folder,rmse,cfg,evidence.snr);
+    if strcmp(action,'summarize')
+        render(folder,evidence.mse,evidence.seeds,cfg,evidence.reference_release,evidence.snr,false);
+    else
+        render_individual(folder,rmse,cfg,evidence.snr);
+    end
     return;
 end
 run = load(fullfile(experiment,'manifest.mat'),'cfg');
@@ -75,7 +83,7 @@ switch action
             seeds(trial) = a.seed;
         end
         assert(all(isfinite(mse) & mse>=0,'all'));
-        render(folder,mse,seeds,cfg,ref.release,snr);
+        render(folder,mse,seeds,cfg,ref.release,snr,true);
     otherwise
         error('Unknown action %s',action);
 end
@@ -89,7 +97,7 @@ assert(sample.index==index && sample.trial==trial && sample.snr_db==snr && ...
     all(isfinite(sample.mse) & sample.mse>=0,'all'),'Invalid sample %d.',index);
 end
 
-function render(folder,mse,seeds,cfg,reference_release,snr)
+function render(folder,mse,seeds,cfg,reference_release,snr,combined)
 rmse = reshape(sqrt(mean(mse,1)),numel(cfg.bits),4,2);
 labels = {'Range RMSE (m)','Velocity RMSE (m/s)', ...
     'Elevation RMSE (deg)','Azimuth RMSE (deg)'};
@@ -117,6 +125,10 @@ writetable(csv,fullfile(folder,'bitwidth_rmse.csv'));
 save(fullfile(folder,'bitwidth_evidence.mat'),'mse','seeds','cfg','reference_release','snr','rmse', ...
     'ratio_ci','ris_ratio_ci','-v7');
 
+if ~combined
+    render_individual(fullfile(folder,'individual'),rmse,cfg,snr);
+    return;
+end
 fig = figure('Visible','off','Color','w','Position',[100 100 980 695]);
 layout = tiledlayout(fig,2,2,'TileSpacing','compact','Padding','compact');
 for j = 1:numel(labels)

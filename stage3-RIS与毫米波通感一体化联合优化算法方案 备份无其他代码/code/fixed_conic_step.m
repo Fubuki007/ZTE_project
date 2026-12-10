@@ -1,6 +1,6 @@
 function x = fixed_conic_step(A,b,C,h,groups,equality,x,bits)
-% PDHG 求解同一个 SCA 锥子问题。内部状态留 6 个保护位。
-work_bits = min(24,bits+6);
+% 保留已有档位的保护位规则，32 位版本的内部状态也使用 32 位。
+work_bits = min(max(24,bits),bits+6);
 if bits == 0, work_bits = 0; end
 scale = max(norm(A,'fro'),eps);
 A = A/scale;
@@ -18,9 +18,14 @@ cost(end) = -1;
 dual = zeros(size(h));
 extrapolated = x;
 inequality = numel(h)-numel(b)+1:numel(h);
+if work_bits > 24
+    product = @(matrix,vector) fixed_matmul(matrix,vector,work_bits);
+else
+    product = @(matrix,vector) matrix*vector;
+end
 for iteration = 1:96
     % K 和迭代状态均为二进制定点数，矩阵点积使用加宽累加。
-    dual = dual+eta*(K*extrapolated+h);
+    dual = dual+eta*(product(K,extrapolated)+h);
     for g = 1:numel(groups)
         ix = groups{g};
         t = dual(ix(1));
@@ -35,7 +40,7 @@ for iteration = 1:96
     end
     dual(inequality) = max(dual(inequality),0);
     dual = fixed_quantize(dual,work_bits);
-    next = fixed_quantize(x-eta*(K.'*dual+cost),work_bits);
+    next = fixed_quantize(x-eta*(product(K.',dual)+cost),work_bits);
     extrapolated = 2*next-x;
     x = next;
 end
