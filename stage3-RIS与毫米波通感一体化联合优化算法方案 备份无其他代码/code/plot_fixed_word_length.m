@@ -1,4 +1,4 @@
-function plot_fixed_word_length(action,folder,experiment,reference,worker,workers)
+function plot_fixed_word_length(action,folder,experiment,reference,worker,workers,snr)
 % Rebuild the no-RIS estimate on the same raw samples as the completed RIS run.
 if strcmp(action,'redraw') || strcmp(action,'summarize')
     % Redraw from the delivered evidence without rerunning the simulations.
@@ -27,7 +27,7 @@ assert(strcmp(cfg.mode,'formal-full') && strcmp(ref.mode,'formal') && ...
     isequal(cfg.params,ref.params) && isequal(cfg.snr_db,ref.snr_db) && ...
     isequal(cfg.bits,ref.bits) && cfg.trials<=ref.trials && ...
     cfg.sample_seed_base==ref.sample_seed_base && cfg.scene_seed==ref.scene_seed);
-snr = 10;
+if nargin < 7, snr = 10; end
 snr_index = find(cfg.snr_db==snr,1);
 assert(isscalar(snr_index) && cfg.bits(1)==0);
 
@@ -161,7 +161,7 @@ for j = 1:numel(names)
     h = draw_metric(ax,rmse(:,j,:),cfg.bits,sprintf('%s (%s)',titles{j},units{j}));
     title(layout,sprintf('%s vs. fixed-point word length',titles{j}), ...
         'FontSize',16,'FontWeight','bold');
-    subtitle(layout,sprintf('Input SNR %+d dB | %d paired trials | %d subcarriers | CPI %d symbols', ...
+    subtitle(layout,sprintf('Input SNR %g dB | %d paired trials | %d subcarriers | CPI %d symbols', ...
         snr,cfg.trials,cfg.params.N,cfg.params.K),'FontSize',11);
     xlabel(layout,'Fixed-point word length (bits)','FontSize',12);
     add_legend(ax,h,2);

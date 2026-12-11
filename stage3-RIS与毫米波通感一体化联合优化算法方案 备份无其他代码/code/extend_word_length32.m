@@ -1,10 +1,20 @@
-function extend_word_length32(action,source,folder,worker,workers)
+function extend_word_length32(action,source,folder,worker,workers,snr)
 % Extend the exact same paired experiment by one measured word length.
-evidence = load(fullfile(source,'bitwidth_evidence.mat'));
-cfg = evidence.cfg;
-assert(evidence.snr==10 && isequal(cfg.bits,[0 24 16 12 8]) && ...
-    isequal(size(evidence.mse),[cfg.trials,numel(cfg.bits),4,2]) && ...
-    numel(unique(evidence.seeds))==cfg.trials);
+if nargin == 6 && strcmp(action,'run')
+    manifest = load(fullfile(source,'manifest.mat'),'cfg');
+    cfg = manifest.cfg;
+    assert(strcmp(cfg.mode,'formal-full'));
+    snr_index = find(cfg.snr_db==snr,1);
+    assert(isscalar(snr_index),'Requested SNR is missing from the experiment.');
+    indices = sub2ind([numel(cfg.snr_db),cfg.trials],repmat(snr_index,cfg.trials,1),(1:cfg.trials).');
+    evidence = struct('snr',snr,'seeds',cfg.sample_seed_base+indices);
+else
+    evidence = load(fullfile(source,'bitwidth_evidence.mat'));
+    cfg = evidence.cfg;
+    assert(ismember(evidence.snr,cfg.snr_db) && ...
+        isequal(size(evidence.mse),[cfg.trials,numel(cfg.bits),4,2]));
+end
+assert(isequal(cfg.bits,[0 24 16 12 8]) && numel(unique(evidence.seeds))==cfg.trials);
 if ~isfolder(folder), mkdir(folder); end
 bits = 32;
 
